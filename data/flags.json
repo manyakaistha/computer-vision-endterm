@@ -1,0 +1,733 @@
+{
+ "640653821588": {
+  "alt": {
+   "L": [
+    "B"
+   ]
+  },
+  "note": "The official answer key says A (scale space representation), which gives SIFT scale invariance during keypoint detection. Option B (histogram of gradients) is the actual SIFT descriptor property that provides robustness to illumination changes and moderate viewpoint shifts, though no single option covers all three invariances. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653821591": {
+  "alt": {
+   "L": [
+    "D"
+   ]
+  },
+  "note": "The official answer key says A, claiming VLAD captures spatial relationships while BoW does not. In fact, both standard BoW and standard VLAD aggregate local descriptors without using pixel coordinates, so shuffling descriptor locations leaves both unchanged; VLAD only stores residuals in feature space, making D the accurate statement. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653821598": {
+  "alt": {
+   "L": [
+    "D"
+   ]
+  },
+  "note": "The official answer key says B (the global average pooling layer), pointing to the spatial averaging step in Grad-CAM's weight formula. Strictly, Grad-CAM averages the gradients of the target class score with respect to the feature maps and does not require a GAP architectural layer in the network (unlike plain CAM), so D directly names the quantity that weights each feature map. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653821608": {
+  "alt": {
+   "lo": 3.35,
+   "hi": 3.37
+  },
+  "note": "The official answer key gives 6.56, and the question omits the derivative operator, window size/weighting, and Harris constant k. Using central differences $[-1, 0, 1]$ (identical to Prewitt $3 \\times 3$ here), a uniform $3 \\times 3$ window centered at the middle pixel, and $k = 0.04$ gives $M = \\begin{bmatrix}2 & 0 \\\\ 0 & 2\\end{bmatrix}$ and $R = 4 - 0.04 \\times 16 = 3.36$; no symmetric centered window on this matrix yields 6.56 (which requires $8 - 0.04 \\times 6^2$). Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653821623": {
+  "answer": {
+   "T": [
+    "vectors",
+    "vector",
+    "token embeddings",
+    "token embedding",
+    "embeddings",
+    "embedding",
+    "input embeddings",
+    "input embedding",
+    "patch embeddings",
+    "patch embedding",
+    "embedding vectors",
+    "feature vectors",
+    "tokens",
+    "token",
+    "word embeddings",
+    "word embedding",
+    "1d vectors",
+    "vector embeddings"
+   ]
+  }
+ },
+ "640653821625": {
+  "alt": {
+   "lo": 16777216,
+   "hi": 16777216
+  },
+  "note": "The official answer key gives 12288, which is simply the raw image entry count $64 \\times 64 \\times 3$ rather than self-attention parameters or pairwise attention scores. The stem also leaves out the hidden dimension $d_k$ and head count; treating each pixel as a token gives $N = 64 \\times 64 = 4096$ tokens and $N^2 = 16777216$ pairwise attention matrix entries (whereas $W_Q, W_K, W_V$ weights with $d = 3$ and no bias would be $3 \\times 3^2 = 27$). Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653821626": {
+  "alt": {
+   "lo": 4096,
+   "hi": 4096
+  },
+  "note": "The official answer key gives 64, which is only the number of $8 \\times 8$ patches $N = (64/8)^2$ rather than self-attention parameters or pairwise attention scores. As in blank(a), the hidden dimension and head count are not stated; with $N = 64$ patch tokens, the pairwise attention matrix has $N^2 = 4096$ entries (whereas $W_Q, W_K, W_V$ weights with flattened patch size $d = 192$ and no bias would be $3 \\times 192^2 = 110592$). Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653821628": {
+  "answer": {
+   "T": [
+    "resolution",
+    "spatial resolution",
+    "architecture",
+    "structure",
+    "dimension",
+    "dimensions",
+    "width",
+    "shape",
+    "size",
+    "token dimension",
+    "embedding dimension",
+    "hidden dimension",
+    "feature dimension"
+   ]
+  },
+  "sol": "**Idea.** Unlike classic CNNs (such as ResNet or VGG) that shrink spatial height and width while increasing channel count from stage to stage, a standard Vision Transformer (ViT) is isotropic: every stacked encoder block keeps the exact same resolution and architecture from start to finish.\n\n**Steps.**\n1. A standard ViT splits the input image into non-overlapping patches and projects them into a sequence of $N$ vectors of fixed dimension $d$, giving tensor shape `[N, d]`.\n2. Inside each encoder block, LayerNorm, Multi-Head Self-Attention (MSA), residual addition, LayerNorm, and a two-layer MLP run without any pooling or strided downsampling.\n3. Because no layer changes the number of tokens $N$ or embedding width $d$, the output resolution matches the input resolution in every block.\n4. Therefore, all blocks share the same resolution (and equivalently the same architecture, width, or token dimension).\n\n**Watch out.** Hierarchical vision transformers such as Swin Transformer merge patches between stages and change resolution, so this constant-resolution property describes vanilla ViT."
+ },
+ "640653821629": {
+  "answer": {
+   "T": [
+    "channels",
+    "channel",
+    "parameters",
+    "attention heads",
+    "heads",
+    "tokens",
+    "patches",
+    "features",
+    "hidden units",
+    "neurons",
+    "dimensions",
+    "embedding dimensions",
+    "layers"
+   ]
+  },
+  "sol": "**Idea.** Standard Vision Transformer (ViT) blocks differ from pyramidal CNN stages because they never double the channel count (embedding width $d$) as depth increases. Every encoder block keeps the exact same number of channels.\n\n**Steps.**\n1. After patch projection, each token is a vector of length $d$ (the channel or embedding dimension, such as $768$ in ViT-Base).\n2. Multi-Head Self-Attention projects $d$ to $Q, K, V$ and back to $d$, and the MLP expands $d$ to $4d$ and returns to $d$.\n3. Residual connections require each sublayer's output width to equal its input width $d$.\n4. Therefore, all blocks in vanilla ViT keep the same number of channels (and as a consequence also the same number of parameters, tokens, and attention heads).\n\n**Watch out.** Having the same number of channels and parameters per block does not mean weights are shared across blocks; each block learns its own separate parameters."
+ },
+ "640653904304": {
+  "note": "The official answer key is D (neither statement is true). Statement (i) is false because Grad-CAM++ (not plain Grad-CAM) addressed multiple instances and occlusion, and statement (ii) is strictly false because Grad-CAM++ computes a pixel-wise weighted average of positive gradients, not raw input pixels. If you read 'weighted average of pixels' loosely as shorthand for pixel-wise gradients, you would choose B.",
+  "sol": "**Idea.** Grad-CAM builds a class heatmap by weighting each convolutional feature map with the unweighted spatial average of its gradient. Grad-CAM++ refines those weights to handle multiple object instances and small spatial footprints.\n\n**Steps.**\n1. Check statement (i): plain Grad-CAM removed classic CAM's requirement for a global average pooling layer, not its weakness on multiple instances of the same class. Its unweighted average $w_k^c = \\frac{1}{Z}\\sum_{i,j}\\frac{\\partial Y^c}{\\partial A_{ij}^k}$ still degrades with multiple instances and occlusion; fixing that was Grad-CAM++'s contribution. So (i) is **false**.\n2. Check statement (ii): Grad-CAM++ computes $w_k^c = \\sum_{i,j}\\alpha_{ij}^{kc}\\,\\mathrm{ReLU}\\!\\left(\\frac{\\partial Y^c}{\\partial A_{ij}^k}\\right)$ using a weighted average of the **pixel-wise positive partial derivatives (gradients)** of the feature map, not a weighted average of raw **pixels**. Taken strictly as written, (ii) is **false**.\n3. Since both (i) and (ii) are false under a strict reading, the correct option is D (none of the statements is true).\n\n**Watch out.** Read phrasing like 'weighted average of pixels' carefully: in Grad-CAM++, the weights $\\alpha_{ij}^{kc}$ multiply positive feature-map gradients, never input pixel intensities.",
+  "w8": {
+   "A": "Wrong. Statement (i) describes Grad-CAM++ rather than Grad-CAM; plain Grad-CAM struggled with multiple instances of the same class.",
+   "B": "Wrong under a strict reading. Statement (ii) says 'weighted average of pixels' rather than pixel-wise weighted average of positive gradients (though a loose reading treats it as true).",
+   "C": "Wrong. Statement (i) is false because Grad-CAM++ (not Grad-CAM) targeted multiple-instance localization, and (ii) omits 'gradients'.",
+   "D": "Correct. Statement (i) misattributes Grad-CAM++'s improvement to Grad-CAM, and (ii) incorrectly states that Grad-CAM++ averages pixels instead of positive gradients."
+  }
+ },
+ "640653904312": {
+  "answer": {
+   "T": [
+    "Decoder Masked Multi-Head Attention",
+    "Masked Multi-Head Attention",
+    "Masked Multi Head Attention",
+    "Decoder Masked Multi Head Attention",
+    "Masked Multi-Head Self-Attention",
+    "Masked Multi-Head Self Attention",
+    "Decoder Masked Multi-Head Self-Attention",
+    "Decoder Masked Multi-Head Attention Layer",
+    "Masked Multi-Head Attention Layer",
+    "Masked Self-Attention",
+    "Masked Self Attention",
+    "Decoder Masked Self-Attention",
+    "Causal Self-Attention",
+    "Causal Multi-Head Attention"
+   ]
+  }
+ },
+ "640653904313": {
+  "answer": {
+   "T": [
+    "Encoder Feed Forward Layer",
+    "Encoder Feed Forward",
+    "Encoder Feed-Forward Layer",
+    "Encoder Feed-Forward",
+    "Feed Forward",
+    "Feed-Forward",
+    "Feed Forward Layer",
+    "Feed-Forward Layer",
+    "Feed Forward Network",
+    "Feed-Forward Network",
+    "Encoder Feed Forward Network",
+    "Encoder Feed-Forward Network",
+    "Position-wise Feed Forward",
+    "Position-wise Feed Forward Network",
+    "FFN",
+    "Encoder FFN"
+   ]
+  }
+ },
+ "640653904316": {
+  "answer": {
+   "T": [
+    "Linear projection",
+    "Linear",
+    "Linear layer",
+    "Linear projection layer",
+    "Output linear layer",
+    "Projection layer",
+    "Projection"
+   ]
+  }
+ },
+ "640653904318": {
+  "answer": {
+   "T": [
+    "Decoder Feed Forward Layer",
+    "Decoder Feed Forward",
+    "Decoder Feed-Forward Layer",
+    "Decoder Feed-Forward",
+    "Feed Forward",
+    "Feed-Forward",
+    "Feed Forward Layer",
+    "Feed-Forward Layer",
+    "Feed Forward Network",
+    "Feed-Forward Network",
+    "Decoder Feed Forward Network",
+    "Decoder Feed-Forward Network",
+    "Position-wise Feed Forward",
+    "Position-wise Feed Forward Network",
+    "FFN",
+    "Decoder FFN"
+   ]
+  }
+ },
+ "640653904319": {
+  "answer": {
+   "T": [
+    "Encoder Multi-Head Attention",
+    "Encoder Multi Head Attention",
+    "Multi-Head Attention",
+    "Multi Head Attention",
+    "Encoder Multi-Head Self-Attention",
+    "Encoder Multi-Head Self Attention",
+    "Multi-Head Self-Attention",
+    "Multi-Head Self Attention",
+    "Encoder Multi-Head Attention Layer",
+    "Multi-Head Attention Layer",
+    "Encoder Self-Attention",
+    "Encoder Self Attention",
+    "Self-Attention"
+   ]
+  }
+ },
+ "640653904320": {
+  "answer": {
+   "T": [
+    "Decoder Multi-Head Attention",
+    "Decoder Multi Head Attention",
+    "Multi-Head Attention",
+    "Multi Head Attention",
+    "Decoder Multi-Head Cross-Attention",
+    "Decoder Multi-Head Cross Attention",
+    "Multi-Head Cross-Attention",
+    "Multi-Head Cross Attention",
+    "Cross-Attention",
+    "Cross Attention",
+    "Decoder Cross-Attention",
+    "Decoder Cross Attention",
+    "Encoder-Decoder Attention",
+    "Encoder Decoder Attention",
+    "Decoder Multi-Head Attention Layer",
+    "Multi-Head Attention Layer"
+   ]
+  }
+ },
+ "6406531431360": {
+  "alt": {
+   "L": [
+    "A",
+    "C"
+   ]
+  },
+  "note": "The official answer key marks only C, omitting A. In Radford et al. (2021), CLIP's contrastive objective is explicitly implemented as a symmetric cross-entropy loss over the batch image-text cosine similarity matrix (both image-to-text and text-to-image), so both A and C are true. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531431361": {
+  "alt": {
+   "L": [
+    "B"
+   ]
+  },
+  "note": "The official answer key marks both B and C, even though the stem says 'Which one' and option C is mathematically false. If Dropout ignores (drops) a fraction $p$ of nodes during training, a fraction $1 - p$ stays active, so standard test-time scaling multiplies activations by $1 - p$, not $p$. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531431390": {
+  "alt": {
+   "lo": 1,
+   "hi": 1
+  },
+  "note": "The official answer key gives 0.99. The pre-activation is $h = 4(0.02) + (-5)(0.8) + (-7)(0.01) + 10(2.5) + 5.0 = 26.01$ (confirmed by Q127's Linear answer 26.01), so $\\sigma(26.01) = 1 / (1 + e^{-26.01}) \\approx 0.999999999995$, which rounds to 1.00 (1) to two decimal places; 0.99 only comes from truncating without rounding. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531422551": {
+  "alt": {
+   "L": [
+    "D"
+   ]
+  },
+  "note": "The official answer key marks both C and D as false. In StyleGAN (Karras et al., 2019), the 8-layer fully connected mapping network maps $z \\in \\mathbb{R}^{512}$ through 512-unit layers to $w \\in \\mathbb{R}^{512}$ without changing dimension, so C is actually true and only D is false. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531422554": {
+  "alt": {
+   "L": [
+    "B"
+   ]
+  },
+  "note": "The official answer key marks both B and C, even though the stem says 'Which one' and option C is mathematically false. When Dropout ignores (drops) a fraction $p$ of nodes during training, a fraction $1 - p$ stays active, so standard test-time scaling multiplies activations by $1 - p$, not $p$. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531422557": {
+  "alt": {
+   "L": [
+    "A",
+    "C"
+   ]
+  },
+  "note": "The official answer key also marks D (data augmentation such as reversing the input sequence). Reversing the source sentence (Sutskever et al., 2014) is a sequence-alignment trick that shortens early translation dependencies; it is not general data augmentation and does not prevent exploding or vanishing gradients across long recurrent steps, so only A and C apply. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531422573": {
+  "alt": {
+   "lo": 14,
+   "hi": 14
+  },
+  "note": "The official answer key gives 100, which is larger than the $64 \\times 64$ input image and impossible for a stride-2 convolution with kernel 6 and padding 1. Applying $\\lfloor (H + 2P - K) / S \\rfloor + 1$ twice gives $\\lfloor (64 + 2 - 6) / 2 \\rfloor + 1 = 31$, then $\\lfloor (31 + 2 - 6) / 2 \\rfloor + 1 = \\lfloor 13.5 \\rfloor + 1 = 14$. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531862818": {
+  "alt": {
+   "L": [
+    "C"
+   ]
+  },
+  "note": "The official answer key says B (linear projection of flattened image patches), skipping the class token step. In Equation (1) of Dosovitskiy et al. (2020), the learnable class token (C) is prepended to the projected patches to form length $N + 1$ immediately before positional embeddings $E_{\\text{pos}}$ are added to all $N + 1$ tokens. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653821621": {
+  "note": "The prompt writes $\\mathrm{dist}(p_\\theta, P_D)$, which usually denotes reverse KL $D_{\\mathrm{KL}}(p_\\theta \\| P_D)$, but the official key uses forward KL $D_{\\mathrm{KL}}(P_D \\| p_\\theta)$ so that minimizing KL is equivalent to MLE and minimizing negative log likelihood (A and F). Also note that minimizing MSE (D) equals MLE only under a fixed-variance Gaussian model, not in general."
+ },
+ "6406531431348": {
+  "note": "The given vectors do not actually have unit norm ($\\|I\\| \\approx 0.735$, $\\|T\\| \\approx 0.975$). The official key (69%) computes the raw dot product $I \\cdot T = 0.69$ as a percentage; dividing by norms gives cosine similarity $0.963$ (96.3%), and Hessel et al. (2021)'s formula $2.5 \\max(\\cos(I,T), 0)$ gives $2.408$."
+ },
+ "6406531431364": {
+  "note": "The official key (0.935) uses $V_t = \\gamma V_{t-1} + \\alpha \\nabla_{\\theta_t} L(\\theta_t)$ and $\\theta_{t+1} = \\theta_t - V_t$. Under PyTorch SGD ($V_t = \\gamma V_{t-1} + g_t$, $\\theta_{t+1} = \\theta_t - \\alpha V_t$) the result is 1.178, and under $V_t = \\gamma V_{t-1} - \\alpha g_t$, $\\theta_{t+1} = \\theta_t + V_t$ it is 1.475."
+ },
+ "6406532136834": {
+  "note": "The official key (0.143) uses continuous (exclusive) box widths $x_2 - x_1$, giving $16 / 112 \\approx 0.143$. Using discrete inclusive pixel counts $x_2 - x_1 + 1$ would give $25 / 137 \\approx 0.182$."
+ },
+ "640653739731": {
+  "note": "The official key chooses D (3 -> v, Gaussian kernel) rather than B (3 -> i). Strictly, a separable 2D kernel is the outer product of two 1D kernels, whereas an inner (dot) product returns a scalar, so item (i) is mathematically wrong as printed and Gaussian kernel (v) is the valid match. If item (i) was meant as a typo for outer product, B would be the definitional match.",
+  "sol": "**Idea.** Classical image-processing operations group by what support they use (whole image vs local window), how they reshape intensity histograms, and which kernels factor into 1D filters.\n\n**Steps.**\n1. Global operation (1): each output depends on every pixel in the image, as in the Fourier transform, so $1 \\to \\text{ii}$.\n2. Histogram equalization (2): spreads out crowded pixel intensities to enhance contrast, matching contrast stretching ($2 \\to \\text{iv}$).\n3. Separable 2D kernel (3): strictly, a separable kernel is the *outer* product $u v^\\top$ of two 1D vectors, not the *inner* product (which returns a scalar). Because item (i) says inner product, the valid match among the remaining items is the Gaussian kernel ($3 \\to \\text{v}$), the standard example of a separable 2D kernel.\n4. Size of Gaussian kernel (4): set by the spread $\\sigma$ (noise spread), typically around $6\\sigma + 1$, so $4 \\to \\text{iii}$.\n5. Combining gives $1 \\to \\text{ii}, 2 \\to \\text{iv}, 3 \\to \\text{v}, 4 \\to \\text{iii}$, which is option D.\n\n**Watch out.** Inner product and outer product are not interchangeable: only the outer product produces a 2D matrix from two 1D vectors.",
+  "w8": {
+   "A": "Wrong. It maps histogram equalization to Fourier transform (ii) and mismatches items 3 and 4.",
+   "B": "Not chosen. It matches separable 2D kernel to item (i), which writes 'inner product' (a scalar) instead of 'outer product' (a 2D matrix).",
+   "C": "Wrong. It maps both items 1 and 2 to Fourier transform (ii) and assigns contrast stretching (iv) to separable 2D kernel.",
+   "D": "Correct. Fourier transform is global (ii), histogram equalization stretches contrast (iv), a Gaussian kernel is a separable 2D kernel (v), and kernel size scales with noise spread $\\sigma$ (iii)."
+  }
+ },
+ "640653739736": {
+  "alt": {
+   "L": [
+    "B"
+   ]
+  },
+  "note": "The official answer key marks D as false. However, compact descriptors below 128 dimensions (such as SURF-64 and PCA-SIFT) are well known to perform well across many matching tasks, whereas B is the textbook false claim because SIFT generally outperforms SURF under large rotations and warp/viewpoint transforms. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653739742": {
+  "alt": {
+   "L": [
+    "B"
+   ]
+  },
+  "note": "The official answer key says D (1 -> iv, 2 -> i, 3 -> iii, 4 -> ii), which wrongly assigns a horizontal edge to both eigenvalues large and a corner to a single large eigenvalue. None of the four options gives the exact mapping (1 -> iv, 2 -> i, 3 -> ii, 4 -> iii), and B at least matches flat (i) and corner (iii) properly while swapping vertical and horizontal edges. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653739739": {
+  "note": "This course defines the measure of straightness of the $2 \\times 2$ second-moment matrix as the eigenvalue ratio $\\lambda_{\\min}/\\lambda_{\\max} = -1/3 \\approx -0.333$ (matching the May 2024 key of $-0.33$). Using the normalized coherence $(\\lambda_1 - \\lambda_2)/(\\lambda_1 + \\lambda_2)$ gives $2$. Also note that $M = \\begin{bmatrix}1 & 2 \\\\ 2 & 1\\end{bmatrix}$ is not positive semi-definite ($\\det = -3$), unlike a real second-moment matrix.",
+  "sol": "**Idea.** For a $2 \\times 2$ second-moment matrix $M$ with eigenvalues $\\lambda_{\\max} \\ge \\lambda_{\\min}$, this course measures straightness by the eigenvalue ratio $\\lambda_{\\min} / \\lambda_{\\max}$ (near $0$ for a straight line, near $1$ for an isotropic cluster).\n\n**Steps.**\n1. Solve $\\det(M - \\lambda I) = 0$ for $M = \\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$: $(1 - \\lambda)^2 - 4 = 0$.\n2. Get $1 - \\lambda = \\pm 2$, so $\\lambda_{\\max} = 3$ and $\\lambda_{\\min} = -1$.\n3. Check trace and determinant: $3 + (-1) = 2 = \\mathrm{tr}(M)$ and $3(-1) = -3 = \\det(M)$.\n4. Apply the eigenvalue ratio formula: $\\text{Straightness} = \\frac{\\lambda_{\\min}}{\\lambda_{\\max}} = \\frac{-1}{3} \\approx -0.333$.\n\n**Watch out.** A genuine second-moment matrix of real edge pixels is positive semi-definite ($\\lambda_{\\min} \\ge 0$). Here $\\lambda_{\\min} = -1$ comes from a synthetic exam matrix, so keep the minus sign. Another common formula, $(\\lambda_1 - \\lambda_2)/(\\lambda_1 + \\lambda_2)$, gives $2$."
+ },
+ "640653766152": {
+  "alt": {
+   "L": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "note": "The official answer key lists only A. Statements B and C are also false about Grad-CAM: it works directly on any pretrained CNN without retraining (unlike CAM), and it is famously unreliable on multiple instances of the same class with occlusions (the exact limitation that motivated Grad-CAM++). Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653766153": {
+  "alt": {
+   "L": [
+    "A",
+    "B",
+    "D"
+   ]
+  },
+  "note": "The official answer key selects A and B, omitting D. Principal Component Analysis (PCA) is commonly used to reduce the channel dimension of CNN feature maps (for instance to 2D/3D plots or RGB maps) for visualization, so D is also true in standard practice. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653766164": {
+  "alt": {
+   "L": [
+    "A"
+   ]
+  },
+  "note": "The official answer key lists A and D. A vanilla (unconditional) GAN takes no class labels $y$ and models only the data distribution $p(x)$. The key likely includes $p(x, y)$ from the broad textbook definition of generative models rather than vanilla GANs specifically. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653766169": {
+  "alt": {
+   "lo": 0.795,
+   "hi": 0.805
+  },
+  "note": "The official answer key gives 0.9. Computing $\\mathrm{KL}(\\mathrm{Bernoulli}(0.9) \\| \\mathrm{Bernoulli}(0.1)) = 0.9\\log(9) + 0.1\\log(1/9) = 0.8\\log(9)$ gives $c = 0.8$ (or $c = 1.6$ with $d = 3$). The key likely copied $p = 0.9$ instead of subtracting $0.9 - 0.1 = 0.8$. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653766170": {
+  "alt": {
+   "lo": 8.99,
+   "hi": 9.01
+  },
+  "note": "The official answer key gives 8. The odds ratio inside the logarithm is $0.9 / 0.1 = 9$, giving $\\mathrm{KL}(P \\| Q) = 0.8\\log(9)$, so $d = 9$ (not $8$; note that $0.9\\log(8) \\approx 1.871 \\neq 1.758$). The factorization $1.6\\log(3)$ is also algebraically equivalent. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653829649": {
+  "sol": "**Idea.** A 2D Fourier magnitude spectrum shows bright symmetric pairs of dots around the center (DC). Each pair sits at frequency $(\\pm u_0, \\pm v_0)$ perpendicular to the stripes of a sinusoidal wave in the image.\n\n**Steps.**\n1. Inspect the given intensity image closely: it contains a strong diagonal stripe pattern running bottom-left to top-right, plus a slower horizontal brightness variation (darker and brighter vertical bands across the width).\n2. The diagonal stripes produce a symmetric pair of bright dots on the opposite diagonal ($\\Delta u, \\Delta v = \\pm(4, 4)$ in the discrete FFT).\n3. The horizontal brightness wave produces a second symmetric pair of bright dots right next to the center along the horizontal axis ($\\Delta u = 0, \\Delta v = \\pm 2$).\n4. Checking the four plots: Plot A shows only the single diagonal pair; Plot B shows both the diagonal pair and the horizontal low-frequency pair; Plots C and D show only horizontal dots. Therefore Plot B matches the image.\n\n**Watch out.** Do not stop after spotting the most prominent diagonal stripes. Running a 2D FFT on the input confirms that the horizontal low-frequency peaks actually exceed the diagonal peaks in magnitude.",
+  "w8": {
+   "A": "Wrong. It contains only the diagonal frequency pair (plus DC) and omits the horizontal low-frequency pair present in the image.",
+   "B": "Correct. It displays both the diagonal frequency pair from the slanted stripes and the horizontal pair near DC from the horizontal brightness modulation.",
+   "C": "Wrong. It shows only horizontal frequency dots and misses the diagonal stripe component entirely.",
+   "D": "Wrong. It shows a line of horizontal peaks with no diagonal frequency peaks (and has a border artifact on the left)."
+  }
+ },
+ "640653829659": {
+  "answer": {
+   "T": [
+    "smooth",
+    "smoothing",
+    "to smooth",
+    "blur",
+    "blurring"
+   ]
+  }
+ },
+ "640653829661": {
+  "answer": {
+   "T": [
+    "thick",
+    "coarse",
+    "blurred",
+    "blurry",
+    "smooth",
+    "broad",
+    "wide",
+    "fewer",
+    "large-scale"
+   ]
+  }
+ },
+ "640653856584": {
+  "note": "Option C says triplet loss always uses a non-negative margin. Because any positive margin ($\\alpha > 0$) is also non-negative ($\\alpha \\ge 0$), C is arguably true alongside A, though A is the standard definition of ranking loss targeted by the question."
+ },
+ "640653856582": {
+  "alt": {
+   "lo": -0.01,
+   "hi": 0.01
+  },
+  "note": "The official answer key gives -30, which equals $d(a,p)^2 - d(a,n)^2 - \\alpha = 25 - 43 - 12$ (subtracting the margin instead of adding it, and skipping the $\\max(0, \\cdot)$ clamp). The actual triplet loss $\\max(0, 25 - 43 + 12) = \\max(0, -6) = 0$. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653856606": {
+  "alt": {
+   "L": [
+    "A",
+    "D"
+   ]
+  },
+  "note": "The official answer key says A and C (not D). However, Soft Attention sums over all $L$ source positions at every step, making it more expensive when the source input is large, whereas Hard Attention attends to a single sampled location and has lower test-time overhead (D). Notably, the May 2025 paper asks the identical question and gives A, C, D as its key, contradicting this paper on D. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653994494": {
+  "answer": {
+   "T": [
+    "smooth",
+    "smoothing",
+    "to smooth",
+    "blur",
+    "blurring"
+   ]
+  }
+ },
+ "640653994496": {
+  "answer": {
+   "T": [
+    "thick",
+    "coarse",
+    "blurred",
+    "blurry",
+    "smooth",
+    "broad",
+    "wide",
+    "fewer",
+    "large-scale"
+   ]
+  }
+ },
+ "640653994477": {
+  "answer": {
+   "T": [
+    "0"
+   ]
+  },
+  "alt": {
+   "T": [
+    "[0 1]",
+    "[0, 1]",
+    "array([0, 1])"
+   ]
+  },
+  "note": "The official answer key gives 0, which is `arr[0, 0]` (the first scalar entry, unchanged because `flatten()` returns a copy). Literally in NumPy, `arr[0]` on a $3 \\times 2$ array returns the first row `[0 1]`. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653994478": {
+  "answer": {
+   "T": [
+    "10"
+   ]
+  },
+  "alt": {
+   "T": [
+    "[10 1]",
+    "[10, 1]",
+    "array([10, 1])"
+   ]
+  },
+  "note": "The official answer key gives 10, which is `arr[0, 0]` (the mutated first scalar entry, changed because `ravel()` returns a view). Literally in NumPy, `arr[0]` on a $3 \\times 2$ array returns the first row `[10 1]`. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653994489": {
+  "note": "This course defines the measure of straightness of the $2 \\times 2$ second-moment matrix as the eigenvalue ratio $\\lambda_{\\min}/\\lambda_{\\max} = -1/3 \\approx -0.333$ (matching the May 2024 key of $-0.33$). Using the normalized coherence $(\\lambda_1 - \\lambda_2)/(\\lambda_1 + \\lambda_2)$ gives $2$. Also note that $M = \\begin{bmatrix}1 & 2 \\\\ 2 & 1\\end{bmatrix}$ is not positive semi-definite ($\\det = -3$), unlike a real second-moment matrix.",
+  "sol": "**Idea.** For a $2 \\times 2$ second-moment matrix $M$ with eigenvalues $\\lambda_{\\max} \\ge \\lambda_{\\min}$, this course measures straightness by the eigenvalue ratio $\\lambda_{\\min} / \\lambda_{\\max}$ (near $0$ for a straight line, near $1$ for an isotropic cluster).\n\n**Steps.**\n1. Solve $\\det(M - \\lambda I) = 0$ for $M = \\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$: $(1 - \\lambda)^2 - 4 = 0$.\n2. Get $1 - \\lambda = \\pm 2$, so $\\lambda_{\\max} = 3$ and $\\lambda_{\\min} = -1$.\n3. Check trace and determinant: $3 + (-1) = 2 = \\mathrm{tr}(M)$ and $3(-1) = -3 = \\det(M)$.\n4. Apply the eigenvalue ratio formula: $\\text{Straightness} = \\frac{\\lambda_{\\min}}{\\lambda_{\\max}} = \\frac{-1}{3} \\approx -0.333$.\n\n**Watch out.** A genuine second-moment matrix of real edge pixels is positive semi-definite ($\\lambda_{\\min} \\ge 0$). Here $\\lambda_{\\min} = -1$ comes from a synthetic exam matrix, so keep the minus sign. Another common formula, $(\\lambda_1 - \\lambda_2)/(\\lambda_1 + \\lambda_2)$, gives $2$."
+ },
+ "6406531031071": {
+  "note": "Uses the MobileNet multiply-accumulate (MAC) count ($8{,}388{,}608$). Counting multiplications and additions separately as FLOPs ($2 \\times$ MACs) gives $16{,}777{,}216$."
+ },
+ "6406531031079": {
+  "alt": {
+   "L": [
+    "C"
+   ]
+  },
+  "note": "The official answer key says D (None of these), which is wrong because statements A, B, and C are all factually false: attention works on bidirectional RNNs, CNN-RNN image captioning is trained end-to-end, and vanilla Transformers have no recurrent connections. The identical options appear in Q146 ('Which one is true?' -> D), so the key was likely left unchanged when copying the question. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531031077": {
+  "note": "Counts one regression loss evaluation per foreground proposal ($5 + 95 = 100$). Counting each of the $4$ box coordinates ($t_x, t_y, t_w, t_h$) separately would give $400$."
+ },
+ "6406531130622": {
+  "note": "This course defines the measure of straightness of the $2 \\times 2$ second-moment matrix as the eigenvalue ratio $\\lambda_{\\min}/\\lambda_{\\max} = -1/3 \\approx -0.333$ (matching the May 2024 key of $-0.33$). Using the normalized coherence $(\\lambda_1 - \\lambda_2)/(\\lambda_1 + \\lambda_2)$ gives $2$. Also note that $M = \\begin{bmatrix}1 & 2 \\\\ 2 & 1\\end{bmatrix}$ is not positive semi-definite ($\\det = -3$), unlike a real second-moment matrix.",
+  "sol": "**Idea.** For a $2 \\times 2$ second-moment matrix $M$ with eigenvalues $\\lambda_{\\max} \\ge \\lambda_{\\min}$, this course measures straightness by the eigenvalue ratio $\\lambda_{\\min} / \\lambda_{\\max}$ (near $0$ for a straight line, near $1$ for an isotropic cluster).\n\n**Steps.**\n1. Solve $\\det(M - \\lambda I) = 0$ for $M = \\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$: $(1 - \\lambda)^2 - 4 = 0$.\n2. Get $1 - \\lambda = \\pm 2$, so $\\lambda_{\\max} = 3$ and $\\lambda_{\\min} = -1$.\n3. Check trace and determinant: $3 + (-1) = 2 = \\mathrm{tr}(M)$ and $3(-1) = -3 = \\det(M)$.\n4. Apply the eigenvalue ratio formula: $\\text{Straightness} = \\frac{\\lambda_{\\min}}{\\lambda_{\\max}} = \\frac{-1}{3} \\approx -0.333$.\n\n**Watch out.** A genuine second-moment matrix of real edge pixels is positive semi-definite ($\\lambda_{\\min} \\ge 0$). Here $\\lambda_{\\min} = -1$ comes from a synthetic exam matrix, so keep the minus sign. Another common formula, $(\\lambda_1 - \\lambda_2)/(\\lambda_1 + \\lambda_2)$, gives $2$."
+ },
+ "6406531130628": {
+  "answer": {
+   "T": [
+    "thick",
+    "coarse",
+    "blurred",
+    "blurry",
+    "smooth",
+    "broad",
+    "wide",
+    "fewer",
+    "large-scale"
+   ]
+  }
+ },
+ "6406531168227": {
+  "alt": {
+   "L": [
+    "D"
+   ]
+  },
+  "note": "The official answer key chooses B (1, 3, and 4). However, reversing an input sequence is a task-specific seq2seq trick that shortens early-token dependency paths in translation, not data augmentation or a general fix for vanishing or exploding gradients. Only gradient clipping (1) and LSTMs (3) directly control them, supporting D. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531168235": {
+  "note": "Counts one regression loss evaluation per foreground proposal ($256 + 128 = 384$). Counting each of the $4$ box coordinates ($x, y, w, h$) separately would give $1{,}536$."
+ },
+ "6406531168248": {
+  "note": "Uses the MobileNet multiply-accumulate (MAC) count ($6{,}553{,}600$). Counting multiplications and additions separately as FLOPs ($2 \\times$ MACs) gives $13{,}107{,}200$."
+ },
+ "6406531279501": {
+  "alt": {
+   "L": [
+    "B"
+   ]
+  },
+  "note": "The official answer key says A ('Gaussian filter is a separable filter because it is linear'). Linearity does not imply separability (for example, a 2D Laplacian kernel is linear and non-separable); a Gaussian is separable because $G(x, y) = G(x)G(y)$. B is strictly true because the 2D median filter cannot be decomposed into row and column 1D medians. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531279502": {
+  "alt": {
+   "L": [
+    "C"
+   ]
+  },
+  "note": "The official answer key says A. Because all four kernels are symmetric under a $180^\\circ$ rotation, convolution and correlation give A = $8.714$, B = $8.889$, C = $8.600$, and D = $13.250$, so none leaves the center value $8$ unchanged. C is closest to $8$ and yields exactly $8$ under a single-axis flip (using diagonal entries $12, 8, 4$). Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531279518": {
+  "alt": {
+   "lo": 21,
+   "hi": 21
+  },
+  "note": "The official answer key gives 20, which is the median of the middle $3 \\times 3$ window centered at input pixel $(3, 3)$ (output position $(2, 2)$). The question explicitly asks for position $(3, 3)$ in the $3 \\times 3$ *filtered output* with top-left output coordinate $(1, 1)$, which is the bottom-right window with median $21$. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531279525": {
+  "answer": {
+   "T": [
+    "thick",
+    "coarse",
+    "blurred",
+    "blurry",
+    "smooth",
+    "broad",
+    "wide",
+    "fewer",
+    "large-scale"
+   ]
+  }
+ },
+ "6406531333791": {
+  "alt": {
+   "lo": 28.5,
+   "hi": 28.6
+  },
+  "note": "The official answer key gives 28, truncating the exact exclusive-coordinate IoU of $64/224 = 28.57\\%$ down to an integer without stating a rounding rule (standard rounding gives $28.57\\%$ or $29\\%$). Inclusive discrete pixel counting ($+1$ per side) gives $81/257 = 31.52\\%$. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531333799": {
+  "alt": {
+   "L": [
+    "A",
+    "D"
+   ]
+  },
+  "note": "The official answer key selects A, C, and D. Soft Attention combines every source position at each step, so it is more expensive when the source input is large, making C false while A and D are true. Notably, the May 2024 paper asks the identical question and gives A, C as its key, contradicting this paper on D. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531333803": {
+  "answer": {
+   "T": [
+    "-1"
+   ]
+  },
+  "alt": {
+   "T": [
+    "s_t",
+    "st",
+    "s_{t-1}",
+    "s_t-1",
+    "t-1"
+   ]
+  },
+  "note": "The official answer key gives `-1`, treating the blank as completing `at time t` in the main sentence into `t-1` (the Bahdanau attention decoder offset). The subquestion prompt itself says `Decoder state at time t :` and asks for variables, so `s_t` (or `s_{t-1}`) is the natural answer. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531333836": {
+  "note": "Our exact calculation gives $e_{21} = 0.0043$, which matches the key range $-0.01$ to $0.01$ only because it sits near zero. From $e_{22}$ onward, the official key departs from the printed formula and hint table (see Q279 to Q285)."
+ },
+ "6406531333837": {
+  "alt": {
+   "lo": 0.199,
+   "hi": 0.204
+  },
+  "note": "The official answer key gives $-0.462$ (which equals $\\tanh(-0.5)$) and sets $e_{23} = +0.462$ ($\\tanh(+0.5)$). Using the printed formula $e_{2j} = v_a^\\top \\tanh(W_1 s_2 + W_2 h_j)$ gives $z_2 = [2, 1]^\\top$, so $e_{22} = \\tanh(2) - \\tanh(1) = 0.200$ using the hint table ($0.2024$ exact). The hint table itself lists $\\tanh(1)$ through $\\tanh(6)$, confirming the printed matrices were intended. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531333838": {
+  "alt": {
+   "lo": 0.0,
+   "hi": 0.001
+  },
+  "note": "The official answer key gives $0.462$ ($\\tanh(+0.5)$), which cannot be obtained from the printed matrices and vectors. Evaluating $z_3 = W_1 s_2 + W_2 h_3 = [6, 5]^\\top$ gives $e_{23} = \\tanh(6) - \\tanh(5) = 0.00009$ using the hint table ($0.000079$ exact). Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531333839": {
+  "alt": {
+   "lo": 0.31,
+   "hi": 0.312
+  },
+  "note": "The official answer key gives $0.32$ to $0.34$, carried over from its non-matching alignment scores $e = [0, -0.462, 0.462]$ (whose exact softmax is $[0.3108, 0.1958, 0.4934]$, not $[0.33, 0.23, 0.44]$). Taking softmax of the true scores $[0.0043, 0.2000, 0.0001]$ gives $\\alpha_{21} = 0.3113$ ($0.3110$ exact). Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531333840": {
+  "alt": {
+   "lo": 0.378,
+   "hi": 0.38
+  },
+  "note": "The official answer key gives $0.22$ to $0.24$, which disagrees even with the softmax of its own $e = [0, -0.462, 0.462]$ ($0.1958$). Taking softmax of the true scores from the printed matrices gives $\\alpha_{22} = 0.3786$ using the hint table ($0.3792$ exact). Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531333841": {
+  "alt": {
+   "lo": 0.309,
+   "hi": 0.311
+  },
+  "note": "The official answer key gives $0.43$ to $0.45$, which disagrees even with the softmax of its own $e = [0, -0.462, 0.462]$ ($0.4934$). Taking softmax of the true scores from the printed matrices gives $\\alpha_{23} = 0.3100$ using the hint table ($0.3097$ exact). Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531333842": {
+  "alt": {
+   "lo": 0.929,
+   "hi": 0.933
+  },
+  "note": "The official answer key gives $1.4$ to $1.6$, which does not follow from its own weights ($0.33 \\cdot 1 + 0.23 \\cdot 0 + 0.44 \\cdot 2 = 1.21$) nor from exact softmax of its $e$ values ($1.298$). Using the true attention weights gives $c_{21} = 0.9314$ with the hint table ($0.9305$ exact). Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531333843": {
+  "alt": {
+   "lo": 1.929,
+   "hi": 1.933
+  },
+  "note": "The official answer key gives $2.4$ to $2.6$, which does not follow from its own weights ($0.33 \\cdot 2 + 0.23 \\cdot 1 + 0.44 \\cdot 3 = 2.21$) nor from exact softmax of its $e$ values ($2.298$). Using the true attention weights gives $c_{22} = 1.9314$ with the hint table ($1.9305$ exact). Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531815771": {
+  "note": "Our exact calculation gives $e_{21} = 0.0043$, which matches the key range $-0.01$ to $0.01$ only because it sits near zero. From $e_{22}$ onward, the official key departs from the printed formula (see Q174 to Q178); Q179's key is missing because the PDF ends on page 21."
+ },
+ "6406531815772": {
+  "alt": {
+   "lo": 0.199,
+   "hi": 0.204
+  },
+  "note": "The official answer key gives $-0.463$ to $-0.461$ (which equals $\\tanh(-0.5)$) and sets $e_{23} = +0.462$ ($\\tanh(+0.5)$). Using the printed formula $e_{2j} = v_a^\\top \\tanh(W_1 s_2 + W_2 h_j)$ gives $z_2 = [2, 1]^\\top$, so $e_{22} = \\tanh(2) - \\tanh(1) = 0.2024$ (exact; $0.200$ using rounded hint values from the May 2025 copy of this question). Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531815773": {
+  "alt": {
+   "lo": 0.0,
+   "hi": 0.001
+  },
+  "note": "The official answer key gives $0.461$ to $0.463$ ($\\tanh(+0.5)$), which cannot be obtained from the printed matrices and vectors. Evaluating $z_3 = W_1 s_2 + W_2 h_3 = [6, 5]^\\top$ gives $e_{23} = \\tanh(6) - \\tanh(5) = 0.000079$ (rounded to $0.0001$). Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531815774": {
+  "alt": {
+   "lo": 0.31,
+   "hi": 0.312
+  },
+  "note": "The official answer key gives $0.32$ to $0.34$, carried over from its non-matching alignment scores $e = [0, -0.462, 0.462]$ (whose exact softmax is $[0.3108, 0.1958, 0.4934]$, not $[0.33, 0.23, 0.44]$). Taking softmax of the true scores $[0.0043, 0.2024, 0.0001]$ gives $\\alpha_{21} = 0.3110$. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531815775": {
+  "alt": {
+   "lo": 0.378,
+   "hi": 0.38
+  },
+  "note": "The official answer key gives $0.22$ to $0.24$, which disagrees even with the softmax of its own $e = [0, -0.462, 0.462]$ ($0.1958$). Taking softmax of the true scores from the printed matrices gives $\\alpha_{22} = 0.3792$. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531815776": {
+  "alt": {
+   "lo": 0.309,
+   "hi": 0.311
+  },
+  "note": "The official answer key gives $0.43$ to $0.45$, which disagrees even with the softmax of its own $e = [0, -0.462, 0.462]$ ($0.4934$). Taking softmax of the true scores from the printed matrices gives $\\alpha_{23} = 0.3097$. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531815777": {
+  "answer": {
+   "lo": 0.929,
+   "hi": 0.933
+  },
+  "note": "The official answer key for Q179 is missing because the source PDF ends on page 21 right after 'Possible Answers :' (and Q180 for $c_{22}$ is cut off entirely). Using the exact attention weights from the printed matrices gives $c_{21} = 0.9305$ ($0.9314$ with the rounded hint values in the May 2025 copy, whose disputed key lists $1.4$ to $1.6$)."
+ },
+ "6406531961525": {
+  "alt": {
+   "lo": 15,
+   "hi": 15
+  },
+  "note": "The official answer key gives 12, which is the degrees of freedom for a 3D affine transformation alone. The question asks for the sum of translation ($3$ DoF) and affine ($12$ DoF) in 3D, which equals $3 + 12 = 15$. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531961528": {
+  "alt": {
+   "lo": -0.52,
+   "hi": -0.51
+  },
+  "note": "The official answer key gives -6 to -5, which is off by a factor of $10$ (a decimal-point typo). For $M = \\begin{bmatrix} 5 & 1 \\\\ 1 & 2 \\end{bmatrix}$, $(\\lambda_{\\min} - \\lambda_{\\max})/(\\lambda_{\\max} + \\lambda_{\\min}) = -\\sqrt{13}/7 \\approx -0.515$. The May 2026 quiz repeats this exact question with the corrected key range $-0.6$ to $-0.5$. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406532040110": {
+  "note": "Uses standard continuous/exclusive box widths ($x_2 - x_1, y_2 - y_1$), giving $28/132 = 0.212$. Inclusive integer-pixel counting ($+1$ on each side) gives $0.253$."
+ }
+}

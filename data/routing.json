@@ -1,0 +1,1977 @@
+{
+ "2024T1_ET_AN": {
+  "160": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "161": [
+   "features",
+   "canny-pipeline"
+  ],
+  "162": [
+   "features",
+   "sift-stages-and-invariance"
+  ],
+  "163": [
+   "features",
+   "classic-descriptors-and-flow"
+  ],
+  "164": [
+   "features",
+   "classic-descriptors-and-flow"
+  ],
+  "165": [
+   "features",
+   "classic-descriptors-and-flow"
+  ],
+  "166": [
+   "features",
+   "classic-descriptors-and-flow"
+  ],
+  "167": [
+   "backprop",
+   "conv-backprop"
+  ],
+  "168": [
+   "cnnarch",
+   "architecture-designs"
+  ],
+  "169": [
+   "cnnarch",
+   "transfer-learning-finetuning"
+  ],
+  "170": [
+   "cnnarch",
+   "gradcam-and-saliency"
+  ],
+  "171": [
+   "cnnarch",
+   "gradcam-and-saliency"
+  ],
+  "172": [
+   "cnnarch",
+   "gradcam-and-saliency"
+  ],
+  "173": [
+   "cnnarch",
+   "neural-style-transfer"
+  ],
+  "174": [
+   "detection",
+   "iou-and-nms"
+  ],
+  "175": [
+   "detection",
+   "rpn-anchors-and-losses"
+  ],
+  "176": [
+   "ssl",
+   "siamese-triplet-and-fewshot"
+  ],
+  "177": [
+   "ganvae",
+   "gan-training-and-variants"
+  ],
+  "178": [
+   "rnn",
+   "seq-metrics-and-matching"
+  ],
+  "179": [
+   "ganvae",
+   "gan-training-and-variants"
+  ],
+  "180": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "181": [
+   "ssl",
+   "siamese-triplet-and-fewshot"
+  ],
+  "182": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "183": [
+   "ganvae",
+   "gan-training-and-variants"
+  ],
+  "184": [
+   "ssl",
+   "clip-and-vlm-tasks"
+  ],
+  "185": [
+   "ganvae",
+   "generative-vs-discriminative"
+  ],
+  "186": [
+   "features",
+   "harris-and-structure-tensor"
+  ],
+  "187": [
+   "filtering",
+   "contrast-and-histogram"
+  ],
+  "188": [
+   "features",
+   "sift-stages-and-invariance"
+  ],
+  "189": [
+   "detection",
+   "rpn-anchors-and-losses"
+  ],
+  "190": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "191": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "192": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "193": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "194": [
+   "ssl",
+   "adversarial-attacks"
+  ],
+  "195": [
+   "ssl",
+   "adversarial-attacks"
+  ],
+  "196": [
+   "ssl",
+   "adversarial-attacks"
+  ],
+  "197": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ],
+  "198": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ],
+  "199": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ],
+  "200": [
+   "attention",
+   "vit-patching-and-cost"
+  ],
+  "201": [
+   "attention",
+   "vit-patching-and-cost"
+  ],
+  "202": [
+   "attention",
+   "vit-patching-and-cost"
+  ],
+  "203": [
+   "attention",
+   "vit-patching-and-cost"
+  ]
+ },
+ "2024T1_Q1_NA": {
+  "159": [
+   "filtering",
+   "image-ops-and-theorem"
+  ],
+  "161": [
+   "features",
+   "sift-stages-and-invariance"
+  ],
+  "163": [
+   "features",
+   "harris-and-structure-tensor"
+  ],
+  "168": [
+   "features",
+   "harris-and-structure-tensor"
+  ],
+  "173": [
+   "filtering",
+   "high-pass-kernels"
+  ]
+ },
+ "2024T1_Q2_NA": {
+  "150": [
+   "cnnarch",
+   "gradcam-and-saliency"
+  ],
+  "151": [
+   "cnnarch",
+   "gradcam-and-saliency"
+  ],
+  "153": [
+   "ganvae",
+   "gan-training-and-variants"
+  ],
+  "154": [
+   "ganvae",
+   "gan-training-and-variants"
+  ],
+  "158": [
+   "cnnarch",
+   "gradcam-and-saliency"
+  ],
+  "160": [
+   "detection",
+   "iou-and-nms"
+  ],
+  "165": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "166": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "168": [
+   "backprop",
+   "activation-values"
+  ],
+  "169": [
+   "backprop",
+   "activation-values"
+  ],
+  "170": [
+   "backprop",
+   "activation-values"
+  ],
+  "171": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "172": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "173": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "174": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "175": [
+   "ganvae",
+   "gan-training-and-variants"
+  ],
+  "176": [
+   "ganvae",
+   "gan-training-and-variants"
+  ]
+ },
+ "2024T2_ET_AN": {
+  "249": [
+   "features",
+   "canny-pipeline"
+  ],
+  "250": [
+   "features",
+   "edge-gradients-orientation"
+  ],
+  "251": [
+   "features",
+   "filter-role-matching"
+  ],
+  "252": [
+   "cnnarch",
+   "gradcam-and-saliency"
+  ],
+  "253": [
+   "optim",
+   "overfitting-and-tuning"
+  ],
+  "254": [
+   "features",
+   "sift-stages-and-invariance"
+  ],
+  "255": [
+   "filtering",
+   "separable-filters"
+  ],
+  "256": [
+   "features",
+   "classic-descriptors-and-flow"
+  ],
+  "257": [
+   "filtering",
+   "image-ops-and-theorem"
+  ],
+  "258": [
+   "ganvae",
+   "generative-vs-discriminative"
+  ],
+  "259": [
+   "detection",
+   "iou-and-nms"
+  ],
+  "260": [
+   "features",
+   "sift-stages-and-invariance"
+  ],
+  "261": [
+   "filtering",
+   "integral-image"
+  ],
+  "262": [
+   "cnnsize",
+   "conv-output-shape"
+  ],
+  "263": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "264": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "265": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "266": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "267": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "268": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "269": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "270": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "271": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "272": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "273": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "274": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "275": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "276": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "277": [
+   "ssl",
+   "adversarial-attacks"
+  ],
+  "278": [
+   "detection",
+   "rpn-anchors-and-losses"
+  ],
+  "279": [
+   "segmentation",
+   "task-matching-and-outputs"
+  ],
+  "280": [
+   "ssl",
+   "clip-and-vlm-tasks"
+  ],
+  "281": [
+   "ganvae",
+   "gan-training-and-variants"
+  ],
+  "282": [
+   "ssl",
+   "contrastive-and-infonce"
+  ]
+ },
+ "2024T2_Q1_NA": {
+  "81": [
+   "filtering",
+   "convolution-vs-correlation"
+  ],
+  "82": [
+   "filtering",
+   "separable-filters"
+  ],
+  "85": [
+   "filtering",
+   "gaussian-and-median-filter"
+  ],
+  "88": [
+   "features",
+   "sift-stages-and-invariance"
+  ],
+  "90": [
+   "features",
+   "classic-descriptors-and-flow"
+  ],
+  "92": [
+   "features",
+   "classic-descriptors-and-flow"
+  ],
+  "97": [
+   "cnnsize",
+   "conv-output-shape"
+  ],
+  "98": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "99": [
+   "filtering",
+   "integral-image"
+  ],
+  "100": [
+   "filtering",
+   "integral-image"
+  ],
+  "103": [
+   "features",
+   "edge-gradients-orientation"
+  ]
+ },
+ "2024T2_Q2_NA": {
+  "117": [
+   "cnnarch",
+   "gradcam-and-saliency"
+  ],
+  "119": [
+   "cnnarch",
+   "gradcam-and-saliency"
+  ],
+  "120": [
+   "ssl",
+   "siamese-triplet-and-fewshot"
+  ],
+  "121": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "122": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "123": [
+   "ganvae",
+   "generative-vs-discriminative"
+  ],
+  "126": [
+   "ssl",
+   "siamese-triplet-and-fewshot"
+  ],
+  "128": [
+   "detection",
+   "iou-and-nms"
+  ],
+  "129": [
+   "backprop",
+   "activation-values"
+  ],
+  "131": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "132": [
+   "rnn",
+   "seq-metrics-and-matching"
+  ],
+  "133": [
+   "detection",
+   "rpn-anchors-and-losses"
+  ],
+  "134": [
+   "ssl",
+   "siamese-triplet-and-fewshot"
+  ],
+  "135": [
+   "ssl",
+   "siamese-triplet-and-fewshot"
+  ],
+  "136": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "137": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "138": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "139": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "140": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "141": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "142": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "143": [
+   "ganvae",
+   "generative-vs-discriminative"
+  ]
+ },
+ "2024T3_ET_AN": {
+  "198": [
+   "attention",
+   "vit-patching-and-cost"
+  ],
+  "199": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "200": [
+   "diffusion",
+   "reverse-denoising-steps"
+  ],
+  "201": [
+   "diffusion",
+   "noise-schedule-variance"
+  ],
+  "202": [
+   "ssl",
+   "clip-and-vlm-tasks"
+  ],
+  "203": [
+   "rnn",
+   "rnn-forward-pass"
+  ],
+  "204": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "205": [
+   "detection",
+   "detector-paradigms"
+  ],
+  "206": [
+   "features",
+   "filter-role-matching"
+  ],
+  "207": [
+   "detection",
+   "iou-and-nms"
+  ],
+  "208": [
+   "filtering",
+   "separable-filters"
+  ],
+  "209": [
+   "backprop",
+   "activation-values"
+  ],
+  "210": [
+   "features",
+   "canny-pipeline"
+  ],
+  "211": [
+   "detection",
+   "map-and-precision-recall"
+  ],
+  "212": [
+   "backprop",
+   "activation-derivatives"
+  ],
+  "213": [
+   "diffusion",
+   "classifier-free-guidance"
+  ],
+  "214": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "215": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ],
+  "216": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ],
+  "217": [
+   "filtering",
+   "integral-image"
+  ],
+  "218": [
+   "cnnsize",
+   "conv-output-shape"
+  ],
+  "219": [
+   "filtering",
+   "contrast-and-histogram"
+  ],
+  "220": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "221": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "222": [
+   "ganvae",
+   "vae-reparameterisation"
+  ]
+ },
+ "2024T3_Q1_NA": {},
+ "2024T3_Q2_NA": {},
+ "2025T1_Q1_NA": {
+  "156": [
+   "filtering",
+   "gaussian-and-median-filter"
+  ],
+  "157": [
+   "features",
+   "harris-and-structure-tensor"
+  ],
+  "158": [
+   "cnnsize",
+   "conv-output-shape"
+  ],
+  "159": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "160": [
+   "optim",
+   "momentum-and-adam"
+  ],
+  "161": [
+   "filtering",
+   "contrast-and-histogram"
+  ],
+  "162": [
+   "filtering",
+   "gaussian-and-median-filter"
+  ],
+  "163": [
+   "backprop",
+   "activation-values"
+  ],
+  "164": [
+   "features",
+   "canny-pipeline"
+  ],
+  "165": [
+   "features",
+   "sift-stages-and-invariance"
+  ],
+  "166": [
+   "features",
+   "harris-and-structure-tensor"
+  ],
+  "167": [
+   "features",
+   "classic-descriptors-and-flow"
+  ],
+  "168": [
+   "backprop",
+   "activation-derivatives"
+  ],
+  "169": [
+   "cnnsize",
+   "receptive-field"
+  ],
+  "170": [
+   "filtering",
+   "image-ops-and-theorem"
+  ],
+  "171": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "172": [
+   "optim",
+   "momentum-and-adam"
+  ],
+  "173": [
+   "features",
+   "filter-role-matching"
+  ],
+  "174": [
+   "filtering",
+   "image-ops-and-theorem"
+  ],
+  "175": [
+   "optim",
+   "momentum-and-adam"
+  ],
+  "176": [
+   "filtering",
+   "convolution-vs-correlation"
+  ],
+  "177": [
+   "filtering",
+   "separable-filters"
+  ],
+  "178": [
+   "backprop",
+   "activation-derivatives"
+  ],
+  "179": [
+   "backprop",
+   "conv-backprop"
+  ],
+  "180": [
+   "features",
+   "edge-gradients-orientation"
+  ],
+  "181": [
+   "features",
+   "edge-gradients-orientation"
+  ],
+  "182": [
+   "features",
+   "canny-pipeline"
+  ],
+  "183": [
+   "features",
+   "canny-pipeline"
+  ],
+  "188": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ],
+  "189": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ]
+ },
+ "2025T1_Q2_NA": {
+  "242": [
+   "filtering",
+   "integral-image"
+  ],
+  "244": [
+   "cnnarch",
+   "architecture-designs"
+  ],
+  "245": [
+   "cnnarch",
+   "architecture-designs"
+  ],
+  "246": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "247": [
+   "detection",
+   "rpn-anchors-and-losses"
+  ],
+  "248": [
+   "detection",
+   "iou-and-nms"
+  ],
+  "249": [
+   "detection",
+   "iou-and-nms"
+  ],
+  "255": [
+   "cnnarch",
+   "gradcam-and-saliency"
+  ],
+  "256": [
+   "detection",
+   "map-and-precision-recall"
+  ],
+  "258": [
+   "rnn",
+   "vanishing-exploding-gradients"
+  ],
+  "268": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "269": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "270": [
+   "cnnsize",
+   "depthwise-separable-counts"
+  ],
+  "271": [
+   "cnnsize",
+   "depthwise-separable-counts"
+  ],
+  "272": [
+   "cnnsize",
+   "depthwise-separable-counts"
+  ],
+  "273": [
+   "cnnsize",
+   "depthwise-separable-counts"
+  ]
+ },
+ "2025T2_ET_AN": {
+  "83": [
+   "detection",
+   "fpn-and-detr"
+  ],
+  "84": [
+   "filtering",
+   "image-ops-and-theorem"
+  ],
+  "85": [
+   "filtering",
+   "image-ops-and-theorem"
+  ],
+  "86": [
+   "attention",
+   "vit-patching-and-cost"
+  ],
+  "87": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "88": [
+   "ssl",
+   "clip-and-vlm-tasks"
+  ],
+  "89": [
+   "optim",
+   "overfitting-and-tuning"
+  ],
+  "90": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "91": [
+   "features",
+   "filter-role-matching"
+  ],
+  "92": [
+   "filtering",
+   "separable-filters"
+  ],
+  "93": [
+   "features",
+   "filter-role-matching"
+  ],
+  "94": [
+   "detection",
+   "detector-paradigms"
+  ],
+  "95": [
+   "rnn",
+   "rnn-gating-and-architecture"
+  ],
+  "96": [
+   "segmentation",
+   "sam-promptable-segmentation"
+  ],
+  "97": [
+   "ganvae",
+   "gan-training-and-variants"
+  ],
+  "98": [
+   "diffusion",
+   "classifier-free-guidance"
+  ],
+  "99": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "100": [
+   "ssl",
+   "clip-and-vlm-tasks"
+  ],
+  "101": [
+   "optim",
+   "regularisation-and-norm"
+  ],
+  "102": [
+   "filtering",
+   "high-pass-kernels"
+  ],
+  "103": [
+   "filtering",
+   "contrast-and-histogram"
+  ],
+  "104": [
+   "optim",
+   "momentum-and-adam"
+  ],
+  "105": [
+   "diffusion",
+   "reverse-denoising-steps"
+  ],
+  "106": [
+   "diffusion",
+   "noise-schedule-variance"
+  ],
+  "107": [
+   "filtering",
+   "integral-image"
+  ],
+  "108": [
+   "cnnsize",
+   "conv-output-shape"
+  ],
+  "109": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ],
+  "110": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ],
+  "111": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "112": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "113": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "114": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "115": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "116": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "117": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "118": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "119": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "120": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "121": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "122": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "123": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "124": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "125": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "126": [
+   "backprop",
+   "activation-values"
+  ],
+  "127": [
+   "backprop",
+   "activation-values"
+  ],
+  "128": [
+   "backprop",
+   "activation-values"
+  ],
+  "129": [
+   "backprop",
+   "activation-values"
+  ],
+  "130": [
+   "backprop",
+   "activation-values"
+  ],
+  "131": [
+   "backprop",
+   "activation-values"
+  ]
+ },
+ "2025T2_ET_FN": {
+  "156": [
+   "features",
+   "edge-gradients-orientation"
+  ],
+  "157": [
+   "features",
+   "filter-role-matching"
+  ],
+  "158": [
+   "features",
+   "canny-pipeline"
+  ],
+  "159": [
+   "cnnarch",
+   "architecture-designs"
+  ],
+  "160": [
+   "backprop",
+   "activation-derivatives"
+  ],
+  "161": [
+   "features",
+   "sift-stages-and-invariance"
+  ],
+  "162": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "163": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "164": [
+   "segmentation",
+   "segnet-unpooling"
+  ],
+  "165": [
+   "optim",
+   "overfitting-and-tuning"
+  ],
+  "166": [
+   "filtering",
+   "separable-filters"
+  ],
+  "167": [
+   "features",
+   "filter-role-matching"
+  ],
+  "168": [
+   "detection",
+   "detector-paradigms"
+  ],
+  "169": [
+   "segmentation",
+   "sam-promptable-segmentation"
+  ],
+  "170": [
+   "segmentation",
+   "sam-promptable-segmentation"
+  ],
+  "171": [
+   "detection",
+   "fpn-and-detr"
+  ],
+  "172": [
+   "ganvae",
+   "gan-training-and-variants"
+  ],
+  "173": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "174": [
+   "ssl",
+   "clip-and-vlm-tasks"
+  ],
+  "175": [
+   "optim",
+   "regularisation-and-norm"
+  ],
+  "176": [
+   "filtering",
+   "high-pass-kernels"
+  ],
+  "177": [
+   "backprop",
+   "activation-derivatives"
+  ],
+  "178": [
+   "rnn",
+   "vanishing-exploding-gradients"
+  ],
+  "179": [
+   "filtering",
+   "contrast-and-histogram"
+  ],
+  "180": [
+   "filtering",
+   "gaussian-and-median-filter"
+  ],
+  "181": [
+   "optim",
+   "momentum-and-adam"
+  ],
+  "182": [
+   "diffusion",
+   "reverse-denoising-steps"
+  ],
+  "183": [
+   "diffusion",
+   "noise-schedule-variance"
+  ],
+  "184": [
+   "cnnsize",
+   "conv-output-shape"
+  ],
+  "185": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ],
+  "186": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ],
+  "187": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "188": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "189": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "190": [
+   "ganvae",
+   "vae-reparameterisation"
+  ],
+  "191": [
+   "backprop",
+   "activation-values"
+  ],
+  "192": [
+   "backprop",
+   "activation-values"
+  ],
+  "193": [
+   "backprop",
+   "activation-values"
+  ],
+  "194": [
+   "backprop",
+   "activation-values"
+  ],
+  "195": [
+   "backprop",
+   "activation-values"
+  ],
+  "196": [
+   "backprop",
+   "activation-values"
+  ],
+  "197": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "198": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "199": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "200": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "201": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "202": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "203": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "204": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "205": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "206": [
+   "ssl",
+   "blip-architecture"
+  ],
+  "207": [
+   "ssl",
+   "blip-architecture"
+  ]
+ },
+ "2025T2_Q1_NA": {
+  "157": [
+   "filtering",
+   "contrast-and-histogram"
+  ],
+  "161": [
+   "backprop",
+   "activation-values"
+  ],
+  "164": [
+   "features",
+   "canny-pipeline"
+  ],
+  "168": [
+   "filtering",
+   "gaussian-and-median-filter"
+  ],
+  "173": [
+   "filtering",
+   "image-ops-and-theorem"
+  ],
+  "174": [
+   "filtering",
+   "separable-filters"
+  ],
+  "179": [
+   "backprop",
+   "conv-backprop"
+  ],
+  "180": [
+   "cnnsize",
+   "conv-output-shape"
+  ],
+  "181": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "189": [
+   "features",
+   "classic-descriptors-and-flow"
+  ],
+  "190": [
+   "features",
+   "classic-descriptors-and-flow"
+  ]
+ },
+ "2025T2_Q2_NA": {
+  "234": [
+   "filtering",
+   "integral-image"
+  ],
+  "238": [
+   "cnnarch",
+   "architecture-designs"
+  ],
+  "251": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "252": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "278": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "279": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "280": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "281": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "282": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "283": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "284": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "285": [
+   "attention",
+   "attention-by-hand"
+  ]
+ },
+ "2025T3_ET_FN": {
+  "2": [
+   "cnnsize",
+   "conv-output-shape"
+  ],
+  "3": [
+   "filtering",
+   "contrast-and-histogram"
+  ],
+  "4": [
+   "attention",
+   "vit-patching-and-cost"
+  ],
+  "5": [
+   "ssl",
+   "clip-and-vlm-tasks"
+  ],
+  "6": [
+   "detection",
+   "fpn-and-detr"
+  ],
+  "7": [
+   "backprop",
+   "softmax-calculation"
+  ],
+  "8": [
+   "optim",
+   "overfitting-and-tuning"
+  ],
+  "9": [
+   "ganvae",
+   "generative-vs-discriminative"
+  ],
+  "10": [
+   "ganvae",
+   "generative-vs-discriminative"
+  ],
+  "11": [
+   "diffusion",
+   "classifier-free-guidance"
+  ],
+  "12": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "13": [
+   "filtering",
+   "integral-image"
+  ],
+  "14": [
+   "cnnsize",
+   "conv-output-shape"
+  ],
+  "15": [
+   "optim",
+   "training-iterations"
+  ],
+  "16": [
+   "optim",
+   "regularisation-and-norm"
+  ],
+  "17": [
+   "backprop",
+   "softmax-calculation"
+  ],
+  "18": [
+   "optim",
+   "regularisation-and-norm"
+  ],
+  "19": [
+   "rnn",
+   "vanishing-exploding-gradients"
+  ],
+  "20": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ]
+ },
+ "2025T3_Q2_NA": {
+  "130": [
+   "filtering",
+   "integral-image"
+  ],
+  "131": [
+   "detection",
+   "detector-paradigms"
+  ],
+  "132": [
+   "detection",
+   "detector-paradigms"
+  ],
+  "133": [
+   "detection",
+   "detector-paradigms"
+  ],
+  "134": [
+   "cnnarch",
+   "architecture-designs"
+  ],
+  "135": [
+   "cnnarch",
+   "architecture-designs"
+  ],
+  "136": [
+   "detection",
+   "iou-and-nms"
+  ],
+  "137": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "138": [
+   "segmentation",
+   "task-matching-and-outputs"
+  ],
+  "139": [
+   "rnn",
+   "rnn-gating-and-architecture"
+  ],
+  "140": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "141": [
+   "rnn",
+   "vanishing-exploding-gradients"
+  ],
+  "142": [
+   "rnn",
+   "vanishing-exploding-gradients"
+  ],
+  "143": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "144": [
+   "detection",
+   "rpn-anchors-and-losses"
+  ],
+  "145": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "146": [
+   "cnnarch",
+   "gradcam-and-saliency"
+  ],
+  "147": [
+   "rnn",
+   "vanishing-exploding-gradients"
+  ],
+  "148": [
+   "rnn",
+   "rnn-gating-and-architecture"
+  ],
+  "149": [
+   "rnn",
+   "rnn-gating-and-architecture"
+  ],
+  "150": [
+   "rnn",
+   "rnn-gating-and-architecture"
+  ],
+  "151": [
+   "rnn",
+   "rnn-gating-and-architecture"
+  ],
+  "152": [
+   "rnn",
+   "rnn-gating-and-architecture"
+  ],
+  "153": [
+   "rnn",
+   "rnn-gating-and-architecture"
+  ],
+  "154": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "155": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "156": [
+   "cnnsize",
+   "depthwise-separable-counts"
+  ],
+  "157": [
+   "cnnsize",
+   "depthwise-separable-counts"
+  ],
+  "158": [
+   "cnnsize",
+   "depthwise-separable-counts"
+  ],
+  "159": [
+   "cnnsize",
+   "depthwise-separable-counts"
+  ],
+  "160": [
+   "rnn",
+   "rnn-param-count"
+  ],
+  "161": [
+   "rnn",
+   "rnn-param-count"
+  ],
+  "162": [
+   "rnn",
+   "rnn-param-count"
+  ],
+  "163": [
+   "rnn",
+   "rnn-param-count"
+  ],
+  "164": [
+   "rnn",
+   "rnn-param-count"
+  ],
+  "165": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "166": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "167": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "168": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "169": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "170": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "171": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "172": [
+   "attention",
+   "attention-by-hand"
+  ]
+ },
+ "2026T1_ET_FN": {
+  "2": [
+   "filtering",
+   "image-memory-size"
+  ],
+  "3": [
+   "filtering",
+   "convolution-vs-correlation"
+  ],
+  "4": [
+   "cnnsize",
+   "conv-output-shape"
+  ],
+  "5": [
+   "features",
+   "edge-gradients-orientation"
+  ],
+  "6": [
+   "features",
+   "sift-stages-and-invariance"
+  ],
+  "7": [
+   "filtering",
+   "gaussian-and-median-filter"
+  ],
+  "8": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ],
+  "9": [
+   "optim",
+   "momentum-and-adam"
+  ],
+  "10": [
+   "optim",
+   "regularisation-and-norm"
+  ],
+  "11": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "12": [
+   "cnnsize",
+   "receptive-field"
+  ],
+  "13": [
+   "detection",
+   "detector-paradigms"
+  ],
+  "14": [
+   "segmentation",
+   "task-matching-and-outputs"
+  ],
+  "15": [
+   "rnn",
+   "vanishing-exploding-gradients"
+  ],
+  "16": [
+   "features",
+   "harris-and-structure-tensor"
+  ],
+  "17": [
+   "optim",
+   "regularisation-and-norm"
+  ],
+  "18": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "19": [
+   "detection",
+   "iou-and-nms"
+  ],
+  "20": [
+   "ssl",
+   "contrastive-and-infonce"
+  ],
+  "21": [
+   "cnnsize",
+   "conv-output-shape"
+  ],
+  "22": [
+   "cnnsize",
+   "mlp-param-count"
+  ],
+  "23": [
+   "cnnsize",
+   "depthwise-separable-counts"
+  ]
+ },
+ "2026T1_Q1_NA": {},
+ "2026T1_Q2_NA": {
+  "7": [
+   "cnnarch",
+   "transfer-learning-finetuning"
+  ]
+ },
+ "2026T2_ET_FN": {
+  "2": [
+   "filtering",
+   "image-memory-size"
+  ],
+  "3": [
+   "filtering",
+   "convolution-vs-correlation"
+  ],
+  "4": [
+   "features",
+   "edge-gradients-orientation"
+  ],
+  "5": [
+   "filtering",
+   "gaussian-and-median-filter"
+  ],
+  "6": [
+   "features",
+   "sift-stages-and-invariance"
+  ],
+  "7": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ],
+  "8": [
+   "optim",
+   "momentum-and-adam"
+  ],
+  "9": [
+   "optim",
+   "overfitting-and-tuning"
+  ],
+  "10": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "11": [
+   "backprop",
+   "conv-backprop"
+  ],
+  "12": [
+   "cnnarch",
+   "resnet-and-skip-connections"
+  ],
+  "13": [
+   "cnnarch",
+   "architecture-designs"
+  ],
+  "14": [
+   "cnnarch",
+   "transfer-learning-finetuning"
+  ],
+  "15": [
+   "detection",
+   "detector-paradigms"
+  ],
+  "16": [
+   "segmentation",
+   "task-matching-and-outputs"
+  ],
+  "17": [
+   "rnn",
+   "rnn-gating-and-architecture"
+  ],
+  "18": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "19": [
+   "attention",
+   "vit-patching-and-cost"
+  ],
+  "20": [
+   "ganvae",
+   "generative-vs-discriminative"
+  ],
+  "21": [
+   "diffusion",
+   "classifier-free-guidance"
+  ],
+  "22": [
+   "filtering",
+   "gaussian-and-median-filter"
+  ],
+  "23": [
+   "optim",
+   "regularisation-and-norm"
+  ],
+  "24": [
+   "cnnarch",
+   "architecture-designs"
+  ],
+  "25": [
+   "detection",
+   "detector-paradigms"
+  ],
+  "26": [
+   "rnn",
+   "rnn-gating-and-architecture"
+  ],
+  "27": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "28": [
+   "ganvae",
+   "generative-vs-discriminative"
+  ],
+  "29": [
+   "ssl",
+   "contrastive-and-infonce"
+  ],
+  "30": [
+   "cnnsize",
+   "conv-output-shape"
+  ],
+  "31": [
+   "filtering",
+   "gaussian-and-median-filter"
+  ],
+  "32": [
+   "backprop",
+   "chain-rule-and-graphs"
+  ],
+  "33": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "34": [
+   "cnnsize",
+   "depthwise-separable-counts"
+  ],
+  "35": [
+   "rnn",
+   "rnn-param-count"
+  ],
+  "36": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "37": [
+   "ganvae",
+   "vae-kl-and-vqvae"
+  ],
+  "38": [
+   "diffusion",
+   "ddpm-forward-sample"
+  ]
+ },
+ "2026T2_Q1_NA": {
+  "2": [
+   "features",
+   "canny-pipeline"
+  ],
+  "3": [
+   "optim",
+   "momentum-and-adam"
+  ],
+  "4": [
+   "features",
+   "sift-stages-and-invariance"
+  ],
+  "5": [
+   "filtering",
+   "separable-filters"
+  ],
+  "6": [
+   "backprop",
+   "softmax-calculation"
+  ],
+  "7": [
+   "filtering",
+   "integral-image"
+  ],
+  "8": [
+   "filtering",
+   "contrast-and-histogram"
+  ],
+  "10": [
+   "cnnsize",
+   "conv-output-shape"
+  ],
+  "12": [
+   "filtering",
+   "gaussian-and-median-filter"
+  ],
+  "13": [
+   "filtering",
+   "high-pass-kernels"
+  ],
+  "14": [
+   "features",
+   "harris-and-structure-tensor"
+  ]
+ },
+ "2026T2_Q2_NA": {
+  "2": [
+   "cnnarch",
+   "resnet-and-skip-connections"
+  ],
+  "3": [
+   "cnnarch",
+   "architecture-designs"
+  ],
+  "4": [
+   "cnnarch",
+   "architecture-designs"
+  ],
+  "5": [
+   "cnnarch",
+   "transfer-learning-finetuning"
+  ],
+  "6": [
+   "cnnarch",
+   "gradcam-and-saliency"
+  ],
+  "7": [
+   "detection",
+   "detector-paradigms"
+  ],
+  "8": [
+   "detection",
+   "rpn-anchors-and-losses"
+  ],
+  "9": [
+   "segmentation",
+   "task-matching-and-outputs"
+  ],
+  "10": [
+   "attention",
+   "transformer-architecture"
+  ],
+  "11": [
+   "cnnarch",
+   "resnet-and-skip-connections"
+  ],
+  "12": [
+   "cnnarch",
+   "architecture-designs"
+  ],
+  "13": [
+   "detection",
+   "detector-paradigms"
+  ],
+  "14": [
+   "rnn",
+   "vanishing-exploding-gradients"
+  ],
+  "15": [
+   "cnnarch",
+   "transfer-learning-finetuning"
+  ],
+  "16": [
+   "detection",
+   "rpn-anchors-and-losses"
+  ],
+  "17": [
+   "attention",
+   "seq2seq-attention-concepts"
+  ],
+  "18": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "19": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "20": [
+   "cnnsize",
+   "conv-param-and-cost"
+  ],
+  "21": [
+   "detection",
+   "rpn-anchors-and-losses"
+  ],
+  "22": [
+   "detection",
+   "iou-and-nms"
+  ],
+  "23": [
+   "attention",
+   "attention-by-hand"
+  ]
+ }
+}

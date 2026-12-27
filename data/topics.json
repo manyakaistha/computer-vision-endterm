@@ -1,0 +1,19 @@
+{
+ "held": "2026T2_ET_FN",
+ "tiers": {"A": "Must know", "B": "Should know", "C": "If time allows"},
+ "topics": [
+  {"id": "filtering", "name": "Image basics and filtering", "blurb": "Image memory size, contrast stretching, integral images, convolution vs cross-correlation, Gaussian, median, high-pass and separable filters"},
+  {"id": "features", "name": "Edges, corners, SIFT and classic features", "blurb": "Gradients, Sobel, Canny, LoG and DoG, Harris corners, SIFT stages and invariance, Gabor texture, MSER, RANSAC, BoW, VLAD and optical flow"},
+  {"id": "cnnsize", "name": "CNN output sizes, parameters and MACs", "blurb": "1D and 2D output shapes, weight sharing, standard and depthwise-separable parameter counts, MLP weights and receptive fields"},
+  {"id": "backprop", "name": "Backpropagation, activations and softmax", "blurb": "Chain rule and computation graphs, shared kernel gradients, activation values and derivatives, softmax probabilities"},
+  {"id": "optim", "name": "Optimisers, regularisation and evaluation", "blurb": "Momentum and Adam, L1/L2, dropout, early stopping, mixup, BatchNorm, overfitting, validation, k-fold CV and training iterations"},
+  {"id": "cnnarch", "name": "CNN architectures, transfer learning and visualisation", "blurb": "AlexNet, ResNet shortcuts, Inception, depthwise-separable CNNs, fine-tuning pretrained models, Grad-CAM, feature visualisation and style transfer"},
+  {"id": "detection", "name": "Object detection and evaluation", "blurb": "Two-stage vs single-stage detectors, RPN and bounding-box regression, YOLO, SSD, RetinaNet, FPN, DETR, IoU, NMS and mAP"},
+  {"id": "segmentation", "name": "Semantic, instance and promptable segmentation", "blurb": "Semantic vs instance vs detection tasks, dense prediction outputs, SegNet max unpooling and SAM zero-shot promptable segmentation"},
+  {"id": "rnn", "name": "RNN, LSTM, GRU and sequences", "blurb": "Unrolled forward pass, parameter counts, many-to-one tasks, BPTT, vanishing and exploding gradients, gating, video order and BLEU"},
+  {"id": "attention", "name": "Attention, Transformers and ViT", "blurb": "Seq2seq alignment and context vectors, softmax weights, Q/K/V self-attention, positional encoding, Transformer blocks and ViT patching"},
+  {"id": "ganvae", "name": "GANs, VAEs and autoencoders", "blurb": "Generative vs discriminative models, adversarial training, StyleGAN, ProgressiveGAN, VAE KL and reparameterisation, VQ-VAE, MIG and PCA equivalence"},
+  {"id": "diffusion", "name": "Diffusion models and guidance", "blurb": "DDPM forward noising, linear noise schedules, reverse denoising steps and classifier-free guidance scale"},
+  {"id": "ssl", "name": "Contrastive, self-supervised, CLIP and BLIP", "blurb": "SimCLR, MoCo, InfoNCE loss, CLIP cosine similarity and temperature, BLIP multimodal architecture, VQA, few-shot and adversarial attacks"}
+ ]
+}
