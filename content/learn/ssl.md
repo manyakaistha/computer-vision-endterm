@@ -301,7 +301,7 @@ For $x = [2, 4, 6]^\top$, $\nabla_x L = [0.8, -0.2, 0.0]^\top$, and $\epsilon = 
 - **InfoNCE log**: use $-\ln(p^+)$ ($0.3307$), not $-\log_{10}(p^+)$ ($0.1436$).
 - **Temperature**: smaller $\tau$ **sharpens** softmax; it does not flatten it.
 - **SimCLR positives**: two augmented views of one image, not two unrelated images sharing a predicted class.
-- **CLIP claims**: trained with contrastive cross-entropy on captions and works zero-shot; no fixed class labels, no rotation/inpainting pretext tasks.
+- **CLIP claims**: trained with contrastive cross-entropy on captions and works zero-shot; no fixed class labels, no rotation/inpainting pretext tasks. (The May 2025 afternoon key marked only cosine similarity C and omitted cross-entropy A; actually both A and C are true.)
 - **BLIP labels**: `<CLS>` (`8`) with `5` and ITC (`10`); `<Encode>` (`2`) with `7`, `4`, and ITM (`11`); `<Decode>` (`9`) with `3`, `6`, and `LM`.
 - **Triplet loss**: add $+\alpha$ and clamp to `0` (`-11` is wrong, `0` is right); $d(a, n)$ must be at least $\alpha$ **greater** than $d(a, p)$.
 - **Siamese weights**: count shared parameters once, not multiplied by branch count.

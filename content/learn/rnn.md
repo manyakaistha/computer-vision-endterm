@@ -150,7 +150,7 @@ For $g = (6, 8)$ and $\tau = 5$: $\lVert g \rVert_2 = \sqrt{6^2 + 8^2} = 10 > 5$
 | Reversing sequence | No | No | Seq2seq alignment trick only |
 
 :::note Disputed May 2025 key
-One May 2025 key also marked reversing the input sequence as a gradient fix. It only shortens early translation dependencies (Sutskever et al., 2014) and is not a general augmentation fix for gradient decay or explosion.
+The May 2025 morning key marked reversing the input sequence (D) as a gradient fix alongside A and C. It only shortens early translation dependencies (Sutskever et al., 2014) and is not a general fix for vanishing or exploding gradients.
 :::
 
 {{pyq:6406531862833}}

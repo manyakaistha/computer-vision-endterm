@@ -18,7 +18,7 @@ async function answer(p, right, clean = true) {
   for (const id of await p.$$eval('.q', x => x.map(e => e.id.slice(2)))) {
     const q = await p.evaluate(i => BANK.byId[i], id), ok = right(q); if (clean) { assert.ok(!q.alt, 'disputed key served: ' + id); assert.ok(q.p !== await p.evaluate(() => BANK.held), 'held paper served: ' + id); }
     if (q.t === 'txt') await p.fill(`#n-${id}`, ok ? q.a.T[0] : 'zz'); else if (q.t === 'num') await p.fill(`#n-${id}`, String(ok ? q.a.v ?? (q.a.lo + q.a.hi) / 2 : q.a.hi + 999));
-    else for (const l of ok ? q.a.L : q.o.map(o => o[0]).filter(l => !q.a.L.includes(l)).slice(0, 1)) await p.click(`#q-${id} label:has(input[value="${l}"])`);
+    else for (const l of ok ? q.a.L : [...q.o.map(o => o[0]).filter(l => !q.a.L.includes(l)), q.a.L[0]].slice(0, 1) /* every option right: tick only one */) await p.click(`#q-${id} label:has(input[value="${l}"])`);
   }
 }
 const S = {
@@ -242,7 +242,9 @@ const S = {
     await p.selectOption('[name=topic]', 'cnnsize'); const c = await p.$$eval('.item', x => x.length), cnnCount = await p.evaluate(() => BANK.questions.filter(q => q.top === 'cnnsize').length); assert.equal(c, cnnCount); assert.ok(c > 5 && c < tot); await p.fill('[name=find]', 'zzzz'); assert.ok(await p.$('#list .empty')); return [p, `${n.length} papers, ${tot} questions listed`];
   },
   async pages(size) {
-    const p = await fresh(size), w = size?.width || 1280; await go(p, 'index.html'); const links = [...new Set(await p.$$eval('.side a', a => a.map(x => x.getAttribute('href'))))]; let n = 0;
+    const p = await fresh(size), w = size?.width || 1280; await go(p, 'index.html');
+    if (!size) { await p.setViewportSize({ width: 1280, height: 800 }); const end = p.locator('.side a').last(), h = await end.getAttribute('href'); await end.click(); await p.waitForURL(u => u.href.endsWith(h)); await go(p, 'index.html'); } /* the last sidebar link can be reached */
+    const links = [...new Set(await p.$$eval('.side a', a => a.map(x => x.getAttribute('href'))))]; let n = 0;
     for (const l of links) { await go(p, l); const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 1) assert.fail(`${l} scrolls sideways by ${o}px at ${w}: ` + await p.evaluate(() => { const bad = [...document.querySelectorAll('main *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1); return bad.slice(0, 6).map(e => e.tagName + '.' + (e.className.baseVal ?? e.className) + ' ' + e.textContent.slice(0, 60)).join(' | '); })); assert.ok(await p.$('h1'), l); for (const d of await p.$$('details > summary.btn')) await d.click(); await p.waitForTimeout(150); assert.ok(await p.evaluate(() => [...document.images].filter(i => i.complete && !i.naturalWidth).length) === 0, l + ' broken image'); assert.equal(await p.evaluate(() => /\bNaN\b(?! *\))|undefined(?! at)/.test([...document.querySelectorAll('.widget, .q')].map(x => x.innerText).join(' '))), false, l + ' shows NaN'); for (const f of await p.$$('.widget input[type=number]')) { await f.fill('3'); } if (await p.$('.widget')) assert.ok(await p.$eval('.widget', x => x.innerText.length > 40), l); await p.screenshot({ path: `${shots}${l.replace('.html', '')}-${w}.png`, fullPage: true }); n++; }
     return [p, `${n} pages at ${w}px`];
   },

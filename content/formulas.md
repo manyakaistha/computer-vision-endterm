@@ -12,7 +12,7 @@ These are the exact conventions used by the official answer keys in this course.
 | Momentum | $V_t = \gamma V_{t-1} + \alpha g_t$, then $\theta_{t+1} = \theta_t - V_t$ | Not PyTorch's $\theta_t - \alpha(\gamma V_{t-1} + g_t)$ |
 | IoU box widths | Exclusive / continuous: $x_2 - x_1$ and $y_2 - y_1$ | Inclusive pixel count adds $+1$ per side |
 | Guidance (CFG) | $\tilde{\epsilon} = \epsilon_\varnothing + \gamma(\epsilon_c - \epsilon_\varnothing)$ | $\gamma = 0$ is unconditional; $\gamma = 1$ is conditional |
-| Logs | Natural log $\ln$ (base $e$) | Used in softmax, softplus, InfoNCE and VAE KL |
+| Logs | Natural log $\ln$ (base $e$) | Used in cross-entropy, softplus, InfoNCE and VAE KL |
 | Integral image | 1-indexed with $0$ outside row $0$ and col $0$ | Row/col $r_1 - 1$ sits just before the box |
 | Batch iterations | Floor $\lfloor N / B \rfloor$ when last partial batch is dropped | Ceiling $\lceil N / B \rceil$ when it is kept |
 
@@ -38,6 +38,8 @@ These are the exact conventions used by the official answer keys in this course.
 
 Parameter count never depends on image height or width because weights are shared across space. Output spatial size and MACs do.
 
+Disputed key: The May 2025 morning key marked `100` for two successive $6\times 6$ convolutions ($P=1, S=2$) on a $64\times 64$ input; the floor formula gives $31$, then $14$.
+
 ## Image basics and filtering
 
 | What | Formula | Tiny example |
@@ -54,7 +56,7 @@ Parameter count never depends on image height or width because weights are share
 | Filter type | Weight sum | Effect | Examples |
 |---|---|---|---|
 | Low-pass (smoothing) | $1$ (positive weights) | Blurs noise, preserves flat regions | Box/mean, Gaussian |
-| High-pass (edge) | $0$ (positive and negative) | Drops flat regions, highlights edges | Sobel $G_x, G_y$, Prewitt, Laplacian, $[-1, 1]$ |
+| High-pass (edge) | $0$ (positive and negative) | Drops flat regions, highlights edges (course convention; Sobel and Prewitt are strictly band-pass) | Sobel $G_x, G_y$, Prewitt, Laplacian, $[-1, 1]$ |
 | Median (non-linear) | Not a linear kernel | Removes salt-and-pepper noise, keeps sharp edges | Sorted window middle |
 
 ## Optimisers, regularisation and evaluation
@@ -65,7 +67,7 @@ Parameter count never depends on image height or width because weights are share
 | Momentum (PyTorch SGD) | $V_t = \gamma V_{t-1} + g_t,\quad \theta_{t+1} = \theta_t - \alpha V_t$ | Same numbers $\Rightarrow V_t=0.7, \theta_{t+1}=0.86$ |
 | L2 weight decay step | $w \leftarrow (1 - \eta\lambda)w - \eta g$ | $w=2, g=0.5, \lambda=0.1, \eta=0.5 \Rightarrow 1.65$ |
 | Mixup | $\tilde{x}=\lambda x_i+(1-\lambda)x_j,\quad \tilde{y}=\lambda y_i+(1-\lambda)y_j$ | $\lambda=0.7, x_i=10, x_j=0 \Rightarrow \tilde{x}=7$ |
-| BatchNorm (train) | $\hat{x} = \dfrac{x - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}$, then $\gamma\hat{x} + \beta$ | $[2,4,6]$: $\mu=4, \sigma^2=8/3$, $\hat{x}(6)=1.2247$ |
+| BatchNorm (train) | $\hat{x} = \dfrac{x - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}$, then $\gamma\hat{x} + \beta$ | $[2,4,6]$: $\mu=4, \sigma^2=8/3$, $\hat{x}(6)=1.2247$ ($\epsilon\to 0, \gamma=1, \beta=0$) |
 | Iterations per epoch | $\lfloor N / B \rfloor$ (drop last) or $\lceil N / B \rceil$ (keep last) | $N=500, B=32 \Rightarrow 15$ (drop) or $16$ (keep) |
 
 | Concept | Fact for true-or-false questions |
@@ -78,6 +80,8 @@ Parameter count never depends on image height or width because weights are share
 | BatchNorm mode | Train uses mini-batch stats and updates running stats. Eval uses frozen running stats |
 | Data splits | Train fits weights. Validation tunes hyperparameters ($k$-fold CV if small). Test stays untouched until the end |
 | Overfitting | Train loss keeps falling while validation loss rises steadily |
+
+Disputed key: Both May 2025 keys (morning and afternoon) marked classic Dropout test-time scaling by $p$ alongside option B; the usual definition gives keep rate $1 - p$.
 
 ## Backpropagation, activations and softmax
 
@@ -101,6 +105,8 @@ Parameter count never depends on image height or width because weights are share
 
 Useful identity: $\sigma(x) = \dfrac{\tanh(x/2) + 1}{2}$, never $(\tanh(x) - 1)/2$.
 
+Disputed key: The May 2025 afternoon key marked `0.99` (truncated) for $\sigma(26.01)$; the exact value rounds to `1.00` (`1`).
+
 ## Attention, Transformers and ViT
 
 | What | Formula | Tiny example |
@@ -113,6 +119,8 @@ Useful identity: $\sigma(x) = \dfrac{\tanh(x/2) + 1}{2}$, never $(\tanh(x) - 1)/
 | Pairwise attention matrix | $N \times N$ entries per head | $196$ patches $\Rightarrow 38{,}416$ scores per head |
 
 ViT order of operations: split into $P\times P$ patches $\to$ flatten and linearly project $\to$ prepend learnable `[CLS]` token $\to$ add positional embeddings $\to$ Transformer encoder blocks (all keeping constant resolution).
+
+Disputed key: The September 2025 morning key marked linear projection (B) immediately before adding positional embeddings; the usual ViT order prepends the `[CLS]` token (C) first.
 
 | Statement | True or false |
 |---|---|
@@ -128,7 +136,7 @@ ViT order of operations: split into $P\times P$ patches $\to$ flatten and linear
 |---|---|---|
 | VAE reparameterisation | $z = \mu + \sigma \odot \epsilon$, $\epsilon\sim\mathcal{N}(0,I)$ | $\mu=[0.5,-0.2], \sigma=[0.4,0.5], \epsilon=[1,-2] \Rightarrow [0.9,-1.2]$ |
 | VAE KL to $\mathcal{N}(0, I)$ | $-\dfrac{1}{2}\sum_j \left(1 + \ln\sigma_j^2 - \mu_j^2 - \sigma_j^2\right)$ | $\mu=[0.5,-1], \sigma=[1,2] \Rightarrow 1.4319$ |
-| Equivalent KL form | $\dfrac{1}{2}\sum_j \left(\mu_j^2 + \sigma_j^2 - 1 - \ln\sigma_j^2\right)$ | Same numbers: $\frac{1}{2}(0.25 + 3 - 1.3863) = 1.4319$ |
+| Equivalent KL form | $\dfrac{1}{2}\sum_j \left(\mu_j^2 + \sigma_j^2 - 1 - \ln\sigma_j^2\right)$ | Same numbers: $\frac{1}{2}(0.25 + 4 - 1.3863) = 1.4319$ |
 | VAE objective | Maximize ELBO $= \mathbb{E}[\ln p(x\mid z)] - D_{\text{KL}}(q(z\mid x)\Vert p(z))$ | Lower bound on intractable $\ln p(x)$ |
 
 | Model / term | Fact for true-or-false questions |
@@ -141,6 +149,8 @@ ViT order of operations: split into $P\times P$ patches $\to$ flatten and linear
 | VQ-VAE | Uses a discrete codebook lookup table of $K$ learnable embedding vectors |
 | Linear autoencoder | With MSE loss and bottleneck $k$, learns the same subspace as top-$k$ PCA |
 | MIG | Mutual Information Gap measures disentanglement of latent factors |
+
+Disputed key: The May 2025 morning key marked C ("StyleGAN mapping FC layers do not change dimension") as false alongside D; actually only D is false, since StyleGAN maps $\mathbb{R}^{512} \to \mathbb{R}^{512}$.
 
 ## Object detection and evaluation
 
@@ -210,6 +220,8 @@ Watch out: smaller temperature $\tau$ sharpens the softmax distribution (pushes 
 | BLIP | MED architecture: ViT image encoder + BERT text encoder (`<CLS>`) + image-grounded text encoder (`<Encode>`) + causal decoder (`<Decode>`); losses $L_{\text{ITC}}, L_{\text{ITM}}, L_{\text{LM}}$ |
 | Adversarial attacks | FGSM and PGD are white-box (need gradients of the model) |
 
+Disputed key: The May 2025 afternoon key marked only cosine similarity (C) as true for CLIP, omitting cross-entropy loss (A); both A and C are true.
+
 ## RNN, LSTM, GRU and sequences
 
 | What | Formula | Tiny example |
@@ -226,6 +238,8 @@ Watch out: smaller temperature $\tau$ sharpens the softmax distribution (pushes 
 | Mitigations | Gradient clipping (for exploding), LSTM/GRU gating (for vanishing), better init / residual connections |
 | Reversing source input | Seq2seq alignment trick (Sutskever), not a fix for vanishing gradients |
 
+Disputed key: The May 2025 morning key also marked reversing the input sequence (D) as a gradient fix alongside A and C; it is only a seq2seq alignment trick.
+
 ## Diffusion models and guidance
 
 | What | Formula | Tiny example |
@@ -233,7 +247,7 @@ Watch out: smaller temperature $\tau$ sharpens the softmax distribution (pushes 
 | DDPM forward sample | $x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1 - \bar{\alpha}_t}\,\epsilon$ | $\bar{\alpha}_t=0.64, x_0=1.5, \epsilon=0.5 \Rightarrow 0.8(1.5)+0.6(0.5)=1.5$ |
 | CFG guided noise | $\tilde{\epsilon} = \epsilon_\varnothing + \gamma(\epsilon_c - \epsilon_\varnothing)$ | $\epsilon_\varnothing=0.2, \epsilon_c=0.8, \gamma=2 \Rightarrow 1.4$ |
 | Reverse variance steps | $\left\lceil \dfrac{v_{\text{start}} - v_{\text{target}}}{\Delta v_{\text{step}}} \right\rceil$ | $v: 0.80 \to 0.05$, $\Delta=0.03 \Rightarrow 25$ steps ($0.06 \Rightarrow \lceil 24.67 \rceil = 25$) |
-| Linear $\beta_t$ sum | $T \cdot \dfrac{\beta_1 + \beta_T}{2}$ | $\beta_1=0.01, \beta_T=0.04, T=100 \Rightarrow 2.5$ |
+| Linear $\beta_t$ sum | $T \cdot \dfrac{\beta_1 + \beta_T}{2}$ | $\beta_1=0.01, \beta_T=0.04, T=100 \Rightarrow 2.5$ (exam sum; real DDPM variance is $1-\bar{\alpha}_T<1$) |
 
 CFG trade-off: $\gamma = 0$ is purely unconditional (more diverse). Raising $\gamma$ improves conditioning fidelity but lowers diversity at very high values. It does not guarantee zero mode collapse and does not use an external classifier.
 
@@ -241,13 +255,13 @@ CFG trade-off: $\gamma = 0$ is purely unconditional (more diverse). Raising $\ga
 
 | Architecture / method | Fact for true-or-false questions |
 |---|---|
-| AlexNet | Introduced Local Response Normalization (LRN), ReLU, and dropout on deep conv + large FC layers |
+| AlexNet | Popularized ReLU, dropout, and fixed (non-trainable) LRN on 5 conv + 3 FC layers |
 | ResNet | Skip (identity) connections let deep nets avoid degradation (higher training error than shallower plain nets) |
 | ResNet-50 bottleneck | Uses $1\times 1$ (reduce) $\to 3\times 3 \to 1\times 1$ (expand) convolutions |
 | MobileNet / Xception | Uses depthwise-separable convolutions to slash parameters and MACs |
 | Fine-tuning on small data | Freeze early layers or use small learning rate + regularisation to prevent overfitting and catastrophic forgetting |
-| Grad-CAM | Weights last conv feature maps by spatial average gradient; works on any trained CNN with no retraining |
-| Grad-CAM++ | Improves Grad-CAM on multiple object instances and occlusion using higher-order positive gradient weights |
+| Grad-CAM | Weights conv feature maps (usually last) by spatial average of pre-softmax logit gradients and applies ReLU; works on any trained CNN with no retraining |
+| Grad-CAM++ | Improves Grad-CAM on multiple object instances and occlusion using a pixel-wise weighted average of positive feature-map gradients (not raw pixels) |
 | Style transfer Gram matrix | $G_{ij} = \sum_k F_{ik} F_{jk}$ (channel correlation, shape $C\times C$); captures texture/style without spatial layout |
 
 ## Semantic, instance and promptable segmentation
@@ -262,4 +276,4 @@ CFG trade-off: $\gamma = 0$ is purely unconditional (more diverse). Raising $\ga
 | Model | Fact for true-or-false questions |
 |---|---|
 | SegNet | Encoder $2\times 2$ max-pool saves 2-bit `(row, col)` index (`00` top-left, `01` top-right, `10` bottom-left, `11` bottom-right). Decoder unpools into saved slot and fills others with $0$ |
-| SAM | Promptable (points, boxes, masks), trained on SA-1B, class-agnostic, zero-shot on unseen objects. Not label-assigning, not tiny-hardware, not perfect |
+| SAM | Promptable (points, boxes, text, masks), trained on SA-1B, class-agnostic, zero-shot on unseen objects. Not label-assigning, not tiny-hardware, not perfect |

@@ -84,6 +84,10 @@ Feed layer 1's integer output into layer 2 and floor each layer separately. A **
 - Layer 1: $\lfloor (45 + 2 - 4)/2 \rfloor + 1 = \lfloor 21.5 \rfloor + 1 = 22$.
 - Layer 2: $\lfloor (22 + 2 - 4)/2 \rfloor + 1 = \lfloor 10.0 \rfloor + 1 = 11$. Result: $11 \times 11$.
 
+:::note Disputed May 2025 key
+The May 2025 morning key marked `100` for two successive $6 \times 6$ convs ($P = 1, S = 2$) on a $64 \times 64$ input; the floor formula applied twice gives `31`, then `14`.
+:::
+
 {{pyq:6406532136836}}
 
 {{pyq:6406531431371}}
@@ -339,7 +343,7 @@ The same rule explains why increasing stride does not require removing nonlinear
 ## Do not lose marks here
 
 :::trap Common exam traps
-- **Using $P$ instead of $2P$:** on $45 \times 45, K = 4, P = 1, S = 2$, $2P$ gives $22$; $P$ wrongly gives $21$.
+- **Using $P$ instead of $2P$:** on $44 \times 44, K = 4, P = 1, S = 2$, $2P$ gives $22$; $P$ wrongly gives $21$.
 - **Forgetting $+1$:** on $28 \times 28, K = 3, P = 0, S = 1$, output is $26$, not $25$.
 - **Ceiling instead of floor:** $\lfloor 21.5 \rfloor + 1 = 22$, never $23$. Floor inside each stacked layer.
 - **Spatial size inside conv weights:** doubling $40 \times 40$ to $80 \times 80$ quadruples MACs; weights stay fixed.

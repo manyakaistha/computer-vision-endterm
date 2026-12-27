@@ -230,7 +230,7 @@ Using the test set to pick hyperparameters or choose between models leaks test i
 
 - **Momentum form:** paper keys use $V_t = \gamma V_{t-1} + \alpha g_t$, $\theta_{t+1} = \theta_t - V_t$. PyTorch SGD puts $\alpha$ outside $V_t$, differing whenever $V_{t-1} \neq 0$.
 - **L1 vs L2:** L1 drives weights to exact zeros (diamond); L2 shrinks magnitudes smoothly (circle).
-- **Dropout scaling:** dropping fraction $p$ means classic test scaling uses keep rate $1 - p$, not $p$. (One disputed May 2025 key accepted both; mathematically only $1 - p$ is right.)
+- **Dropout scaling:** dropping fraction $p$ means classic test scaling uses keep rate $1 - p$, not $p$. (Both May 2025 keys, morning and afternoon, marked scaling by $p$ alongside option B; the usual definition gives $1 - p$.)
 - **Dropout target:** masks hidden activations, never bad training samples, and typically lowers training accuracy.
 - **Optimiser order:** RMSProp fixes Adagrad (not reverse). Adam merges RMSProp and Momentum (not Adagrad).
 - **BatchNorm modes:** batch stats plus running updates in training; frozen running stats in `model.eval()`.

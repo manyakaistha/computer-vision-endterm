@@ -202,7 +202,7 @@ Pixel-level self-attention explodes because cost scales as $N^2$. A Vision Trans
 - **Class token `[CLS]`:** one learnable vector prepended to give length $N + 1$, used for classification.
 - **Positional embeddings:** learnable $E_{\text{pos}} \in \mathbb{R}^{(N+1) \times D}$ added to all $N + 1$ tokens.
 
-Exact ViT order: **Image patching $\to$ Linear projection of flattened patches $\to$ Class token $\to$ Positional embedding $\to$ Transformer encoder $\to$ Classification head**. Classification ViTs have no decoder. *(Note: one September 2025 key skipped the class token and jumped straight from projection to $E_{\text{pos}}$; strictly, `[CLS]` is prepended first so it also receives a positional vector.)*
+Exact ViT order: **Image patching $\to$ Linear projection of flattened patches $\to$ Class token $\to$ Positional embedding $\to$ Transformer encoder $\to$ Classification head**. Classification ViTs have no decoder. *(The September 2025 morning key marked linear projection (B) immediately before positional embeddings; the usual ViT order prepends `[CLS]` (C) first so it also receives a positional vector.)*
 
 ### How cost grows with patch size
 

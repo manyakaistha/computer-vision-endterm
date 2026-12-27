@@ -226,7 +226,7 @@ Match the operator to the forward definition used in the question ("full" means 
 - **Backprop is not an optimizer**: backprop computes gradients; SGD and Adam update weights.
 - **Check the sign of the pre-activation for ReLU**: $\mathrm{ReLU}'(s) = 0$ when $s < 0$ and $1$ when $s > 0$. Watch for matching-question traps that flip $s < 0$ and $s \ge 0$.
 - **Forgetting the bias $b$ or flipping a minus sign**: in $s = w^\top x + b$, skipping $b$ corrupts every activation subquestion in a multi-part set.
-- **Sigmoid and tanh identities**: $\sigma(x) = (\tanh(x/2) + 1)/2$ (plus, not minus). Sigmoid is centered at $0.5$ and tanh at $0$ (do not swap them). $\sigma'$ is symmetric across the y-axis, not around the origin, and vanishes at saturation.
+- **Sigmoid and tanh identities**: $\sigma(x) = (\tanh(x/2) + 1)/2$ (plus, not minus). Sigmoid is centered at $0.5$ and tanh at $0$ (do not swap them). $\sigma'$ is symmetric across the y-axis, not around the origin, and vanishes at saturation. The May 2025 afternoon key marked `0.99` (truncated) for $\sigma(26.01)$; exact rounding to 2 decimals gives `1.00`.
 - **Softplus base and size**: use natural log $\ln$, not $\log_{10}$. For positive $s$, softplus is strictly greater than $s$ (e.g., $\ln(1 + e^2) \approx 2.13 > 2$).
 - **Softmax axis and rounding**: `dim=1` normalizes rows; rounding `0.6652` to 2 decimals gives `0.67`, not `0.66`. Do not divide raw logits without exponentiating first.
 - **Weight sharing vs max pooling**: a convolution kernel accumulates gradients from every spatial position where it was applied; max pooling routes a gradient only to the single winning pixel.

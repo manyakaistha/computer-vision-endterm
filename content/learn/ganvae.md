@@ -227,7 +227,7 @@ $$\min_G \max_D \; \mathbb{E}_{x \sim p_{\text{data}}}[\log D(x)] + \mathbb{E}_{
 
 - **Wrong:** $D(G(z)) \approx 1$ at GAN equilibrium. **Right:** $D(G(z)) = 0.5$ at equilibrium (and $\approx 0$ early in training).
 - **Wrong:** GANs perform explicit maximum likelihood estimation or require an encoder. **Right:** GANs are implicit density models trained with an adversarial game and need no encoder.
-- **Wrong:** StyleGAN's mapping network changes the dimension of $z$. **Right:** It keeps the dimension at $512$ and transforms the distribution instead.
+- **Wrong:** StyleGAN's mapping network changes the dimension of $z$. **Right:** It keeps the dimension at $512$ and transforms the distribution instead. (The May 2025 morning key marked this statement false alongside D; actually only D is false.)
 - **Wrong:** $G$ and $D$ are updated simultaneously in the same step. **Right:** They are updated sequentially, alternating with the other frozen.
 - **Wrong:** Taking $\sqrt{\sigma_i}$ in $z = \mu + \sigma \odot \epsilon$, or taking a dot product. **Right:** $\sigma_i$ is already standard deviation, and $\odot$ is elementwise.
 - **Wrong:** Using $\sigma_i$ instead of $\sigma_i^2$ in the VAE KL formula, or dropping the minus sign in $-\log \sigma_i^2$. **Right:** Use variance $\sigma_i^2$, and subtracting a negative log becomes addition.
