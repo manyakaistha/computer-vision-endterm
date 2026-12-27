@@ -13,6 +13,7 @@
     return f(n, d);
   };
   const int = n => Number.isFinite(n) ? Math.round(n).toLocaleString('en-IN') : 'n/a';
+  const kt = n => int(n).replace(/,/g, '{,}');
   const isInt = n => Number.isFinite(n) && Math.floor(n) === n;
   const fld = (n, l, v, a = '') => `<label>${l}<input type="number" name="${n}" value="${v}" ${a}></label>`;
   const txt = (n, l, v, a = '') => `<label>${l}<input type="text" name="${n}" value="${v}" ${a}></label>`;
@@ -66,7 +67,7 @@
   const W = {
     conv: {
       t: 'Convolution size, parameters and MACs',
-      d: 'Compares a standard 2D convolution against a depthwise-separable pair (depthwise + 1x1 pointwise) with the same input and output shapes.',
+      d: `Compares a standard 2D convolution against a depthwise-separable pair (depthwise + ${K('1 \\times 1')} pointwise) with the same input and output shapes.`,
       h: fld('H', `Input ${K('H')}`, 24, 'min=1 step=1') +
         fld('W', `Input ${K('W')}`, 24, 'min=1 step=1') +
         fld('Cin', `Channels ${K('C_{\\text{in}}')}`, 8, 'min=1 step=1') +
@@ -86,7 +87,7 @@
         const wx = (Wi + 2 * p - keff) / s;
         const Ho = Math.floor(hx) + 1;
         const Wo = Math.floor(wx) + 1;
-        if (Ho < 1 || Wo < 1) return err(`The effective kernel (${keff} x ${keff}) does not fit in the padded input (${H + 2 * p} x ${Wi + 2 * p}).`);
+        if (Ho < 1 || Wo < 1) return err(`The effective kernel (${K(`${keff} \\times ${keff}`)}) does not fit in the padded input (${K(`${H + 2 * p} \\times ${Wi + 2 * p}`)}).`);
         const stdP = Cout * (k * k * Cin + b);
         const stdM = Ho * Wo * Cout * k * k * Cin;
         const dwP = Cin * (k * k + b);
@@ -100,28 +101,28 @@
         const floored = !Number.isInteger(hx) || !Number.isInteger(wx);
         const keffLine = d > 1 ? eq(`k_{\\text{eff}} = ${d}(${k}-1)+1 = ${keff}`) : '';
         return (
-          `Output size: <span class="big">${Ho} x ${Wo} x ${Cout}</span>` +
+          `Output size: <span class="big">${K(`${Ho} \\times ${Wo} \\times ${Cout}`)}</span>` +
           keffLine +
           eq(`H_{\\text{out}} = \\left\\lfloor\\frac{${H}+2(${p})-${keff}}{${s}}\\right\\rfloor + 1 = ${Ho},\\quad W_{\\text{out}} = \\left\\lfloor\\frac{${Wi}+2(${p})-${keff}}{${s}}\\right\\rfloor + 1 = ${Wo}`) +
           (floored ? '<p class="w-note">Non-integer division is rounded down with floor.</p>' : '') +
           `<div class="table"><table><tr><th>Layer</th><th>Parameters</th><th>MACs (multiplications)</th></tr>` +
-          `<tr><td>Standard (${k}x${k})</td><td class="num"><b>${int(stdP)}</b></td><td class="num"><b>${int(stdM)}</b></td></tr>` +
-          `<tr><td>Depthwise (${k}x${k})</td><td class="num">${int(dwP)}</td><td class="num">${int(dwM)}</td></tr>` +
-          `<tr><td>Pointwise (1x1)</td><td class="num">${int(pwP)}</td><td class="num">${int(pwM)}</td></tr>` +
+          `<tr><td>Standard (${K(`${k} \\times ${k}`)})</td><td class="num"><b>${int(stdP)}</b></td><td class="num"><b>${int(stdM)}</b></td></tr>` +
+          `<tr><td>Depthwise (${K(`${k} \\times ${k}`)})</td><td class="num">${int(dwP)}</td><td class="num">${int(dwM)}</td></tr>` +
+          `<tr><td>Pointwise (${K('1 \\times 1')})</td><td class="num">${int(pwP)}</td><td class="num">${int(pwM)}</td></tr>` +
           `<tr><td>DW + PW total</td><td class="num"><b>${int(sepP)}</b></td><td class="num"><b>${int(sepM)}</b></td></tr>` +
-          `<tr><td>Ratio (DW+PW / Std)</td><td class="num">${f(pRatio, 4)} (${f(stdP / sepP, 2)}x fewer)</td><td class="num">${f(mRatio, 4)} (${f(stdM / sepM, 2)}x fewer)</td></tr></table></div>` +
-          eq(`\\text{Std params} = ${Cout}\\times(${k}\\times${k}\\times${Cin}${b ? '+1' : ''}) = ${stdP}`) +
-          eq(`\\text{DW params} = ${Cin}\\times(${k}\\times${k}${b ? '+1' : ''}) = ${dwP},\\quad \\text{PW params} = ${Cout}\\times(${Cin}${b ? '+1' : ''}) = ${pwP}`) +
-          eq(`\\text{Std MACs} = ${Ho}\\times${Wo}\\times${Cout}\\times${k}\\times${k}\\times${Cin} = ${stdM}`) +
-          eq(`\\text{DW MACs} = ${Ho}\\times${Wo}\\times${Cin}\\times${k}\\times${k} = ${dwM},\\quad \\text{PW MACs} = ${Ho}\\times${Wo}\\times${Cin}\\times${Cout} = ${pwM}`) +
-          `<p class="w-note">MACs count weight multiplications only (bias adds are excluded). Check the theoretical ratio ${K('1/C_{\\text{out}} + 1/k^2')} = ${f(1 / Cout + 1 / (k * k), 4)}.</p>`
+          `<tr><td>Ratio (DW+PW / Std)</td><td class="num">${f(pRatio, 4)} (${K(`${f(stdP / sepP, 2)}\\times`)} fewer)</td><td class="num">${f(mRatio, 4)} (${K(`${f(stdM / sepM, 2)}\\times`)} fewer)</td></tr></table></div>` +
+          eq(`\\text{Std params} = ${Cout}\\times(${k}\\times${k}\\times${Cin}${b ? '+1' : ''}) = ${kt(stdP)}`) +
+          eq(`\\text{DW params} = ${Cin}\\times(${k}\\times${k}${b ? '+1' : ''}) = ${kt(dwP)},\\quad \\text{PW params} = ${Cout}\\times(${Cin}${b ? '+1' : ''}) = ${kt(pwP)}`) +
+          eq(`\\text{Std MACs} = ${Ho}\\times${Wo}\\times${Cout}\\times${k}\\times${k}\\times${Cin} = ${kt(stdM)}`) +
+          eq(`\\text{DW MACs} = ${Ho}\\times${Wo}\\times${Cin}\\times${k}\\times${k} = ${kt(dwM)},\\quad \\text{PW MACs} = ${Ho}\\times${Wo}\\times${Cin}\\times${Cout} = ${kt(pwM)}`) +
+          `<p class="w-note">MACs count weight multiplications only (bias adds are excluded). Check the theoretical ratio ${K(`1/C_{\\text{out}} + 1/k^2 = ${f(1 / Cout + 1 / (k * k), 4)}`)}.</p>`
         );
       }
     },
 
     filter: {
-      t: '3x3 image filter (correlation vs convolution)',
-      d: 'Edit the 3x3 patch and kernel, or choose a preset. Convolution flips the kernel 180 degrees before multiplying.',
+      t: `${K('3 \\times 3')} image filter (correlation vs convolution)`,
+      d: `Edit the ${K('3 \\times 3')} patch and kernel, or choose a preset. Convolution flips the kernel 180 degrees before multiplying.`,
       h: `<div class="w-top">` +
         sel('preset', 'Preset', [
           ['gauss', 'Gaussian (1/16)', 1],
@@ -236,12 +237,12 @@
           j = jPrev * L.s;
           rows.push(
             `<tr><td>L${L.n}</td><td>${L.t}</td><td class="num">${L.k}, ${L.s}</td>` +
-            `<td class="num">${rPrev} + (${L.k}-1)&times;${jPrev} = <b>${r}</b></td>` +
-            `<td class="num">${jPrev}&times;${L.s} = <b>${j}</b></td></tr>`
+            `<td class="num">${K(`${rPrev} + (${L.k}-1)\\times${jPrev} = \\mathbf{${r}}`)}</td>` +
+            `<td class="num">${K(`${jPrev}\\times${L.s} = \\mathbf{${j}}`)}</td></tr>`
           );
         }
         return (
-          `Final receptive field: <span class="big">${r} x ${r}</span> &nbsp; Final jump: <span class="big">${j}</span>` +
+          `Final receptive field: <span class="big">${K(`${r} \\times ${r}`)}</span> &nbsp; Final jump: <span class="big">${j}</span>` +
           eq(`r_\\ell = r_{\\ell-1} + (k_\\ell - 1)\\,j_{\\ell-1}, \\qquad j_\\ell = j_{\\ell-1}\\,s_\\ell`) +
           `<div class="table"><table><tr><th>Layer</th><th>Type</th><th>${K('k, s')}</th><th>Receptive field ${K('r')}</th><th>Jump ${K('j')}</th></tr>${rows.join('')}</table></div>` +
           `<p class="w-note">Starting values are ${K('r_0 = 1')} and ${K('j_0 = 1')}. Padding shifts box centers but does not change ${K('r')} or ${K('j')}.</p>`
@@ -308,15 +309,15 @@
           svg +
           `IoU: <span class="big">${f(iou, 4)}</span>` +
           `<div class="table"><table><tr><th>Quantity</th><th>Value</th></tr>` +
-          `<tr><td>Area(A)</td><td class="num">(${ax2} - ${ax1}) &times; (${ay2} - ${ay1}) = ${f(areaA, 4)}</td></tr>` +
-          `<tr><td>Area(B)</td><td class="num">(${bx2} - ${bx1}) &times; (${by2} - ${by1}) = ${f(areaB, 4)}</td></tr>` +
+          `<tr><td>Area(A)</td><td class="num">${K(`(${ax2} - ${ax1}) \\times (${ay2} - ${ay1}) = ${f(areaA, 4)}`)}</td></tr>` +
+          `<tr><td>Area(B)</td><td class="num">${K(`(${bx2} - ${bx1}) \\times (${by2} - ${by1}) = ${f(areaB, 4)}`)}</td></tr>` +
           `<tr><td>Intersection box</td><td class="num">${inter > 0 ? `(${f(ix1, 3)}, ${f(iy1, 3)}) to (${f(ix2, 3)}, ${f(iy2, 3)})` : 'none (disjoint)'}</td></tr>` +
-          `<tr><td>Intersection area</td><td class="num">${f(iw, 4)} &times; ${f(ih, 4)} = <b>${f(inter, 4)}</b></td></tr>` +
-          `<tr><td>Union area</td><td class="num">${f(areaA, 4)} + ${f(areaB, 4)} - ${f(inter, 4)} = <b>${f(union, 4)}</b></td></tr></table></div>` +
+          `<tr><td>Intersection area</td><td class="num">${K(`${f(iw, 4)} \\times ${f(ih, 4)} = \\mathbf{${f(inter, 4)}}`)}</td></tr>` +
+          `<tr><td>Union area</td><td class="num">${K(`${f(areaA, 4)} + ${f(areaB, 4)} - ${f(inter, 4)} = \\mathbf{${f(union, 4)}}`)}</td></tr></table></div>` +
           eq(`\\text{IoU} = \\frac{${f(inter, 4)}}{${f(union, 4)}} = ${f(iou, 4)}`) +
           `<p class="w-note"><b>Inclusive-pixel convention (+1 per side):</b> ` +
           (allInt
-            ? `A = ${incA}, B = ${incB}, I = ${incI}, U = ${incU}, IoU = ${incI}/${incU} = ${f(incIoU, 4)}.`
+            ? `${K(`A = ${incA}`)}, ${K(`B = ${incB}`)}, ${K(`I = ${incI}`)}, ${K(`U = ${incU}`)}, ${K(`\\text{IoU} = ${incI}/${incU} = ${f(incIoU, 4)}`)}.`
             : 'applies only to integer pixel coordinates (rounded boxes).') +
           '</p>'
         );

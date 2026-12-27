@@ -188,7 +188,7 @@ Summing over space $k$ captures channel co-occurrence while discarding location.
 
 ## Do not lose marks here
 
-- **AlexNet params vs FLOPs:** ~5% to 6% conv params does *not* mean least compute; conv layers do >90% of FLOPs.
+- **AlexNet params vs FLOPs:** ~5% to 6% conv params does *not* mean least compute; conv layers do $>90\%$ of FLOPs.
 - **AlexNet layers and LRN:** 5 conv + 3 FC (not 8 conv). LRN is non-trainable.
 - **ResNet vs DenseNet:** ResNet adds $F(x) + x$; DenseNet concatenates $[x_0, x_1, \dots]$.
 - **Degradation vs overfitting:** Degradation raises *training* error; overfitting lowers training error and raises validation error.
