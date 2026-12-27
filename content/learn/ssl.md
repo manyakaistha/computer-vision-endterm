@@ -3,7 +3,7 @@ Self-supervised and contrastive learning teach representations without hand-labe
 :::pre You need
 - Dot products, matrix multiplication, $\exp$, $\ln$, and softmax from [the maths page](learn-foundations.html).
 - Self-attention, causal masking, and cross-attention from [the attention lesson](learn-attention.html).
-- L2 norm: $\lVert v \rVert_2 = \sqrt{v_1^2 + \dots + v_d^2}$; a unit vector has $\lVert v \rVert_2 = 1$.
+- $L_2$ norm: $\lVert v \rVert_2 = \sqrt{v_1^2 + \dots + v_d^2}$; a unit vector has $\lVert v \rVert_2 = 1$.
 - Natural log: $\ln(\exp(x)) = x$. In formulas containing $\exp$, $\log$ means $\ln$, not $\log_{10}$.
 :::
 
@@ -132,7 +132,7 @@ CLIP (Contrastive Language-Image Pre-training) aligns an image encoder and a tex
 <text x="572" y="179" fill="#b4c0cd" font-family="system-ui, -apple-system, sans-serif" font-size="15">image-to-text</text>
 <text x="572" y="199" fill="#b4c0cd" font-family="system-ui, -apple-system, sans-serif" font-size="15">loss (divide by τ)</text>
 <text x="330" y="283" fill="#f2c57c" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" text-anchor="middle">Column softmax: text-to-image loss (average with row loss)</text>
-</svg><figcaption>Figure 1. CLIP training matrix for N = 3 image-text pairs. Diagonal entries (+) are matched positives; off-diagonal entries (-) are negatives. CLIP averages row-wise and column-wise cross-entropy (symmetric InfoNCE).</figcaption></figure>
+</svg><figcaption>Figure 1. CLIP training matrix for $N = 3$ image-text pairs. Diagonal entries (+) are matched positives; off-diagonal entries (-) are negatives. CLIP averages row-wise and column-wise cross-entropy (symmetric InfoNCE).</figcaption></figure>
 
 CLIP averages row-wise (image-to-text) and column-wise (text-to-image) cross-entropy (symmetric InfoNCE) over this matrix, maximizing cosine similarity along the $N$ diagonal positives and minimizing the $N^2 - N$ negatives. It needs neither fixed class labels nor rotation/inpainting pretext tasks.
 
@@ -325,7 +325,7 @@ For $x = [2, 4, 6]^\top$, $\nabla_x L = [0.8, -0.2, 0.0]^\top$, and $\epsilon = 
 - **Pretext task**: A synthetic prediction task, such as frame order or augmentation matching, built without human labels.
 - **Positive pair**: Two augmented views of one image or a matched image-caption pair pulled together in embedding space.
 - **Negative pair**: Different images or mismatched image-caption pairs pushed apart by a contrastive loss.
-- **Cosine similarity**: Dot product divided by the product of L2 norms, ranging from -1 to +1.
+- **Cosine similarity**: Dot product divided by the product of $L_2$ norms, ranging from $-1$ to $+1$.
 - **InfoNCE**: Negative natural log of the positive pair's temperature-scaled softmax probability.
 - **Temperature parameter**: Positive scalar dividing logits before softmax; smaller values sharpen the distribution.
 - **SimCLR**: Contrastive SSL using two augmented views per image and in-batch negatives.
@@ -335,5 +335,5 @@ For $x = [2, 4, 6]^\top$, $\nabla_x L = [0.8, -0.2, 0.0]^\top$, and $\epsilon = 
 - **CLIPScore**: Reference-free similarity metric equal to non-negative clamped cosine similarity (scaled by 2.5 in Hessel et al.).
 - **BLIP**: Four-stack multimodal encoder-decoder combining ViT, unimodal text encoder, grounded encoder, and causal decoder.
 - **Siamese network**: Weight-sharing network applying identical encoder copies to multiple inputs for metric learning.
-- **Triplet loss**: Hinge loss forcing anchor-negative distance past anchor-positive distance by margin alpha.
-- **Few-shot learning**: Generalizing to unseen classes from a small support set of K labeled examples per class.
+- **Triplet loss**: Hinge loss forcing anchor-negative distance past anchor-positive distance by margin $\alpha$.
+- **Few-shot learning**: Generalizing to unseen classes from a small support set of $K$ labeled examples per class.

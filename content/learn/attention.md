@@ -164,9 +164,9 @@ With $d_{\text{model}} = 512$ and $h = 8$, each head uses $d_k = 64$. Different 
 
 Without position info, swapping two tokens only swaps their outputs. Unpooled self-attention is strictly **permutation-equivariant** (pooled outputs are **permutation-invariant**), though exams often say "permutation-invariant" to mean order-blind. Transformers add a **positional encoding** vector of length $d_{\text{model}}$ to every token embedding:
 
-$$PE_{(pos, 2i)} = \sin\!\left(\frac{pos}{10000^{2i / d_{\text{model}}}}\right), \qquad PE_{(pos, 2i+1)} = \cos\!\left(\frac{pos}{10000^{2i / d_{\text{model}}}}\right)$$
+$$PE_{(\text{pos}, 2i)} = \sin\!\left(\frac{\text{pos}}{10000^{2i / d_{\text{model}}}}\right), \qquad PE_{(\text{pos}, 2i+1)} = \cos\!\left(\frac{\text{pos}}{10000^{2i / d_{\text{model}}}}\right)$$
 
-Here $pos$ is the token position ($0, 1, \dots, N-1$) and $i$ indexes each sine-cosine dimension pair. At $pos = 1, d_{\text{model}} = 512$: $i = 0$ gives $[\sin(1), \cos(1)] \approx [0.8415, 0.5403]$; $i = 1$ divides by $10000^{2/512} \approx 1.0366$, giving $[0.8219, 0.5697]$. ViTs typically use learned positional embeddings instead.
+Here $\text{pos}$ is the token position ($0, 1, \dots, N-1$) and $i$ indexes each sine-cosine dimension pair. At $\text{pos} = 1, d_{\text{model}} = 512$: $i = 0$ gives $[\sin(1), \cos(1)] \approx [0.8415, 0.5403]$; $i = 1$ divides by $10000^{2/512} \approx 1.0366$, giving $[0.8219, 0.5697]$. ViTs typically use learned positional embeddings instead.
 
 {{pyq:6406532136833}}
 
@@ -188,7 +188,7 @@ A Transformer encoder takes a **1D sequence of fixed-length vectors** (token emb
 | 8 | Encoder | Multi-Head Attention | Unmasked bidirectional self-attention |
 | 9 | Decoder | Multi-Head Attention | Cross-attention ($K, V$ from encoder; $Q$ from block 1) |
 
-Three labelling clues prevent common mistakes. First, block 1 uses a **causal mask**: entries above the diagonal of the score matrix are set to $-\infty$ before softmax, giving $e^{-\infty} = 0$ so token $t$ cannot peek at future tokens $t+1, t+2, \dots$. Second, block 9 is often called `Cross-Attention` in lectures, yet Figure 1 of Vaswani et al. (2017) prints `Multi-Head Attention`; both describe the same middle decoder block. Third, `Linear` (5) sits outside the repeated `N×` stack with no residual arrow around it, separating it from the `Feed Forward` blocks (2 and 7).
+Three labelling clues prevent common mistakes. First, block 1 uses a **causal mask**: entries above the diagonal of the score matrix are set to $-\infty$ before softmax, giving $e^{-\infty} = 0$ so token $t$ cannot peek at future tokens $t+1, t+2, \dots$. Second, block 9 is often called `Cross-Attention` in lectures, yet Figure 1 of Vaswani et al. (2017) prints `Multi-Head Attention`; both describe the same middle decoder block. Third, `Linear` (5) sits outside the repeated $N\times$ stack with no residual arrow around it, separating it from the `Feed Forward` blocks (2 and 7).
 
 {{pyq:640653904312}}
 
@@ -219,7 +219,7 @@ For a $224 \times 224 \times 3$ image:
 
 Halving $P$ from $16$ to $8$ makes $N^2$ **$16\times$ larger**; pixel-level attention is **$65{,}536\times$ larger** than $P = 16$.
 
-:::trap Do not mix up N, N^2, and weight parameters
+:::trap Do not mix up $N$, $N^2$, and weight parameters
 Exam questions sometimes loosely say "parameters" when they mean pairwise attention entries $N^2$. Keep all three counts separate. On a $128 \times 128 \times 3$ image with $P = 16$ patches: the token count is $N = (128/16)^2 = 64$, the flattened patch length is $P^2 C = 16^2 \times 3 = 768$, the pairwise attention matrix has $N^2 = 64^2 = 4{,}096$ entries, and the three bias-free projection matrices $W_Q, W_K, W_V$ at width $D = 768$ hold $3 \times 768^2 = 1{,}769{,}472$ learned weights.
 :::
 

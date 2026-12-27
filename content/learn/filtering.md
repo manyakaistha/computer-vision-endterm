@@ -98,7 +98,7 @@ $$P = \begin{bmatrix} 1 & 2 & 0 \\ 4 & 5 & 3 \\ 2 & 1 & 6 \end{bmatrix}, \qquad 
 <text x="26" y="121" fill="#e9eef4">-1</text><text x="78" y="121" fill="#e9eef4">0</text><text x="130" y="121" fill="#e9eef4">1</text>
 </g>
 <text x="586" y="224" fill="#f2c57c" font-size="15" font-weight="600" text-anchor="middle" font-family="system-ui, sans-serif">convolution = 14</text>
-</svg><figcaption>Cross-correlation multiplies patch P with kernel K as written (19), while convolution rotates K by 180 degrees before multiplying (14).</figcaption></figure>
+</svg><figcaption>Cross-correlation multiplies patch $P$ with kernel $K$ as written ($19$), while convolution rotates $K$ by $180^\circ$ before multiplying ($14$).</figcaption></figure>
 
 **Pre-flipping for libraries.** Deep learning frameworks such as PyTorch name their layer `Conv2d`, yet they compute cross-correlation without flipping. To reproduce mathematical convolution with a 1-D filter $h = [4, 0, -2]$ using a cross-correlation routine, pass the reversed filter $g = [-2, 0, 4]$. On signal patch $f = [10, 20, 30]$, mathematical convolution gives $10(-2) + 20(0) + 30(4) = 100$. Passing $g = [-2, 0, 4]$ to cross-correlation gives the same $100$. Passing the unflipped $[4, 0, -2]$ gives $10(4) + 20(0) + 30(-2) = -20$.
 
@@ -133,7 +133,7 @@ $$\sigma_{\text{eq}}^2 = \sigma_1^2 + \sigma_2^2 \implies \sigma_{\text{eq}} = \
 - $\sigma_1 = 3, \sigma_2 = 4 \implies \sigma_{\text{eq}} = \sqrt{9 + 16} = 5$ (not $7$).
 - $\sigma_1 = 0.6, \sigma_2 = 0.8 \implies \sigma_{\text{eq}} = \sqrt{0.36 + 0.64} = 1$.
 
-A **bilateral filter** multiplies spatial distance weight $G_{\sigma_s}(\lVert p - q \rVert)$ by intensity-difference weight $G_{\sigma_r}(\mid I_p - I_q \mid)$, rejecting dissimilar pixels across edges so sharp boundaries survive.
+A **bilateral filter** multiplies spatial distance weight $G_{\sigma_s}(\lVert p - q \rVert)$ by intensity-difference weight $G_{\sigma_r}(\lvert I_p - I_q \rvert)$, rejecting dissimilar pixels across edges so sharp boundaries survive.
 
 ### Median filter
 
@@ -154,7 +154,7 @@ $$I = \begin{bmatrix} 12 & 18 & 15 & 22 & 30 \\ 40 & 5 & 28 & 32 & 19 \\ 14 & 24
 
 ## Separable kernels
 
-A $k \times k$ kernel $K$ is **separable** if it equals an outer product of column $v$ (`k x 1`) and row $h^\top$ (`1 x k`), not an inner (dot) product, which returns a scalar:
+A $k \times k$ kernel $K$ is **separable** if it equals an outer product of column $v$ ($k \times 1$) and row $h^\top$ ($1 \times k$), not an inner (dot) product, which returns a scalar:
 
 $$K = v h^\top, \qquad K_{i, j} = v_i h_j$$
 
@@ -237,17 +237,17 @@ All four pixels with original value $2$ map to $4$. Notice the scaling factor ma
 
 ## Integral images and the convolution theorem
 
-An **integral image** (summed-area table) $II(r, c)$ stores the sum of all original pixels above and left of $(r, c)$, inclusive. It gives any box sum in four lookups ($O(1)$ time).
+An **integral image** (summed-area table) $\text{II}(r, c)$ stores the sum of all original pixels above and left of $(r, c)$, inclusive. It gives any box sum in four lookups ($O(1)$ time).
 
-**Build** by taking cumulative sums across rows, then down columns (or using $II(r, c) = I(r, c) + II(r-1, c) + II(r, c-1) - II(r-1, c-1)$ with out-of-bounds $= 0$):
+**Build** by taking cumulative sums across rows, then down columns (or using $\text{II}(r, c) = I(r, c) + \text{II}(r-1, c) + \text{II}(r, c-1) - \text{II}(r-1, c-1)$ with out-of-bounds $= 0$):
 
-$$I = \begin{bmatrix} 2 & 5 & 1 & 3 \\ 4 & 1 & 6 & 2 \\ 3 & 2 & 4 & 5 \\ 1 & 3 & 2 & 1 \end{bmatrix} \xrightarrow{\text{rows}} \begin{bmatrix} 2 & 7 & 8 & 11 \\ 4 & 5 & 11 & 13 \\ 3 & 5 & 9 & 14 \\ 1 & 4 & 6 & 7 \end{bmatrix} \xrightarrow{\text{cols}} II = \begin{bmatrix} 2 & 7 & 8 & 11 \\ 6 & 12 & 19 & 24 \\ 9 & 17 & 28 & 38 \\ 10 & 21 & 34 & 45 \end{bmatrix}$$
+$$I = \begin{bmatrix} 2 & 5 & 1 & 3 \\ 4 & 1 & 6 & 2 \\ 3 & 2 & 4 & 5 \\ 1 & 3 & 2 & 1 \end{bmatrix} \xrightarrow{\text{rows}} \begin{bmatrix} 2 & 7 & 8 & 11 \\ 4 & 5 & 11 & 13 \\ 3 & 5 & 9 & 14 \\ 1 & 4 & 6 & 7 \end{bmatrix} \xrightarrow{\text{cols}} \text{II} = \begin{bmatrix} 2 & 7 & 8 & 11 \\ 6 & 12 & 19 & 24 \\ 9 & 17 & 28 & 38 \\ 10 & 21 & 34 & 45 \end{bmatrix}$$
 
-The bottom-right entry $II(4, 4) = 45$ is the sum of every pixel in $I$.
+The bottom-right entry $\text{II}(4, 4) = 45$ is the sum of every pixel in $I$.
 
 **Box sum (1-indexed)** for rows $r_1 : r_2$, cols $c_1 : c_2$:
 
-$$S = II[r_2, c_2] - II[r_1 - 1, c_2] - II[r_2, c_1 - 1] + II[r_1 - 1, c_1 - 1]$$
+$$S = \text{II}[r_2, c_2] - \text{II}[r_1 - 1, c_2] - \text{II}[r_2, c_1 - 1] + \text{II}[r_1 - 1, c_1 - 1]$$
 
 <figure><svg viewBox="0 0 700 245" role="img" aria-label="Integral image four-corner inclusion-exclusion diagram for rows 2 to 3 and columns 3 to 4">
 <rect x="0" y="0" width="700" height="245" fill="#141a22" rx="8"/>
@@ -295,16 +295,16 @@ $$S = II[r_2, c_2] - II[r_1 - 1, c_2] - II[r_2, c_1 - 1] + II[r_1 - 1, c_1 - 1]$
 </g>
 <text x="608" y="198" fill="#f2c57c" font-size="16" font-weight="600" text-anchor="middle" font-family="system-ui, sans-serif">+ 7</text>
 <text x="350" y="230" fill="#e9eef4" font-size="15" font-weight="600" text-anchor="middle" font-family="system-ui, sans-serif">Dashed target box (rows 2:3, cols 3:4) = 38 &#8722; 11 &#8722; 17 + 7 = 17</text>
-</svg><figcaption>Computing the sum of rows 2:3, cols 3:4 from four corners of the integral image. Subtracting the top and left strips removes the overlap corner twice, so II[1,2] is added back once.</figcaption></figure>
+</svg><figcaption>Computing the sum of rows 2:3, cols 3:4 from four corners of the integral image. Subtracting the top and left strips removes the overlap corner twice, so $\text{II}[1,2]$ is added back once.</figcaption></figure>
 
-For rows $2:3$, cols $3:4$: $S = II[3,4] - II[1,4] - II[3,2] + II[1,2] = 38 - 11 - 17 + 7 = 17$ (check: $6+2+4+5 = 17$).
+For rows $2:3$, cols $3:4$: $S = \text{II}[3,4] - \text{II}[1,4] - \text{II}[3,2] + \text{II}[1,2] = 38 - 11 - 17 + 7 = 17$ (check: $6+2+4+5 = 17$).
 
-**Invert (0-indexed)** to recover one pixel (treating out-of-bounds entries as $0$): $I(r, c) = II(r, c) - II(r-1, c) - II(r, c-1) + II(r-1, c-1)$. Given $II = \begin{bmatrix} 3 & 5 & 6 \\ 4 & 8 & 13 \\ 6 & 12 & 19 \end{bmatrix}$:
+**Invert (0-indexed)** to recover one pixel (treating out-of-bounds entries as $0$): $I(r, c) = \text{II}(r, c) - \text{II}(r-1, c) - \text{II}(r, c-1) + \text{II}(r-1, c-1)$. Given $\text{II} = \begin{bmatrix} 3 & 5 & 6 \\ 4 & 8 & 13 \\ 6 & 12 & 19 \end{bmatrix}$:
 - Row 0: $I(0,0) = 3$, $I(0,1) = 5 - 3 = 2$, $I(0,2) = 6 - 5 = 1$.
 - Row 1: $I(1,0) = 4 - 3 = 1$, $I(1,1) = 8 - 5 - 4 + 3 = 2$, $I(1,2) = 13 - 6 - 8 + 5 = 4$.
 - Row 2: $I(2,0) = 6 - 4 = 2$, $I(2,1) = 12 - 8 - 6 + 4 = 2$, $I(2,2) = 19 - 13 - 12 + 8 = 2$.
 
-Counts across the nine recovered pixels are five $2$s, two $1$s, one $3$, and one $4$ (total sum $19 = II(2, 2)$). The mode is $2$, and the rarest occurring intensity is $3$ or $4$ (never answer with an absent intensity such as $0$).
+Counts across the nine recovered pixels are five $2$s, two $1$s, one $3$, and one $4$ (total sum $19 = \text{II}(2, 2)$). The mode is $2$, and the rarest occurring intensity is $3$ or $4$ (never answer with an absent intensity such as $0$).
 
 {{pyq:6406531862827}}
 
@@ -331,7 +331,7 @@ $$\mathcal{F}(f * g) = \mathcal{F}(f) \cdot \mathcal{F}(g)$$
 - **1-based median indexing:** on a $5 \times 5$ image, output $(2, 2)$ is the centre patch, $(3, 3)$ is bottom-right.
 - **Contrast stretch denominator:** divide by $I_{\max} - I_{\min}$, never by $255$.
 - **Histogram range:** multiply by $L$ for $1$ to $L$ inclusive, or $L - 1$ for $0$ to $L - 1$.
-- **Integral image corners:** subtract $r_1 - 1$ and $c_1 - 1$, add back $+II[r_1 - 1, c_1 - 1]$, and never sum entries of $II$ itself.
+- **Integral image corners:** subtract $r_1 - 1$ and $c_1 - 1$, add back $+\text{II}[r_1 - 1, c_1 - 1]$, and never sum entries of $\text{II}$ itself.
 - **Separability checks:** factor scalar prefixes and check every sign in every row.
 - **Convolution theorem:** frequency multiplication, never addition; watch double negations.
 :::
@@ -345,7 +345,7 @@ $$\mathcal{F}(f * g) = \mathcal{F}(f) \cdot \mathcal{F}(g)$$
 - Separable kernels have rank $1$ ($K = v h^\top$), cutting multiplies from $k^2$ to $2k$.
 - Zero-sum edge kernels (Sobel, Prewitt, Laplacian) cancel flat regions and count as high-pass in DA5006.
 - Contrast stretch scales by $(I_{\max} - I_{\min})$; histogram equalisation scales by CDF onto $[1, L]$ or $[0, L-1]$.
-- Box sum: $II[r_2, c_2] - II[r_1-1, c_2] - II[r_2, c_1-1] + II[r_1-1, c_1-1]$.
+- Box sum: $\text{II}[r_2, c_2] - \text{II}[r_1-1, c_2] - \text{II}[r_2, c_1-1] + \text{II}[r_1-1, c_1-1]$.
 - Convolution theorem: $\mathcal{F}(f * g) = \mathcal{F}(f) \cdot \mathcal{F}(g)$.
 
 ## Key terms

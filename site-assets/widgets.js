@@ -67,14 +67,14 @@
     conv: {
       t: 'Convolution size, parameters and MACs',
       d: 'Compares a standard 2D convolution against a depthwise-separable pair (depthwise + 1x1 pointwise) with the same input and output shapes.',
-      h: fld('H', 'Input H', 24, 'min=1 step=1') +
-        fld('W', 'Input W', 24, 'min=1 step=1') +
-        fld('Cin', 'Channels C_in', 8, 'min=1 step=1') +
-        fld('k', 'Kernel k', 3, 'min=1 step=1') +
-        fld('s', 'Stride s', 1, 'min=1 step=1') +
-        fld('p', 'Padding p', 1, 'min=0 step=1') +
-        fld('d', 'Dilation d', 1, 'min=1 step=1') +
-        fld('Cout', 'Filters C_out', 12, 'min=1 step=1') +
+      h: fld('H', `Input ${K('H')}`, 24, 'min=1 step=1') +
+        fld('W', `Input ${K('W')}`, 24, 'min=1 step=1') +
+        fld('Cin', `Channels ${K('C_{\\text{in}}')}`, 8, 'min=1 step=1') +
+        fld('k', `Kernel ${K('k')}`, 3, 'min=1 step=1') +
+        fld('s', `Stride ${K('s')}`, 1, 'min=1 step=1') +
+        fld('p', `Padding ${K('p')}`, 1, 'min=0 step=1') +
+        fld('d', `Dilation ${K('d')}`, 1, 'min=1 step=1') +
+        fld('Cout', `Filters ${K('C_{\\text{out}}')}`, 12, 'min=1 step=1') +
         sel('b', 'Bias', [['1', 'Yes', 1], ['0', 'No', 0]]),
       run(v) {
         const { H, W: Wi, Cin, k, s, p, d, Cout } = v;
@@ -114,7 +114,7 @@
           eq(`\\text{DW params} = ${Cin}\\times(${k}\\times${k}${b ? '+1' : ''}) = ${dwP},\\quad \\text{PW params} = ${Cout}\\times(${Cin}${b ? '+1' : ''}) = ${pwP}`) +
           eq(`\\text{Std MACs} = ${Ho}\\times${Wo}\\times${Cout}\\times${k}\\times${k}\\times${Cin} = ${stdM}`) +
           eq(`\\text{DW MACs} = ${Ho}\\times${Wo}\\times${Cin}\\times${k}\\times${k} = ${dwM},\\quad \\text{PW MACs} = ${Ho}\\times${Wo}\\times${Cin}\\times${Cout} = ${pwM}`) +
-          '<p class="w-note">MACs count weight multiplications only (bias adds are excluded). Check the theoretical ratio 1/C_out + 1/k^2 = ' + f(1 / Cout + 1 / (k * k), 4) + '.</p>'
+          `<p class="w-note">MACs count weight multiplications only (bias adds are excluded). Check the theoretical ratio ${K('1/C_{\\text{out}} + 1/k^2')} = ${f(1 / Cout + 1 / (k * k), 4)}.</p>`
         );
       }
     },
@@ -213,8 +213,8 @@
           const n = i + 1;
           return `<div class="w-layer"><span class="w-lnum">L${n}</span>` +
             sel(`t${n}`, 'Type', [['off', 'Off', t === 'off'], ['conv', 'Conv', t === 'conv'], ['pool', 'Pool', t === 'pool']]) +
-            fld(`k${n}`, 'Kernel k', k, 'min=1 step=1') +
-            fld(`s${n}`, 'Stride s', s, 'min=1 step=1') +
+            fld(`k${n}`, `Kernel ${K('k')}`, k, 'min=1 step=1') +
+            fld(`s${n}`, `Stride ${K('s')}`, s, 'min=1 step=1') +
             `</div>`;
         }).join('') +
         `</div>`,
@@ -243,29 +243,29 @@
         return (
           `Final receptive field: <span class="big">${r} x ${r}</span> &nbsp; Final jump: <span class="big">${j}</span>` +
           eq(`r_\\ell = r_{\\ell-1} + (k_\\ell - 1)\\,j_{\\ell-1}, \\qquad j_\\ell = j_{\\ell-1}\\,s_\\ell`) +
-          `<div class="table"><table><tr><th>Layer</th><th>Type</th><th>k, s</th><th>Receptive field r</th><th>Jump j</th></tr>${rows.join('')}</table></div>` +
-          '<p class="w-note">Starting values are r_0 = 1 and j_0 = 1. Padding shifts box centers but does not change r or j.</p>'
+          `<div class="table"><table><tr><th>Layer</th><th>Type</th><th>${K('k, s')}</th><th>Receptive field ${K('r')}</th><th>Jump ${K('j')}</th></tr>${rows.join('')}</table></div>` +
+          `<p class="w-note">Starting values are ${K('r_0 = 1')} and ${K('j_0 = 1')}. Padding shifts box centers but does not change ${K('r')} or ${K('j')}.</p>`
         );
       }
     },
 
     iou: {
       t: 'Bounding-box IoU',
-      d: 'Enter top-left (x1, y1) and bottom-right (x2, y2) corners. Standard continuous area is shown first; inclusive integer pixels are noted below.',
+      d: `Enter top-left ${K('(x_1, y_1)')} and bottom-right ${K('(x_2, y_2)')} corners. Standard continuous area is shown first; inclusive integer pixels are noted below.`,
       h: `<div class="w-boxes">` +
         `<div class="w-box"><span class="w-sublab w-a">Box A</span><div class="w-boxgrid">` +
-        fld('ax1', 'x1', 1, 'step=any') + fld('ay1', 'y1', 1, 'step=any') +
-        fld('ax2', 'x2', 7, 'step=any') + fld('ay2', 'y2', 6, 'step=any') +
+        fld('ax1', K('x_1'), 1, 'step=any') + fld('ay1', K('y_1'), 1, 'step=any') +
+        fld('ax2', K('x_2'), 7, 'step=any') + fld('ay2', K('y_2'), 6, 'step=any') +
         `</div></div>` +
         `<div class="w-box"><span class="w-sublab w-b">Box B</span><div class="w-boxgrid">` +
-        fld('bx1', 'x1', 4, 'step=any') + fld('by1', 'y1', 3, 'step=any') +
-        fld('bx2', 'x2', 10, 'step=any') + fld('by2', 'y2', 9, 'step=any') +
+        fld('bx1', K('x_1'), 4, 'step=any') + fld('by1', K('y_1'), 3, 'step=any') +
+        fld('bx2', K('x_2'), 10, 'step=any') + fld('by2', K('y_2'), 9, 'step=any') +
         `</div></div></div>`,
       run(v) {
         const { ax1, ay1, ax2, ay2, bx1, by1, bx2, by2 } = v;
         if ([ax1, ay1, ax2, ay2, bx1, by1, bx2, by2].some(x => !Number.isFinite(x))) return err('Enter all 8 corner coordinates.');
-        if (ax2 <= ax1 || ay2 <= ay1) return err('Box A must have x2 > x1 and y2 > y1.');
-        if (bx2 <= bx1 || by2 <= by1) return err('Box B must have x2 > x1 and y2 > y1.');
+        if (ax2 <= ax1 || ay2 <= ay1) return err(`Box A must have ${K('x_2 > x_1')} and ${K('y_2 > y_1')}.`);
+        if (bx2 <= bx1 || by2 <= by1) return err(`Box B must have ${K('x_2 > x_1')} and ${K('y_2 > y_1')}.`);
         const areaA = (ax2 - ax1) * (ay2 - ay1);
         const areaB = (bx2 - bx1) * (by2 - by1);
         const ix1 = Math.max(ax1, bx1), iy1 = Math.max(ay1, by1);
@@ -326,10 +326,10 @@
     attention: {
       t: 'Attention, one query at a time',
       d: 'Keys and values: one row per token, rows separated by a semicolon.',
-      h: txt('q', 'Query q', '1, 2') +
+      h: txt('q', `Query ${K('q')}`, '1, 2') +
         txt('K', 'Keys (rows ;)', '1, 3; 1, 1; 3, 2') +
         txt('V', 'Values (rows ;)', '3, 2; 1, 2; 2, 1') +
-        sel('sc', 'Scale by √d_k', [['1', 'Yes', 1], ['0', 'No', 0]]),
+        sel('sc', `Scale by ${K('\\sqrt{d_k}')}`, [['1', 'Yes', 1], ['0', 'No', 0]]),
       run(v) {
         const q = vec(v.q), Krows = mat(v.K), Vrows = mat(v.V);
         if (!q.length || q.some(Number.isNaN)) return err('Enter the query as numbers separated by commas.');
@@ -356,9 +356,9 @@
           eq(scoreExpr) +
           (+v.sc
             ? eq(`z_j = \\frac{s_j}{\\sqrt{${dk}}} = \\frac{s_j}{${f(Math.sqrt(dk), 4)}} \\Rightarrow ${vs(scaled, 4)}`)
-            : '<p class="w-note">No scaling applied (z_j = s_j).</p>') +
+            : `<p class="w-note">No scaling applied (${K('z_j = s_j')}).</p>`) +
           eq(`\\alpha_j = \\frac{e^{z_j}}{\\sum_m e^{z_m}}, \\quad o = \\sum_j \\alpha_j v_j = ${vs(out, 4)}`) +
-          `<div class="table"><table><tr><th>Key j</th><th>Score s_j</th>${+v.sc ? '<th>Scaled z_j</th>' : ''}<th>Weight &alpha;_j</th></tr>${rows}</table></div>`
+          `<div class="table"><table><tr><th>Key ${K('j')}</th><th>Score ${K('s_j')}</th>${+v.sc ? `<th>Scaled ${K('z_j')}</th>` : ''}<th>Weight ${K('\\alpha_j')}</th></tr>${rows}</table></div>`
         );
       }
     },
@@ -366,8 +366,8 @@
     recurrent: {
       t: 'RNN, GRU and LSTM parameter counter',
       d: 'Counts weights in one recurrent layer from input size and hidden size. Sequence length never changes the count.',
-      h: fld('x', 'Input size x', 6, 'min=1 step=1') +
-        fld('h', 'Hidden size h', 4, 'min=1 step=1') +
+      h: fld('x', `Input size ${K('x')}`, 6, 'min=1 step=1') +
+        fld('h', `Hidden size ${K('h')}`, 4, 'min=1 step=1') +
         sel('b', 'Bias', [['1', 'On', 1], ['0', 'Off', 0]]),
       run(v) {
         const { x, h } = v;
@@ -381,26 +381,26 @@
           `<tr><td>Vanilla RNN</td><td class="num">1</td><td>${K(`1 \\times ${h}(${x}+${h}${b ? '+1' : ''})`)}</td><td class="num"><b>${int(rnn)}</b></td></tr>` +
           `<tr><td>GRU</td><td class="num">3</td><td>${K(`3 \\times ${h}(${x}+${h}${b ? '+1' : ''})`)}</td><td class="num"><b>${int(gru)}</b></td></tr>` +
           `<tr><td>LSTM</td><td class="num">4</td><td>${K(`4 \\times ${h}(${x}+${h}${b ? '+1' : ''})`)}</td><td class="num"><b>${int(lstm)}</b></td></tr></table></div>` +
-          '<p class="w-note">Uses one bias vector per gate (standard exam convention). PyTorch stores two biases per gate (b_ih and b_hh), adding ' + int(h) + ' for RNN, ' + int(3 * h) + ' for GRU, and ' + int(4 * h) + ' for LSTM.</p>'
+          `<p class="w-note">Uses one bias vector per gate (standard exam convention). PyTorch stores two biases per gate (${K('b_{\\text{ih}}')} and ${K('b_{\\text{hh}}')}), adding ${int(h)} for RNN, ${int(3 * h)} for GRU, and ${int(4 * h)} for LSTM.</p>`
         );
       }
     },
 
     optimizer: {
       t: 'One-parameter SGD, momentum and Adam',
-      d: 'Enter one gradient per step (comma-separated). Momentum uses v = gamma * v + lr * grad; theta = theta - v.',
-      h: fld('theta', 'Start theta_0', 1, 'step=any') +
-        txt('grads', 'Gradients g_1, g_2, ...', '0.4, 0.4, -0.2, 0.1') +
-        fld('lr', 'Learning rate (lr)', 0.2, 'step=any min=0.0001') +
-        fld('gamma', 'Momentum gamma', 0.9, 'step=0.05 min=0 max=1') +
-        fld('v0', 'Start velocity v_0', 0, 'step=any'),
+      d: `Enter one gradient per step (comma-separated). Momentum uses ${K('v = \\gamma v + \\eta g')}; ${K('\\theta = \\theta - v')}.`,
+      h: fld('theta', `Start ${K('\\theta_0')}`, 1, 'step=any') +
+        txt('grads', `Gradients ${K('g_1, g_2, \\dots')}`, '0.4, 0.4, -0.2, 0.1') +
+        fld('lr', `Learning rate ${K('\\eta')}`, 0.2, 'step=any min=0.0001') +
+        fld('gamma', `Momentum ${K('\\gamma')}`, 0.9, 'step=0.05 min=0 max=1') +
+        fld('v0', `Start velocity ${K('v_0')}`, 0, 'step=any'),
       run(v) {
         const g = vec(v.grads);
         if (!Number.isFinite(v.theta) || !Number.isFinite(v.lr) || !Number.isFinite(v.gamma) || !Number.isFinite(v.v0)) {
-          return err('Enter valid numbers for start theta, learning rate, momentum and start velocity.');
+          return err(`Enter valid numbers for start ${K('\\theta_0')}, learning rate, momentum and start velocity.`);
         }
         if (v.lr <= 0) return err('Learning rate must be greater than 0.');
-        if (v.gamma < 0 || v.gamma > 1) return err('Momentum gamma must be between 0 and 1.');
+        if (v.gamma < 0 || v.gamma > 1) return err(`Momentum ${K('\\gamma')} must be between 0 and 1.`);
         if (!g.length || g.some(Number.isNaN)) return err('Enter at least one gradient, separated by commas.');
         if (g.length > 20) return err('Enter 20 gradients or fewer.');
         const b1 = 0.9, b2 = 0.999, eps = 1e-8;
@@ -436,29 +436,29 @@
           `SGD <span class="big">${f(tS, 4)}</span> &nbsp; Mom <span class="big">${f(tM, 4)}</span> &nbsp; Adam <span class="big">${f(tA, 4)}</span>` +
           eq(`v_t = \\gamma v_{t-1} + \\eta g_t, \\qquad \\theta_t = \\theta_{t-1} - v_t`) +
           s1 +
-          `<div class="table"><table><tr><th>t</th><th>g_t</th><th>SGD &theta;_t</th><th>v_t</th><th>Mom &theta;_t</th><th>Adam &theta;_t</th></tr>${rows.join('')}</table></div>` +
-          '<p class="w-note">Adam uses standard defaults beta_1 = 0.9, beta_2 = 0.999, eps = 1e-8 and starts from m_0 = 0, s_0 = 0. For step 1 with g_1 != 0, m_hat / sqrt(s_hat) is simply sign(g_1).</p>'
+          `<div class="table"><table><tr><th>${K('t')}</th><th>${K('g_t')}</th><th>SGD ${K('\\theta_t')}</th><th>${K('v_t')}</th><th>Mom ${K('\\theta_t')}</th><th>Adam ${K('\\theta_t')}</th></tr>${rows.join('')}</table></div>` +
+          `<p class="w-note">Adam uses standard defaults ${K('\\beta_1 = 0.9')}, ${K('\\beta_2 = 0.999')}, ${K('\\epsilon = 10^{-8}')} and starts from ${K('m_0 = 0')}, ${K('s_0 = 0')}. For step 1 with ${K('g_1 \\neq 0')}, ${K('\\hat m / \\sqrt{\\hat s}')} is simply ${K('\\operatorname{sign}(g_1)')}.</p>`
         );
       }
     },
 
     vae: {
       t: 'VAE KL divergence and reparameterisation',
-      d: 'Compute KL(q(z|x) || N(0, I)) per dimension and total, plus the sampled latent z = mu + sigma * eps.',
-      h: sel('mode', 'Spread input', [['sigma', 'sigma (std)', 1], ['logvar', 'log(sigma^2)', 0]]) +
-        txt('mu', 'Mean mu', '0.4, -0.2') +
-        txt('sc', 'sigma or log(sigma^2)', '1.2, 0.6') +
-        txt('eps', 'Noise eps', '0.5, -1'),
+      d: `Compute ${K('\\text{KL}(q(z\\mid x) \\parallel \\mathcal{N}(0, I))')} per dimension and total, plus the sampled latent ${K('z = \\mu + \\sigma \\odot \\epsilon')}.`,
+      h: sel('mode', 'Spread input', [['sigma', 'σ (std)', 1], ['logvar', 'log(σ²)', 0]]) +
+        txt('mu', `Mean ${K('\\mu')}`, '0.4, -0.2') +
+        txt('sc', `${K('\\sigma')} or ${K('\\log\\sigma^2')}`, '1.2, 0.6') +
+        txt('eps', `Noise ${K('\\epsilon')}`, '0.5, -1'),
       run(v) {
         const mu = vec(v.mu), sc = vec(v.sc), eps = vec(v.eps);
         if (!mu.length || mu.some(Number.isNaN) || sc.length !== mu.length || sc.some(Number.isNaN) || eps.length !== mu.length || eps.some(Number.isNaN)) {
-          return err('Enter mu, spread and eps as comma-separated lists of the same length.');
+          return err(`Enter ${K('\\mu')}, spread and ${K('\\epsilon')} as comma-separated lists of the same length.`);
         }
         const sig = [], varr = [], lv = [], kl = [], z = [];
         for (let i = 0; i < mu.length; i++) {
           let s2, sd, l;
           if (v.mode === 'sigma') {
-            if (sc[i] <= 0) return err('Every sigma must be greater than 0.');
+            if (sc[i] <= 0) return err(`Every ${K('\\sigma')} must be greater than 0.`);
             sd = sc[i];
             s2 = sd * sd;
             l = Math.log(s2);
@@ -466,7 +466,7 @@
             l = sc[i];
             s2 = Math.exp(l);
             sd = Math.exp(0.5 * l);
-            if (!Number.isFinite(s2) || !Number.isFinite(sd) || s2 === 0) return err('log(sigma^2) is too extreme to compute in float64.');
+            if (!Number.isFinite(s2) || !Number.isFinite(sd) || s2 === 0) return err(`${K('\\log\\sigma^2')} is too extreme to compute in float64.`);
           }
           sig.push(sd);
           varr.push(s2);
@@ -487,27 +487,27 @@
           eq(`D_{\\text{KL}} = \\tfrac{1}{2}\\sum_i \\left(\\mu_i^2 + \\sigma_i^2 - \\ln\\sigma_i^2 - 1\\right) = ${f(totKL, 4)}`) +
           eq(firstSub) +
           eq(firstZ) +
-          `<div class="table"><table><tr><th>Dim</th><th>&mu;</th><th>&sigma;</th><th>&sigma;&sup2;</th><th>ln &sigma;&sup2;</th><th>KL_i</th><th>&epsilon;</th><th>z_i</th></tr>${rows}</table></div>` +
-          '<p class="w-note">KL is always >= 0, and equals 0 only when mu = 0 and sigma = 1 (log variance = 0).</p>'
+          `<div class="table"><table><tr><th>Dim</th><th>${K('\\mu')}</th><th>${K('\\sigma')}</th><th>${K('\\sigma^2')}</th><th>${K('\\ln\\sigma^2')}</th><th>${K('\\text{KL}_i')}</th><th>${K('\\epsilon')}</th><th>${K('z_i')}</th></tr>${rows}</table></div>` +
+          `<p class="w-note">KL is always ${K('\\ge 0')}, and equals 0 only when ${K('\\mu = 0')} and ${K('\\sigma = 1')} (log variance = 0).</p>`
         );
       }
     },
 
     ddpm: {
       t: 'DDPM forward schedule and classifier-free guidance',
-      d: 'Enter noise variances beta_1, beta_2, ... (each strictly between 0 and 1). Also computes CFG noise blending.',
+      d: `Enter noise variances ${K('\\beta_1, \\beta_2, \\dots')} (each strictly between 0 and 1). Also computes CFG noise blending.`,
       h: txt('betas', 'Betas (list)', '0.05, 0.1, 0.2') +
-        fld('x0', 'Clean x_0', 1.5, 'step=any') +
-        fld('eps', 'Noise eps', 0.5, 'step=any') +
-        fld('eu', 'CFG uncond eps_u', 0.2, 'step=any') +
-        fld('ec', 'CFG cond eps_c', 1, 'step=any') +
-        fld('g', 'Guidance scale g', 2.5, 'step=0.1'),
+        fld('x0', `Clean ${K('x_0')}`, 1.5, 'step=any') +
+        fld('eps', `Noise ${K('\\epsilon')}`, 0.5, 'step=any') +
+        fld('eu', `CFG uncond ${K('\\epsilon_u')}`, 0.2, 'step=any') +
+        fld('ec', `CFG cond ${K('\\epsilon_c')}`, 1, 'step=any') +
+        fld('g', `Guidance scale ${K('g')}`, 2.5, 'step=0.1'),
       run(v) {
         const betas = vec(v.betas);
-        if (!betas.length || betas.some(Number.isNaN)) return err('Enter at least one beta value, separated by commas.');
-        if (betas.length > 30) return err('Enter 30 beta values or fewer.');
-        if (betas.some(b => b <= 0 || b >= 1)) return err('Every beta must be strictly between 0 and 1.');
-        if ([v.x0, v.eps, v.eu, v.ec, v.g].some(x => !Number.isFinite(x))) return err('Enter valid numbers for x_0, eps, eps_u, eps_c and g.');
+        if (!betas.length || betas.some(Number.isNaN)) return err(`Enter at least one ${K('\\beta')} value, separated by commas.`);
+        if (betas.length > 30) return err(`Enter 30 ${K('\\beta')} values or fewer.`);
+        if (betas.some(b => b <= 0 || b >= 1)) return err(`Every ${K('\\beta')} must be strictly between 0 and 1.`);
+        if ([v.x0, v.eps, v.eu, v.ec, v.g].some(x => !Number.isFinite(x))) return err(`Enter valid numbers for ${K('x_0')}, ${K('\\epsilon')}, ${K('\\epsilon_u')}, ${K('\\epsilon_c')} and ${K('g')}.`);
         let ab = 1, sumB = 0;
         const rows = [];
         let last = null;
@@ -525,13 +525,13 @@
           );
         }
         const cfg = v.eu + v.g * (v.ec - v.eu);
-        const cfgNote = v.g === 0 ? 'g = 0 ignores the condition.' : v.g === 1 ? 'g = 1 gives the plain conditional prediction.' : v.g > 1 ? 'g > 1 extrapolates beyond the conditional prediction.' : '';
+        const cfgNote = v.g === 0 ? `${K('g = 0')} ignores the condition.` : v.g === 1 ? `${K('g = 1')} gives the plain conditional prediction.` : v.g > 1 ? `${K('g > 1')} extrapolates beyond the conditional prediction.` : '';
         return (
-          `At t = ${last.t}: x_t = <span class="big">${f(last.xt, 4)}</span> &nbsp; CFG &epsilon;&#771; = <span class="big">${f(cfg, 4)}</span>` +
+          `At ${K(`t = ${last.t}`)}: ${K('x_t')} = <span class="big">${f(last.xt, 4)}</span> &nbsp; CFG ${K('\\tilde\\epsilon')} = <span class="big">${f(cfg, 4)}</span>` +
           eq(`\\alpha_t = 1 - \\beta_t,\\quad \\bar\\alpha_t = \\prod_{i=1}^t \\alpha_i,\\quad x_t = \\sqrt{\\bar\\alpha_t}\\,x_0 + \\sqrt{1 - \\bar\\alpha_t}\\,\\epsilon`) +
           eq(`x_{${last.t}} = \\sqrt{${f(last.ab, 4)}}\\cdot${numLit(v.x0, 4)} + \\sqrt{${f(1 - last.ab, 4)}}\\cdot${numLit(v.eps, 4)} = ${f(last.meanF, 4)}\\cdot${numLit(v.x0, 4)} + ${f(last.noiseF, 4)}\\cdot${numLit(v.eps, 4)} = ${f(last.xt, 4)}`) +
-          `<div class="table"><table><tr><th>t</th><th>&beta;_t</th><th>&alpha;_t</th><th>&alpha;&#772;_t</th><th>&radic;&alpha;&#772;_t</th><th>&radic;(1-&alpha;&#772;_t)</th><th>x_t</th></tr>${rows.join('')}</table></div>` +
-          `<p class="w-note">Sum of betas: ${f(sumB, 4)}. As t grows, mean factor drops toward 0 and noise factor rises toward 1.</p>` +
+          `<div class="table"><table><tr><th>${K('t')}</th><th>${K('\\beta_t')}</th><th>${K('\\alpha_t')}</th><th>${K('\\bar\\alpha_t')}</th><th>${K('\\sqrt{\\bar\\alpha_t}')}</th><th>${K('\\sqrt{1-\\bar\\alpha_t}')}</th><th>${K('x_t')}</th></tr>${rows.join('')}</table></div>` +
+          `<p class="w-note">Sum of betas: ${f(sumB, 4)}. As ${K('t')} grows, mean factor drops toward 0 and noise factor rises toward 1.</p>` +
           eq(`\\tilde\\epsilon = \\epsilon_u + g(\\epsilon_c - \\epsilon_u) = ${f(v.eu, 4)} + ${numLit(v.g, 4)}(${f(v.ec, 4)} - ${numLit(v.eu, 4)}) = ${f(cfg, 4)}`) +
           (cfgNote ? `<p class="w-note">${cfgNote}</p>` : '')
         );
@@ -540,14 +540,14 @@
 
     infonce: {
       t: 'InfoNCE contrastive loss',
-      d: 'Enter the positive similarity, negative similarities, and temperature tau. Uses natural log.',
-      h: fld('pos', 'Positive similarity s+', 1.6, 'step=any') +
+      d: `Enter the positive similarity, negative similarities, and temperature ${K('\\tau')}. Uses natural log.`,
+      h: fld('pos', `Positive similarity ${K('s^+')}`, 1.6, 'step=any') +
         txt('neg', 'Negative similarities', '0.8, -0.2, 0.4') +
-        fld('tau', 'Temperature tau', 1, 'step=0.1 min=0.01'),
+        fld('tau', `Temperature ${K('\\tau')}`, 1, 'step=0.1 min=0.01'),
       run(v) {
         const neg = vec(v.neg);
-        if (!Number.isFinite(v.pos) || !Number.isFinite(v.tau)) return err('Enter valid numbers for s+ and temperature.');
-        if (v.tau <= 0) return err('Temperature tau must be greater than 0.');
+        if (!Number.isFinite(v.pos) || !Number.isFinite(v.tau)) return err(`Enter valid numbers for ${K('s^+')} and temperature.`);
+        if (v.tau <= 0) return err(`Temperature ${K('\\tau')} must be greater than 0.`);
         if (!neg.length || neg.some(Number.isNaN)) return err('Enter at least one negative similarity, separated by commas.');
         const all = [v.pos, ...neg];
         const scaled = all.map(x => x / v.tau);
@@ -569,7 +569,7 @@
           `Positive probability: <span class="big">${fm(pPos, 4)}</span> &nbsp; Loss: <span class="big">${f(loss, 4)}</span>` +
           eq(`p^+ = \\frac{\\exp(s^+/\\tau)}{\\exp(s^+/\\tau) + \\sum_j \\exp(s_j^-/\\tau)} = \\frac{${numStr}}{${denomStr}} = ${fm(pPos, 4)}`) +
           eq(`\\mathcal{L} = -\\ln(p^+) = ${f(loss, 4)}`) +
-          `<div class="table"><table><tr><th>Pair</th><th>Similarity s</th><th>s / &tau;</th>${rawExp ? '<th>exp(s / &tau;)</th>' : ''}<th>Softmax p</th></tr>${rows}</table></div>` +
+          `<div class="table"><table><tr><th>Pair</th><th>Similarity ${K('s')}</th><th>${K('s / \\tau')}</th>${rawExp ? `<th>${K('\\exp(s / \\tau)')}</th>` : ''}<th>Softmax ${K('p')}</th></tr>${rows}</table></div>` +
           '<p class="w-note">Lower temperature sharpens the distribution (harder negatives dominate). Computed via log-sum-exp so extreme ratios stay finite.</p>'
         );
       }

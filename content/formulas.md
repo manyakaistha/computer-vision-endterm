@@ -9,7 +9,7 @@ These are the exact conventions used by the official answer keys in this course.
 | Conv / pool rounding | Floor: $\lfloor (N + 2P - K) / S \rfloor + 1$ | Partial windows at the border are dropped |
 | Biases in counts | Ignored if stated; else $+C_{\text{out}}$ per conv layer, $+D_{\text{out}}$ per dense layer | Check if the prompt says "ignore bias" |
 | MACs | Multiply-only: $1$ MAC $= 1$ multiply-accumulate | Do not double to FLOPs unless asked |
-| Momentum | $V_t = \gamma V_{t-1} + \alpha g_t$, then $\theta_{t+1} = \theta_t - V_t$ | Not PyTorch's $\theta_t - \alpha(\gamma V_{t-1} + g_t)$ |
+| Momentum | $V_t = \gamma V_{t-1} + \alpha g_t$<br>$\theta_{t+1} = \theta_t - V_t$ | Not PyTorch's $\theta_t - \alpha(\gamma V_{t-1} + g_t)$ |
 | IoU box widths | Exclusive / continuous: $x_2 - x_1$ and $y_2 - y_1$ | Inclusive pixel count adds $+1$ per side |
 | Guidance (CFG) | $\tilde{\epsilon} = \epsilon_\varnothing + \gamma(\epsilon_c - \epsilon_\varnothing)$ | $\gamma = 0$ is unconditional; $\gamma = 1$ is conditional |
 | Logs | Natural log $\ln$ (base $e$) | Used in cross-entropy, softplus, InfoNCE and VAE KL |
@@ -34,7 +34,7 @@ These are the exact conventions used by the official answer keys in this course.
 | ResNet bottleneck params | $C_{\text{in}} C_{\text{mid}} + K^2 C_{\text{mid}}^2 + C_{\text{mid}} C_{\text{out}}$ (no bias) | $64 \to 16 \to 16 \to 64$, $K=3 \Rightarrow 4{,}352$ |
 | MLP weights (no bias) | $\sum_l n_{l-1} n_l$ | $20 \to 15 \to 4 \Rightarrow 300 + 60 = 360$ |
 | MLP params (with bias) | $\sum_l (n_{l-1} + 1) n_l$ | $20 \to 15 \to 4 \Rightarrow 360 + 19 = 379$ |
-| Receptive field & jump | $r_l = r_{l-1} + (K_l - 1) j_{l-1}$, $j_l = j_{l-1} S_l$ (start $r_0=1, j_0=1$) | Conv $3$/s1 $\to$ pool $2$/s2 $\to$ conv $3$/s1: $r=3,4,8$; $j=1,2,2$ |
+| Receptive field & jump | $r_l = r_{l-1} + (K_l - 1) j_{l-1}$<br>$j_l = j_{l-1} S_l$<br>(start $r_0=1, j_0=1$) | Conv $3$/s1 $\to$ pool $2$/s2 $\to$ conv $3$/s1: $r=3,4,8$; $j=1,2,2$ |
 
 Parameter count never depends on image height or width because weights are shared across space. Output spatial size and MACs do.
 
@@ -50,7 +50,7 @@ Disputed key: The May 2025 morning key marked `100` for two successive $6\times 
 | Median filter | Sort window values, pick the middle element | $[5,80,7,6,9,8,4,10,11] \Rightarrow$ middle is $8$ |
 | Contrast stretch to $[0,255]$ | $I' = \dfrac{I - I_{\min}}{I_{\max} - I_{\min}} \times 255$ | $[10,50]$, $I=20 \Rightarrow 63.75$ |
 | Stretch to $[a,b]$ | $I' = \dfrac{I - I_{\min}}{I_{\max} - I_{\min}}(b - a) + a$ | $[2,10] \to [1,9]$, $I=4 \Rightarrow 3$ |
-| Integral image sum (1-idx) | $II[r_2,c_2] - II[r_1-1,c_2] - II[r_2,c_1-1] + II[r_1-1,c_1-1]$ | $II=\begin{bmatrix}2&5&7\\6&13&18\\9&21&30\end{bmatrix}$, $2{:}3,2{:}3 \Rightarrow 30-7-9+2=16$ |
+| Integral image sum (1-idx) | $\text{II}[r_2,c_2] - \text{II}[r_1-1,c_2]$<br>$- \text{II}[r_2,c_1-1] + \text{II}[r_1-1,c_1-1]$ | $\text{II}=\begin{bmatrix}2&5&7\\6&13&18\\9&21&30\end{bmatrix}$, $2{:}3,2{:}3 \Rightarrow 30-7-9+2=16$ |
 | Separable filter ops | Rank-1 $K = v h^\top$: $2k$ ops per pixel instead of $k^2$ | $k=5$, $10\times 10$ out: $1{,}000$ vs $2{,}500$ |
 
 | Filter type | Weight sum | Effect | Examples |
@@ -63,11 +63,11 @@ Disputed key: The May 2025 morning key marked `100` for two successive $6\times 
 
 | What | Formula | Tiny example |
 |---|---|---|
-| Momentum (official key) | $V_t = \gamma V_{t-1} + \alpha g_t,\quad \theta_{t+1} = \theta_t - V_t$ | $\theta=1, g=0.5, V=0.4, \alpha=0.2, \gamma=0.5 \Rightarrow V_t=0.3, \theta_{t+1}=0.7$ |
-| Momentum (PyTorch SGD) | $V_t = \gamma V_{t-1} + g_t,\quad \theta_{t+1} = \theta_t - \alpha V_t$ | Same numbers $\Rightarrow V_t=0.7, \theta_{t+1}=0.86$ |
+| Momentum (official key) | $V_t = \gamma V_{t-1} + \alpha g_t$<br>$\theta_{t+1} = \theta_t - V_t$ | $\theta=1, g=0.5, V=0.4, \alpha=0.2, \gamma=0.5 \Rightarrow V_t=0.3, \theta_{t+1}=0.7$ |
+| Momentum (PyTorch SGD) | $V_t = \gamma V_{t-1} + g_t$<br>$\theta_{t+1} = \theta_t - \alpha V_t$ | Same numbers $\Rightarrow V_t=0.7, \theta_{t+1}=0.86$ |
 | L2 weight decay step | $w \leftarrow (1 - \eta\lambda)w - \eta g$ | $w=2, g=0.5, \lambda=0.1, \eta=0.5 \Rightarrow 1.65$ |
-| Mixup | $\tilde{x}=\lambda x_i+(1-\lambda)x_j,\quad \tilde{y}=\lambda y_i+(1-\lambda)y_j$ | $\lambda=0.7, x_i=10, x_j=0 \Rightarrow \tilde{x}=7$ |
-| BatchNorm (train) | $\hat{x} = \dfrac{x - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}$, then $\gamma\hat{x} + \beta$ | $[2,4,6]$: $\mu=4, \sigma^2=8/3$, $\hat{x}(6)=1.2247$ ($\epsilon\to 0, \gamma=1, \beta=0$) |
+| Mixup | $\tilde{x}=\lambda x_i+(1-\lambda)x_j$<br>$\tilde{y}=\lambda y_i+(1-\lambda)y_j$ | $\lambda=0.7, x_i=10, x_j=0 \Rightarrow \tilde{x}=7$ |
+| BatchNorm (train) | $\hat{x} = \dfrac{x - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}$<br>then $\gamma\hat{x} + \beta$ | $[2,4,6]$: $\mu=4, \sigma^2=8/3$, $\hat{x}(6)=1.2247$ ($\epsilon\to 0, \gamma=1, \beta=0$) |
 | Iterations per epoch | $\lfloor N / B \rfloor$ (drop last) or $\lceil N / B \rceil$ (keep last) | $N=500, B=32 \Rightarrow 15$ (drop) or $16$ (keep) |
 
 | Concept | Fact for true-or-false questions |
@@ -111,7 +111,7 @@ Disputed key: The May 2025 afternoon key marked `0.99` (truncated) for $\sigma(2
 
 | What | Formula | Tiny example |
 |---|---|---|
-| Scaled dot-product attention | $\text{softmax}\!\left(\dfrac{QK^\top}{\sqrt{d_k}}\right)V$ | $d_k=4$ ($\sqrt{d_k}=2$), scores $[6,2]\to[3,1]$, $\alpha=[0.8808,0.1192]$ |
+| Scaled dot-product attention | $\operatorname{softmax}\!\left(\dfrac{QK^\top}{\sqrt{d_k}}\right)V$ | $d_k=4$ ($\sqrt{d_k}=2$), scores $[6,2]\to[3,1]$, $\alpha=[0.8808,0.1192]$ |
 | Attention output vector | $\sum_j \alpha_j V_j$ | With $V=[[1,5],[9,1]]$ above $\Rightarrow [1.9536, 4.5232]$ |
 | Seq2seq context vector | $c_t = \sum_{j=1}^T \alpha_{tj} h_j$, $\sum_j \alpha_{tj} = 1$ | Weights come from softmax of alignment scores |
 | ViT patch count | $N = \dfrac{H}{P}\cdot\dfrac{W}{P}$ (channels span inside one patch) | $224\times 224\times 3$, $P=16 \Rightarrow 196$ patches ($197$ with CLS) |
@@ -175,7 +175,7 @@ Disputed key: The May 2025 morning key marked C ("StyleGAN mapping FC layers do 
 
 | What | Formula | Tiny example |
 |---|---|---|
-| Harris cornerness | $R = \det(M) - k\,(\operatorname{tr}(M))^2$, $M = \sum \begin{bmatrix}I_x^2 & I_x I_y\\ I_x I_y & I_y^2\end{bmatrix}$ | $\sum I_x^2=10, \sum I_y^2=4, \sum I_x I_y=0, k=0.04 \Rightarrow 40 - 7.84 = 32.16$ |
+| Harris cornerness | $R = \det(M) - k\,(\operatorname{tr}(M))^2$<br>$M = \sum \begin{bmatrix}I_x^2 & I_x I_y\\ I_x I_y & I_y^2\end{bmatrix}$ | $\sum I_x^2=10, \sum I_y^2=4, \sum I_x I_y=0, k=0.04 \Rightarrow 40 - 7.84 = 32.16$ |
 | DoG count per octave | $s$ Gaussian blurs $\Rightarrow s - 1$ DoG images | $s = 4 \Rightarrow 3$ DoG images, $1$ middle extrema layer |
 | Sobel orientation | Horizontal and vertical $3\times 3$ derivatives $(G_x, G_y)$ | $\theta = \operatorname{atan2}(G_y, G_x)$ |
 
@@ -226,7 +226,7 @@ Disputed key: The May 2025 afternoon key marked only cosine similarity (C) as tr
 
 | What | Formula | Tiny example |
 |---|---|---|
-| Vanilla RNN forward | $h_t = \phi(W_{xh} x_t + W_{hh} h_{t-1} + b_h)$, $o_t = V h_t$ | $\phi=\sigma$ (sigmoid), $U=2, W=1, V=3, h_0=0, x=[1,-1]$: $h_1=0.8808, h_2=0.2462, o_2=0.7385$ |
+| Vanilla RNN forward | $h_t = \phi(W_{xh} x_t + W_{hh} h_{t-1} + b_h)$<br>$o_t = V h_t$ | $\phi=\sigma$ (sigmoid), $U=2, W=1, V=3, h_0=0, x=[1,-1]$: $h_1=0.8808, h_2=0.2462, o_2=0.7385$ |
 | RNN params (no bias) | $d_h d_x + d_h^2$ | $d_x=6, d_h=4 \Rightarrow 24 + 16 = 40$ (with bias: $44$) |
 | LSTM params (no bias) | $4(d_h d_x + d_h^2)$ | $d_x=6, d_h=4 \Rightarrow 160$ (with bias: $176$) |
 | GRU params (no bias) | $3(d_h d_x + d_h^2)$ | $d_x=6, d_h=4 \Rightarrow 120$ (with bias: $132$) |

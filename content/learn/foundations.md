@@ -3,7 +3,7 @@ This page teaches the maths and computing basics that every Deep Learning for Co
 :::pre You need
 - **School arithmetic**: addition, multiplication, fractions, powers, square roots, and order of operations.
 - **Python indexing**: lists start at `0`, so `a[1][2]` reads row `1`, column `2`.
-- **Scientific calculator**: `e^x`, `ln` (natural log), square root, and rounding.
+- **Scientific calculator**: $e^x$, $\ln$ (natural log), square root, and rounding.
 :::
 
 ## An image as a grid of numbers
@@ -13,10 +13,10 @@ An image is a grid of numbers where each dot, called a **pixel**, stores brightn
 Standard images store each channel as an **8-bit unsigned integer** (`uint8`), holding whole numbers from $0$ (black) to $255$ (full brightness).
 
 Two array orders appear:
-- **`H x W x C` (channel-last)**: NumPy, OpenCV, and Matplotlib.
-- **`C x H x W` (channel-first)**: PyTorch. A batch of $B$ images is `B x C x H x W`.
+- **$H \times W \times C$ (channel-last)**: NumPy, OpenCV, and Matplotlib.
+- **$C \times H \times W$ (channel-first)**: PyTorch. A batch of $B$ images is $B \times C \times H \times W$.
 
-Matrix indexing `(r, c)` or `(i, j)` puts **row first** (down) and **column second** (right). Cartesian `(x, y)` puts `x` **across** (column) and `y` **down** (row) from top-left `(0, 0)`.
+Matrix indexing $(r, c)$ or $(i, j)$ puts **row first** (down) and **column second** (right). Cartesian $(x, y)$ puts $x$ **across** (column) and $y$ **down** (row) from top-left $(0, 0)$.
 
 **Worked example.** Take this $3 \times 4$ grayscale image ($H = 3, W = 4, C = 1$):
 
@@ -55,19 +55,19 @@ It ranges from $-1$ (opposite) through $0$ (perpendicular) to $+1$ (same directi
 
 ## Matrix multiplication, shapes, transpose, and outer product
 
-A **matrix** has shape `(rows, columns)`. Multiply $C = AB$ only when inner dimensions match: `(m, k)` times `(k, n)` yields `(m, n)`. Generally $AB \neq BA$. Entry $C_{ij}$ is the dot product of **row $i$ of $A$** with **column $j$ of $B$**:
+A **matrix** has shape $(\text{rows}, \text{columns})$. Multiply $C = AB$ only when inner dimensions match: $(m, k)$ times $(k, n)$ yields $(m, n)$. Generally $AB \neq BA$. Entry $C_{ij}$ is the dot product of **row $i$ of $A$** with **column $j$ of $B$**:
 
 $$C_{ij} = \sum_{t=1}^{k} A_{it} B_{tj}$$
 
-The **transpose** $A^\top$ swaps rows and columns, turning `(m, k)` into `(k, m)`.
+The **transpose** $A^\top$ swaps rows and columns, turning $(m, k)$ into $(k, m)$.
 
 Two special products matter often:
-- **Row vector times matrix (`xW`)**: `(1, k)` times `(k, n)` weights the **rows** of `W`. A one-hot row like `[1, 0, 0]` picks the first row (row `0` in Python, row `1` in maths). (By contrast, `Wx` weights columns.)
-- **Outer product (`uv^T`)**: column `(m, 1)` times row `(1, n)` gives an `(m, n)` matrix with entries $u_i v_j$.
+- **Row vector times matrix ($xW$)**: $(1, k)$ times $(k, n)$ weights the **rows** of $W$. A one-hot row like $[1, 0, 0]$ picks the first row (row `0` in Python, row `1` in maths). (By contrast, $Wx$ weights columns.)
+- **Outer product ($uv^\top$)**: column $(m, 1)$ times row $(1, n)$ gives an $(m, n)$ matrix with entries $u_i v_j$.
 
 **Worked example.** Let $A = \begin{bmatrix} 1 & 2 & 0 \\ 3 & -1 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 2 & 1 \\ 0 & 3 \\ -1 & 2 \end{bmatrix}$.
 
-Shapes `(2, 3)` and `(3, 2)` give `C` of shape `(2, 2)`:
+Shapes $(2, 3)$ and $(3, 2)$ give $C$ of shape $(2, 2)$:
 - $C_{11} = 1(2) + 2(0) + 0(-1) = 2$, $C_{12} = 1(1) + 2(3) + 0(2) = 7$
 - $C_{21} = 3(2) + (-1)(0) + 4(-1) = 2$, $C_{22} = 3(1) + (-1)(3) + 4(2) = 8$
 
@@ -190,7 +190,7 @@ $$w_{\text{new}} = w - \eta \frac{\partial L}{\partial w}, \qquad b_{\text{new}}
 <polygon points="158,234 146,240 158,246" fill="#f2c57c"/>
 <text x="374" y="264" text-anchor="middle" fill="#f2c57c" font-family="system-ui, sans-serif" font-size="15" font-weight="600">← Backward pass: send gradients to update w1, w2, b</text>
 </svg>
-<figcaption>Figure 2. Forward pass through a single ReLU neuron with 3 learnable parameters (w1, w2, b) and squared error loss against target y = 2. The dashed arrow shows gradients flowing backward to update the parameters.</figcaption>
+<figcaption>Figure 2. Forward pass through a single ReLU neuron with 3 learnable parameters ($w_1, w_2, b$) and squared error loss against target $y = 2$. The dashed arrow shows gradients flowing backward to update the parameters.</figcaption>
 </figure>
 
 **Worked example.** Using the neuron in Figure 2, $x = [2, -1]$, $w = [0.5, -1]$, $b = -1$, target $y = 2$, and learning rate $\eta = 0.1$. This neuron has $2 + 1 = 3$ parameters.
@@ -262,9 +262,9 @@ Decimal SI units use $1\text{ KB} = 1{,}000\text{ B}$ and $1\text{ MB} = 1{,}000
 Uncompressed image memory (ignoring metadata) is $\text{bytes} = H \times W \times C \times (b / 8)$.
 
 **Worked example.** An image of size $100 \times 80$ has $8{,}000$ pixels.
-- Grayscale (`C = 1`), `uint8` ($1$ byte each): $8{,}000 \times 1 = 8{,}000\text{ B} = 8.00\text{ KB}$.
-- RGB (`C = 3`), `uint8` ($1$ byte each): $24{,}000\text{ B} = 24.00\text{ KB}$ ($23.44\text{ KiB}$), or $192{,}000$ bits.
-- RGB (`C = 3`), `float32` ($4$ bytes each): $96{,}000\text{ B} = 96.00\text{ KB}$ ($93.75\text{ KiB}$), or $768{,}000$ bits.
+- Grayscale ($C = 1$), `uint8` ($1$ byte each): $8{,}000 \times 1 = 8{,}000\text{ B} = 8.00\text{ KB}$.
+- RGB ($C = 3$), `uint8` ($1$ byte each): $24{,}000\text{ B} = 24.00\text{ KB}$ ($23.44\text{ KiB}$), or $192{,}000$ bits.
+- RGB ($C = 3$), `float32` ($4$ bytes each): $96{,}000\text{ B} = 96.00\text{ KB}$ ($93.75\text{ KiB}$), or $768{,}000$ bits.
 
 Notice that forgetting $C = 3$ undercounts RGB memory by a factor of $3$, and multiplying by bit depth ($8$ or $32$) returns bits instead of bytes.
 
@@ -272,11 +272,11 @@ Notice that forgetting $C = 3$ undercounts RGB memory by a factor of $3$, and mu
 
 ## A calculator routine for number questions
 
-1. **Write the formula and inputs first.** Check $\sigma$ vs $\sigma^2$, bits vs bytes, and `P` vs `2P`.
+1. **Write the formula and inputs first.** Check $\sigma$ vs $\sigma^2$, bits vs bytes, and $P$ vs $2P$.
 2. **Keep 4 to 6 decimals** until the final line; round only once.
 3. **Floor down** toward $-\infty$ when required ($\lfloor 3.9 \rfloor = 3$, $\lfloor 31.5 \rfloor = 31$, $\lfloor -1.2 \rfloor = -2$).
-4. **Use `ln`** unless a different log base is stated.
-5. **Check unit and format:** bytes vs bits, `N` vs `N x N`, decimal vs percent, and decimal places.
+4. **Use $\ln$** unless a different log base is stated.
+5. **Check unit and format:** bytes vs bits, $N$ vs $N \times N$, decimal vs percent, and decimal places.
 
 **Worked example.** For $p_3$ of softmax on $z = [0, 1, 3]$ to 3 decimals, rounding early ($e^1 \approx 2.7$, $e^3 \approx 20.1$) gives $20.1 / 23.8 \approx 0.8445 \to 0.845$. Keeping full precision gives $20.0855 / 23.8038 \approx 0.8438 \to 0.844$.
 
@@ -288,18 +288,18 @@ First, softmax probabilities must always stay in $(0, 1)$ and sum to $1$; if the
 
 ## Do not lose marks here
 
-- **Bits against bytes**: multiplying `H x W x C` by `8` or `32` gives bits, not bytes. Always divide bits per value by `8` first (wrong: `24,000 x 32 = 768,000` bytes; right: `24,000 x 4 = 96,000` bytes).
-- **Padding and the plus-one**: padding applies to both sides of an axis (`2P`, not `P`), and you must add `1` after flooring (`N = 4, K = 2, P = 0, S = 1` gives `4 - 2 + 1 = 3`, not `2`).
-- **Flipping a kernel**: mathematical convolution reverses row and column order; it does not negate signs (wrong: `[-1, 1; -2, 0]`; right: `[0, 2; -1, 1]`).
-- **Dot product against cosine similarity**: the raw dot product equals cosine similarity only for unit vectors (wrong: treating `a · b = 63` as similarity in `[-1, 1]`; right: divide by norms to get `63 / 65 ≈ 0.969`).
-- **Log base and rounding**: using `log10(2) = 0.3010` instead of `ln(2) = 0.6931` ruins KL and cross-entropy questions, and rounding exponentials early shifts softmax answers.
+- **Bits against bytes**: multiplying $H \times W \times C$ by $8$ or $32$ gives bits, not bytes. Always divide bits per value by $8$ first (wrong: $24{,}000 \times 32 = 768{,}000$ bytes; right: $24{,}000 \times 4 = 96{,}000$ bytes).
+- **Padding and the plus-one**: padding applies to both sides of an axis ($2P$, not $P$), and you must add $1$ after flooring ($N = 4, K = 2, P = 0, S = 1$ gives $4 - 2 + 1 = 3$, not $2$).
+- **Flipping a kernel**: mathematical convolution reverses row and column order; it does not negate signs (wrong: $\begin{bmatrix}-1 & 1\\ -2 & 0\end{bmatrix}$; right: $\begin{bmatrix}0 & 2\\ -1 & 1\end{bmatrix}$).
+- **Dot product against cosine similarity**: the raw dot product equals cosine similarity only for unit vectors (wrong: treating $a \cdot b = 63$ as similarity in $[-1, 1]$; right: divide by norms to get $63 / 65 \approx 0.969$).
+- **Log base and rounding**: using $\log_{10}(2) = 0.3010$ instead of $\ln(2) = 0.6931$ ruins KL and cross-entropy questions, and rounding exponentials early shifts softmax answers.
 - **Standard deviation against variance**: VAE reparameterisation multiplies $\epsilon$ by $\sigma$, while Gaussian blur addition and the KL formula use $\sigma^2$.
 
 ## Two-minute recap
 
-- Images store pixels in `(H, W, C)` (NumPy) or `(C, H, W)` (PyTorch); `x` is the column and `y` is the row pointing down.
+- Images store pixels in `(H, W, C)` (NumPy) or `(C, H, W)` (PyTorch); $x$ is the column and $y$ is the row pointing down.
 - Cosine similarity is $\frac{a \cdot b}{\lVert a \rVert \lVert b \rVert}$; raw dot product equals cosine similarity only for unit vectors.
-- Matrix multiply `(m, k)(k, n) -> (m, n)`; left row vector `xW` selects rows of `W`, right column vector `Wx` selects columns.
+- Matrix multiply $(m, k)(k, n) \to (m, n)$; left row vector $xW$ selects rows of $W$, right column vector $Wx$ selects columns.
 - Cross-correlation slides a kernel without flipping (PyTorch `Conv2d`); mathematical convolution flips the kernel by $180^\circ$ first.
 - Chain rule multiplies local derivatives along a path and sums them across fan-out branches; a layer computes $a(w \cdot x + b)$ with $d_{\text{in}} d_{\text{out}} + d_{\text{out}}$ parameters.
 - Softmax exponentiates logits before normalizing; cross-entropy for true class $c$ is $-\ln(p_c)$.
@@ -311,8 +311,8 @@ First, softmax probabilities must always stay in $(0, 1)$ and sum to $1$; if the
 - **Pixel**: One discrete sample point in a digital image grid storing intensity or colour values.
 - **Channel**: One parallel 2D plane of numbers in an image or feature map, such as red, green, or blue in RGB.
 - **Dot product**: The sum of elementwise products of two equal-length vectors.
-- **Cosine similarity**: The dot product of two vectors divided by the product of their lengths, measuring directional alignment between -1 and 1.
-- **Transpose**: A matrix operation that swaps rows and columns so entry (i, j) moves to (j, i).
+- **Cosine similarity**: The dot product of two vectors divided by the product of their lengths, measuring directional alignment between $-1$ and $1$.
+- **Transpose**: A matrix operation that swaps rows and columns so entry $(i, j)$ moves to $(j, i)$.
 - **Outer product**: The matrix formed by multiplying a column vector by a row vector, producing every pairwise product.
 - **Kernel**: A small grid of weights slid over an image or feature map to extract local features or blur noise.
 - **Cross-correlation**: A sliding weighted sum over an image performed without flipping the kernel.
@@ -320,7 +320,7 @@ First, softmax probabilities must always stay in $(0, 1)$ and sum to $1$; if the
 - **Chain rule**: The calculus rule that computes the derivative of composed functions by multiplying local derivatives along each path.
 - **Activation function**: A nonlinear function such as ReLU, sigmoid, or tanh applied after a neuron's weighted sum and bias.
 - **Parameter**: A single learnable number in a neural network, either a weight or a bias.
-- **Softmax**: A function that exponentiates raw scores and divides by their sum so all outputs are positive and sum to 1.
+- **Softmax**: A function that exponentiates raw scores and divides by their sum so all outputs are positive and sum to $1$.
 - **Cross-entropy**: The negative natural log of the predicted probability assigned to the true class.
-- **Variance**: The average squared distance of values from their mean, dividing by n in neural-network conventions.
+- **Variance**: The average squared distance of values from their mean, dividing by $n$ in neural-network conventions.
 - **KL divergence**: An asymmetric, non-negative measure of how much one probability distribution differs from a reference distribution, expressed in nats when using natural log.

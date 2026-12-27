@@ -416,7 +416,7 @@
    "fa": null
   },
   "640653904311": {
-   "s": "Consider a vanilla transformer network at time step 't' shown below:\n\nFor each of the entities above, enter the appropriate Model component from the figure that corresponds to it:",
+   "s": "Consider a vanilla transformer network at time step '$t$' shown below:\n\nFor each of the entities above, enter the appropriate Model component from the figure that corresponds to it:",
    "f": "assets/figs/640653904311.png",
    "fa": "Architecture diagram of a vanilla Transformer encoder-decoder network with nine numbered masked blocks: 6 and 3 at the bottom of the left and right stacks respectively, 8 and 2 inside the left Nx stack, 1, 9, and 7 inside the right Nx stack, and 5 and 4 above the right stack. Positional Encoding icons, Add & Norm layers, residual arrows, and arrows connecting the left stack output into block 9 remain visible."
   },
@@ -446,7 +446,7 @@
    "fa": null
   },
   "6406531046056": {
-   "s": "Consider the computation graph given below:\n\n- Bottom nodes: $a$ and $b$.\n- Middle nodes: $c = a + b$ (receives arrows from $a$ and $b$) and $d = b + 1$ (receives an arrow from $b$).\n- Top node: $e = c * d$ (receives arrows from $c$ and $d$).\n\nInput $a = 15$, and $b = 20$. Fill in the blanks for the gradients.",
+   "s": "Consider the computation graph given below:\n\n- Bottom nodes: $a$ and $b$.\n- Middle nodes: $c = a + b$ (receives arrows from $a$ and $b$) and $d = b + 1$ (receives an arrow from $b$).\n- Top node: $e = c \\times d$ (receives arrows from $c$ and $d$).\n\nInput $a = 15$, and $b = 20$. Fill in the blanks for the gradients.",
    "f": "assets/figs/6406531046056.png",
    "fa": "Directed computation graph with bottom input nodes a and b, middle nodes c = a + b (from a and b) and d = b + 1 (from b), and top output node e = c * d (from c and d)."
   },
@@ -466,7 +466,7 @@
    "fa": null
   },
   "6406531130646": {
-   "s": "Consider the computation graph with input nodes $a$ and $b$, intermediate nodes $c = a + b$ and $d = b + 1$, and output node $e = c * d$.",
+   "s": "Consider the computation graph with input nodes $a$ and $b$, intermediate nodes $c = a + b$ and $d = b + 1$, and output node $e = c \\times d$.",
    "f": "assets/figs/6406531130646.png",
    "fa": "Directed computation graph with bottom input nodes a and b; arrows from a and b into node c = a + b; an arrow from b into node d = b + 1; and arrows from c and d into top output node e = c * d."
   },
@@ -481,7 +481,7 @@
    "fa": null
   },
   "6406531431367": {
-   "s": "Consider the computation graph with inputs $a$ and $b$, intermediate nodes $c = a + b$ and $d = b + 1$, and output node $e = c * d$. Arrows go from $a$ and $b$ into $c$, from $b$ into $d$, and from $c$ and $d$ into $e$. Input $a = 10$, and $b = -3$. Fill in the blanks for the gradients.",
+   "s": "Consider the computation graph with inputs $a$ and $b$, intermediate nodes $c = a + b$ and $d = b + 1$, and output node $e = c \\times d$. Arrows go from $a$ and $b$ into $c$, from $b$ into $d$, and from $c$ and $d$ into $e$. Input $a = 10$, and $b = -3$. Fill in the blanks for the gradients.",
    "f": "assets/figs/6406531431367.png",
    "fa": "Directed computation graph with five purple oval nodes: inputs a and b at the bottom, c = a + b and d = b + 1 in the middle, and e = c * d at the top, connected by upward arrows."
   },
@@ -516,7 +516,7 @@
    "fa": null
   },
   "6406531422579": {
-   "s": "Consider the BLIP model architecture with an input (image-text pair) as shown in the diagram. From left to right, the four transformer stacks are:\n1. Image Encoder (ViT), taking patches of the input image, with an attention block labeled $1$ inside its repeated block (`N×`) and a feed-forward layer. Its top output goes to box $10$ and also feeds via cross-attention wires into boxes $4$ and $6$.\n2. Unimodal Text Encoder (BERT), taking a prompt token labeled $8$ plus text embeddings (\"a little girl holding a kitten next to a blue fence\"), with an attention block labeled $5$, a bypassed (hatched) cross-attention block, and a feed-forward layer. Its top output feeds into box $10$.\n3. Image-grounded Text Encoder, taking a prompt token labeled $2$ plus text embeddings, with a lower attention block labeled $7$, a middle cross-attention block labeled $4$ (receiving image features), a feed-forward layer, and a top output head labeled $11$.\n4. Image-grounded Text Decoder, taking a prompt token labeled $9$ plus text embeddings, with a lower attention block labeled $3$, a middle cross-attention block labeled $6$ (receiving image features), a feed-forward layer, and a top output head labeled LM.\n\nFor each of the given entities, enter the appropriate number from the figure that corresponds to it:",
+   "s": "Consider the BLIP model architecture with an input (image-text pair) as shown in the diagram. From left to right, the four transformer stacks are:\n1. Image Encoder (ViT), taking patches of the input image, with an attention block labeled $1$ inside its repeated block ($N\\times$) and a feed-forward layer. Its top output goes to box $10$ and also feeds via cross-attention wires into boxes $4$ and $6$.\n2. Unimodal Text Encoder (BERT), taking a prompt token labeled $8$ plus text embeddings (\"a little girl holding a kitten next to a blue fence\"), with an attention block labeled $5$, a bypassed (hatched) cross-attention block, and a feed-forward layer. Its top output feeds into box $10$.\n3. Image-grounded Text Encoder, taking a prompt token labeled $2$ plus text embeddings, with a lower attention block labeled $7$, a middle cross-attention block labeled $4$ (receiving image features), a feed-forward layer, and a top output head labeled $11$.\n4. Image-grounded Text Decoder, taking a prompt token labeled $9$ plus text embeddings, with a lower attention block labeled $3$, a middle cross-attention block labeled $6$ (receiving image features), a feed-forward layer, and a top output head labeled LM.\n\nFor each of the given entities, enter the appropriate number from the figure that corresponds to it:",
    "f": "assets/figs/6406531422579.png",
    "fa": "BLIP architecture diagram showing four parallel transformer columns for the image encoder, unimodal text encoder, image-grounded text encoder, and image-grounded text decoder, with numbered placeholders 1 through 11 replacing specific attention blocks, prompt tokens, and loss heads."
   },
@@ -633,19 +633,19 @@
    "o": [
     [
      "A",
-     "[2,-1,3]"
+     "$[2, -1, 3]$"
     ],
     [
      "B",
-     "[-2,1,-3]"
+     "$[-2, 1, -3]$"
     ],
     [
      "C",
-     "[3,-1,2]"
+     "$[3, -1, 2]$"
     ],
     [
      "D",
-     "[3,1,2]"
+     "$[3, 1, 2]$"
     ]
    ],
    "w8": {
@@ -3094,7 +3094,7 @@
    "w8": {
     "A": "Wrong. The Transformer encoder processes the tokens only after positional embeddings have already been added.",
     "B": "Wrong. Linear projection creates the patch embeddings first, and the class token is prepended between projection and adding positional embeddings.",
-    "C": "Right. ViT concatenates the learnable class token to the projected patches to form length N + 1, then immediately adds positional embeddings E_pos.",
+    "C": "Right. ViT concatenates the learnable class token to the projected patches to form length $N + 1$, then immediately adds positional embeddings $E_{\\text{pos}}$.",
     "D": "Wrong. Layer normalization occurs inside the Transformer encoder blocks after positional embeddings are added, not before."
    },
    "flag": "The official answer key says B (linear projection of flattened image patches), skipping the class token step. In Equation (1) of Dosovitskiy et al. (2020), the learnable class token (C) is prepended to the projected patches to form length $N + 1$ immediately before positional embeddings $E_{\\text{pos}}$ are added to all $N + 1$ tokens. Both answers are accepted here. It appears only in its original paper, not in mocks or drills.",
@@ -3147,9 +3147,9 @@
    ],
    "w8": {
     "A": "Wrong. Increasing temperature flattens the softmax distribution; decreasing it has the opposite effect.",
-    "B": "Right. Dividing similarities by a smaller τ magnifies differences between logits, sharpening softmax and concentrating gradients on hard negatives.",
-    "C": "Wrong. Changing τ directly rescales logits and alters the curvature and gradient weights of the contrastive loss.",
-    "D": "Wrong. Contrastive loss aligns positive pairs and separates negative pairs; smaller τ does not force image and text embeddings to be orthogonal."
+    "B": "Right. Dividing similarities by a smaller $\\tau$ magnifies differences between logits, sharpening softmax and concentrating gradients on hard negatives.",
+    "C": "Wrong. Changing $\\tau$ directly rescales logits and alters the curvature and gradient weights of the contrastive loss.",
+    "D": "Wrong. Contrastive loss aligns positive pairs and separates negative pairs; smaller $\\tau$ does not force image and text embeddings to be orthogonal."
    }
   },
   {
@@ -3193,8 +3193,8 @@
     ]
    ],
    "w8": {
-    "A": "Wrong. The lowest-resolution level C5 is already at the top of the bottom-up backbone and receives no top-down input from a deeper layer.",
-    "B": "Right. Upsampling deep feature maps and merging them via lateral 1x1 connections gives high-resolution maps strong semantic context for detecting small objects.",
+    "A": "Wrong. The lowest-resolution level $C_5$ is already at the top of the bottom-up backbone and receives no top-down input from a deeper layer.",
+    "B": "Right. Upsampling deep feature maps and merging them via lateral $1 \\times 1$ connections gives high-resolution maps strong semantic context for detecting small objects.",
     "C": "Wrong. Non-maximum suppression is a post-processing step that removes duplicate predicted boxes, not part of FPN's feature fusion pathway.",
     "D": "Wrong. Anchor boxes per level are chosen as a detector design parameter; FPN exists to improve multi-scale feature quality."
    }
@@ -3240,10 +3240,10 @@
     ]
    ],
    "w8": {
-    "A": "Right. The exact softmax probabilities [0.0900, 0.2447, 0.6652] round to [0.09, 0.24, 0.67].",
+    "A": "Right. The exact softmax probabilities $[0.0900, 0.2447, 0.6652]$ round to $[0.09, 0.24, 0.67]$.",
     "B": "Wrong. 0.6652 rounds up to 0.67, not down to 0.66 (which would be truncation).",
     "C": "Wrong. 0.2447 rounds to 0.24 (not 0.23) and 0.6652 rounds to 0.67 (not 0.68).",
-    "D": "Wrong. Those numbers do not match softmax of [1, 2, 3]; they underestimate the largest entry and overestimate the first two."
+    "D": "Wrong. Those numbers do not match softmax of $[1, 2, 3]$; they underestimate the largest entry and overestimate the first two."
    }
   },
   {
@@ -3275,7 +3275,7 @@
     ],
     [
      "B",
-     "Use k-fold cross-validation on the training data and keep the test set untouched for final re-porting"
+     "Use $k$-fold cross-validation on the training data and keep the test set untouched for final re-porting"
     ],
     [
      "C",
@@ -3288,7 +3288,7 @@
    ],
    "w8": {
     "A": "Wrong. Using the test set for tuning causes data leakage and yields a biased, overly optimistic estimate of final performance.",
-    "B": "Right. k-fold cross-validation makes efficient use of scarce training data for tuning while keeping the test set clean for unbiased evaluation.",
+    "B": "Right. $k$-fold cross-validation makes efficient use of scarce training data for tuning while keeping the test set clean for unbiased evaluation.",
     "C": "Wrong. Training loss favors overfitting and cannot tell you how well the model generalizes to unseen data.",
     "D": "Wrong. Optimal hyperparameters depend strongly on the dataset and architecture, so prior-paper settings must still be validated."
    }
@@ -3434,9 +3434,9 @@
     ]
    ],
    "w8": {
-    "A": "Right. Increasing γ amplifies the conditional-minus-unconditional direction, producing samples that match the prompt or label more closely.",
+    "A": "Right. Increasing $\\gamma$ amplifies the conditional-minus-unconditional direction, producing samples that match the prompt or label more closely.",
     "B": "Wrong. Strong guidance actually concentrates samples in narrower modes and never guarantees zero mode collapse.",
-    "C": "Right. At very high γ, samples collapse toward a few stereotypical outputs for the condition, reducing diversity.",
+    "C": "Right. At very high $\\gamma$, samples collapse toward a few stereotypical outputs for the condition, reducing diversity.",
     "D": "Wrong. Classifier guidance needs a separate classifier trained on noisy images, whereas classifier-free guidance combines conditional and unconditional outputs of one model."
    }
   },
@@ -3469,7 +3469,7 @@
    "o": [
     [
      "A",
-     "A linear autoencoder with MSE and no activation learns a subspace equivalent to PCA (up to rotation) when the hidden dimension < input dimension."
+     "A linear autoencoder with MSE and no activation learns a subspace equivalent to PCA (up to rotation) when the hidden dimension $<$ input dimension."
     ],
     [
      "B",
@@ -3485,7 +3485,7 @@
     ]
    ],
    "w8": {
-    "A": "Right. Minimizing MSE with a linear bottleneck of dimension k < d spans the same subspace as the top k principal components (up to a rotation or invertible transform).",
+    "A": "Right. Minimizing MSE with a linear bottleneck of dimension $k < d$ spans the same subspace as the top $k$ principal components (up to a rotation or invertible transform).",
     "B": "Right. Global attention computes normalized alignment weights across all encoder hidden states for every decoder step.",
     "C": "Right. Self-attention is permutation-equivariant on its own, so positional encodings supply the missing sequence order.",
     "D": "Wrong. Modern captioning models easily produce multiple varied or style-controlled captions describing the same image."
@@ -3600,7 +3600,7 @@
    ],
    "w8": {
     "A": "Wrong. Mixup softens one-hot labels into weighted mixtures rather than hardening them.",
-    "B": "Right. By forming λx_i + (1-λ)x_j and λy_i + (1-λ)y_j, Mixup regularizes the model to interpolate linearly between classes.",
+    "B": "Right. By forming $\\lambda x_i + (1 - \\lambda)x_j$ and $\\lambda y_i + (1 - \\lambda)y_j$, Mixup regularizes the model to interpolate linearly between classes.",
     "C": "Wrong. Mixup synthesizes new virtual training pairs on the fly; it does not delete existing samples.",
     "D": "Wrong. Blended images keep the exact same pixel height and width as the original images."
    }
@@ -4173,7 +4173,7 @@
    "w8": {
     "A": "Wrong. The bottom-right entry is `11`, which would place $d$ in the bottom-right corner of the $4 \\times 4$ map instead of position $(2,2)$.",
     "B": "Wrong. This uses `(col, row)` indexing (or transposes the off-diagonal indices), putting `01` at top-right and `10` at bottom-left.",
-    "C": "Wrong. It swaps `01` and `10` and also wrongly gives `11` for $d$, which sits at local `(0, 0)`.",
+    "C": "Wrong. It swaps `01` and `10` and also wrongly gives `11` for $d$, which sits at local $(0, 0)$.",
     "D": "Correct. Under standard `(row, col)` 0-based binary indexing, $a, b, c, d$ sit at `11`, `10`, `01`, and `00` inside their respective $2 \\times 2$ blocks."
    }
   },
@@ -4502,7 +4502,7 @@
     ],
     [
      "C",
-     "DETR’s loss function actively discards all detections smaller than 50x50 pixels"
+     "DETR’s loss function actively discards all detections smaller than $50 \\times 50$ pixels"
     ],
     [
      "D",
@@ -4722,7 +4722,7 @@
     ],
     [
      "C",
-     "During the training phase, for each iteration, Dropout ignores a random fraction, p, of nodes, and accounts for it in the test phase by scaling down the activations by a factor of p."
+     "During the training phase, for each iteration, Dropout ignores a random fraction, $p$, of nodes, and accounts for it in the test phase by scaling down the activations by a factor of $p$."
     ],
     [
      "D",
@@ -4825,7 +4825,7 @@
     ],
     [
      "B",
-     "The derivative of the sigmoid activation function is symmetric around the y-axis."
+     "The derivative of the sigmoid activation function is symmetric around the $y$-axis."
     ],
     [
      "C",
@@ -4833,7 +4833,7 @@
     ],
     [
      "D",
-     "Sigmoid activation is centered around 0 whereas tanh activation is centered around 0.5"
+     "Sigmoid activation is centered around 0 whereas $\\tanh$ activation is centered around 0.5"
     ]
    ],
    "w8": {
@@ -5336,7 +5336,7 @@
     "lo": 1.0,
     "hi": 1.0
    },
-   "sol": "**Idea.** BLIP (Bootstrapping Language-Image Pre-training) uses a Multimodal Mixture of Encoder-Decoder (MED) made of four Transformer stacks. The leftmost stack is a Vision Transformer (ViT) image encoder that encodes image patches using standard bidirectional self-attention.\n\n**Steps.**\n1. Locate the image input (photo of a girl holding a kitten split into patches) at the bottom-left of the diagram.\n2. Follow the arrow straight up into the first repeated Transformer block (`N×`).\n3. Inside that block, the lower layer before the feed-forward network is standard visual **Self-Attention**, which carries the label $1$.\n4. All other numbered attention boxes live in the three text stacks (boxes $5$, $7$, and $3$ are text self-attention; boxes $4$ and $6$ are image-to-text cross-attention).\n\nSo Self-Attention corresponds to $1$.\n\n**Watch out.** Distinguish the unimodal ViT **Self-Attention** ($1$) from the text encoders' **Bi Self-Attention** ($5$ and $7$) and the text decoder's **Causal Self-Attention** ($3$).",
+   "sol": "**Idea.** BLIP (Bootstrapping Language-Image Pre-training) uses a Multimodal Mixture of Encoder-Decoder (MED) made of four Transformer stacks. The leftmost stack is a Vision Transformer (ViT) image encoder that encodes image patches using standard bidirectional self-attention.\n\n**Steps.**\n1. Locate the image input (photo of a girl holding a kitten split into patches) at the bottom-left of the diagram.\n2. Follow the arrow straight up into the first repeated Transformer block ($N\\times$).\n3. Inside that block, the lower layer before the feed-forward network is standard visual **Self-Attention**, which carries the label $1$.\n4. All other numbered attention boxes live in the three text stacks (boxes $5$, $7$, and $3$ are text self-attention; boxes $4$ and $6$ are image-to-text cross-attention).\n\nSo Self-Attention corresponds to $1$.\n\n**Watch out.** Distinguish the unimodal ViT **Self-Attention** ($1$) from the text encoders' **Bi Self-Attention** ($5$ and $7$) and the text decoder's **Causal Self-Attention** ($3$).",
    "tags": [
     "BLIP",
     "vision-language",
@@ -5360,7 +5360,7 @@
     "lo": 5.0,
     "hi": 5.0
    },
-   "sol": "**Idea.** The second column from the left in BLIP is the unimodal BERT-style text encoder. It reads text only (its cross-attention block is hatched out and bypassed) and feeds its summary embedding into the contrastive loss alongside the image encoder.\n\n**Steps.**\n1. Identify the unimodal text encoder: it is the second stack from the left, with `N×` next to it and a hatched, skipped middle layer.\n2. Note that its top output goes directly left into the contrastive loss box $10$ (ITC).\n3. Read the label of its lower attention layer (above input token $8$ and below the skipped cross-attention layer): that box is labeled $5$.\n\nSo BERT Text Encoder Bi Self Attention corresponds to $5$.\n\n**Watch out.** Two different stacks have bidirectional self-attention: box $5$ belongs to the *unimodal* text encoder (no image arrow entering), whereas box $7$ belongs to the *image-grounded* text encoder.",
+   "sol": "**Idea.** The second column from the left in BLIP is the unimodal BERT-style text encoder. It reads text only (its cross-attention block is hatched out and bypassed) and feeds its summary embedding into the contrastive loss alongside the image encoder.\n\n**Steps.**\n1. Identify the unimodal text encoder: it is the second stack from the left, with $N\\times$ next to it and a hatched, skipped middle layer.\n2. Note that its top output goes directly left into the contrastive loss box $10$ (ITC).\n3. Read the label of its lower attention layer (above input token $8$ and below the skipped cross-attention layer): that box is labeled $5$.\n\nSo BERT Text Encoder Bi Self Attention corresponds to $5$.\n\n**Watch out.** Two different stacks have bidirectional self-attention: box $5$ belongs to the *unimodal* text encoder (no image arrow entering), whereas box $7$ belongs to the *image-grounded* text encoder.",
    "tags": [
     "BLIP",
     "BERT",
@@ -5643,7 +5643,7 @@
      "E"
     ]
    },
-   "sol": "**Idea.** `torch.mean(x, dim=0, keepdim=True)` averages a 2D tensor down its rows (axis 0) to produce one mean per column. Setting `keepdim=True` keeps the reduced axis as size `1` instead of removing it.\n\n**Steps.**\n1. Write `x` as a `3 x 3` matrix with rows `[-3, 2, 3]`, `[4, -5, 7]`, and `[20, 3, 2]`.\n2. Apply the column mean formula $\\bar{x}_j = \\frac{1}{3}\\sum_{i=0}^{2} x_{i,j}$ for each column $j$:\n   - Column 0: $(-3 + 4 + 20) / 3 = 21 / 3 = 7.0$.\n   - Column 1: $(2 + (-5) + 3) / 3 = 0 / 3 = 0.0$.\n   - Column 2: $(3 + 7 + 2) / 3 = 12 / 3 = 4.0$.\n3. Because `keepdim=True`, the output shape is `(1, 3)` instead of `(3,)`, giving `tensor([[7., 0., 4.]])`.\n\n**Watch out.** Forgetting `keepdim=True` leads to the 1D tensor in option A. Double brackets signal a 2D tensor of shape `(1, 3)`.",
+   "sol": "**Idea.** `torch.mean(x, dim=0, keepdim=True)` averages a 2D tensor down its rows (axis 0) to produce one mean per column. Setting `keepdim=True` keeps the reduced axis as size `1` instead of removing it.\n\n**Steps.**\n1. Write `x` as a $3 \\times 3$ matrix with rows `[-3, 2, 3]`, `[4, -5, 7]`, and `[20, 3, 2]`.\n2. Apply the column mean formula $\\bar{x}_j = \\frac{1}{3}\\sum_{i=0}^{2} x_{i,j}$ for each column $j$:\n   - Column 0: $(-3 + 4 + 20) / 3 = 21 / 3 = 7.0$.\n   - Column 1: $(2 + (-5) + 3) / 3 = 0 / 3 = 0.0$.\n   - Column 2: $(3 + 7 + 2) / 3 = 12 / 3 = 4.0$.\n3. Because `keepdim=True`, the output shape is `(1, 3)` instead of `(3,)`, giving `tensor([[7., 0., 4.]])`.\n\n**Watch out.** Forgetting `keepdim=True` leads to the 1D tensor in option A. Double brackets signal a 2D tensor of shape `(1, 3)`.",
    "tags": [
     "PyTorch",
     "tensor operations",
@@ -5990,7 +5990,7 @@
      "A"
     ]
    },
-   "sol": "**Idea.** Derivatives amplify image noise, so practical edge detectors smooth first and differentiate second. First derivatives peak at edges, while second derivatives cross zero at edges.\n\n**Steps.**\n1. Goal 1 asks to smooth noise before edge detection: that is the Gaussian filter (a bell-shaped low-pass blur).\n2. Goal 2 asks for zero-crossings in the second derivative: that is the Laplacian of Gaussian (LoG), which combines smoothing and the isotropic second derivative.\n3. Goal 3 asks to highlight strong intensity gradients in noisy images: that is the first derivative of Gaussian, which peaks at edge centers.\n4. Goal 4 asks for a simple directional gradient filter: that is the Sobel operator, a classic `3 x 3` discrete horizontal/vertical filter.\n\n**Watch out.** Do not confuse zero-crossings with peaks. First-derivative filters find edges at local maxima; second-derivative filters like LoG find edges where the response changes sign.",
+   "sol": "**Idea.** Derivatives amplify image noise, so practical edge detectors smooth first and differentiate second. First derivatives peak at edges, while second derivatives cross zero at edges.\n\n**Steps.**\n1. Goal 1 asks to smooth noise before edge detection: that is the Gaussian filter (a bell-shaped low-pass blur).\n2. Goal 2 asks for zero-crossings in the second derivative: that is the Laplacian of Gaussian (LoG), which combines smoothing and the isotropic second derivative.\n3. Goal 3 asks to highlight strong intensity gradients in noisy images: that is the first derivative of Gaussian, which peaks at edge centers.\n4. Goal 4 asks for a simple directional gradient filter: that is the Sobel operator, a classic $3 \\times 3$ discrete horizontal/vertical filter.\n\n**Watch out.** Do not confuse zero-crossings with peaks. First-derivative filters find edges at local maxima; second-derivative filters like LoG find edges where the response changes sign.",
    "tags": [
     "edge detection",
     "Gaussian filter",
@@ -6038,7 +6038,7 @@
      "A"
     ]
    },
-   "sol": "**Idea.** A 2D kernel $K$ is separable if it equals the outer product of two 1D vectors: $K = v h^T$. Applying a vertical `3 x 1` pass and a horizontal `1 x 3` pass gives the exact same output with fewer multiplications.\n\n**Steps.**\n1. State the outer product formula: $(v h^T)_{i,j} = v_i h_j$.\n2. Check the scalar factors in option A: $\\frac{1}{4} \\times \\frac{1}{3} = \\frac{1}{12}$, matching the kernel prefix.\n3. Multiply the vector entries of option A:\n   - Row 1 ($v_1 = 1$): $1 \\times [1, 2, 1] = [1, 2, 1]$.\n   - Row 2 ($v_2 = 2$): $2 \\times [1, 2, 1] = [2, 4, 2]$.\n   - Row 3 ($v_3 = 1$): $1 \\times [1, 2, 1] = [1, 2, 1]$.\n4. Combining with $\\frac{1}{12}$ reproduces the given 2D kernel exactly.\n\n**Watch out.** Separability depends only on the outer product, not on whether the kernel entries sum to 1. This exam matrix uses $\\frac{1}{12}$ rather than the normalized Gaussian factor $\\frac{1}{16}$, and option A matches it exactly.",
+   "sol": "**Idea.** A 2D kernel $K$ is separable if it equals the outer product of two 1D vectors: $K = v h^T$. Applying a vertical $3 \\times 1$ pass and a horizontal $1 \\times 3$ pass gives the exact same output with fewer multiplications.\n\n**Steps.**\n1. State the outer product formula: $(v h^T)_{i,j} = v_i h_j$.\n2. Check the scalar factors in option A: $\\frac{1}{4} \\times \\frac{1}{3} = \\frac{1}{12}$, matching the kernel prefix.\n3. Multiply the vector entries of option A:\n   - Row 1 ($v_1 = 1$): $1 \\times [1, 2, 1] = [1, 2, 1]$.\n   - Row 2 ($v_2 = 2$): $2 \\times [1, 2, 1] = [2, 4, 2]$.\n   - Row 3 ($v_3 = 1$): $1 \\times [1, 2, 1] = [1, 2, 1]$.\n4. Combining with $\\frac{1}{12}$ reproduces the given 2D kernel exactly.\n\n**Watch out.** Separability depends only on the outer product, not on whether the kernel entries sum to 1. This exam matrix uses $\\frac{1}{12}$ rather than the normalized Gaussian factor $\\frac{1}{16}$, and option A matches it exactly.",
    "tags": [
     "convolution",
     "separable filters",
@@ -6064,8 +6064,8 @@
     ]
    ],
    "w8": {
-    "A": "Correct. Taking the outer product $v h^T$ gives $\\frac{1}{12}$ times the exact `3 x 3` matrix with rows `[1,2,1]`, `[2,4,2]`, `[1,2,1]`.",
-    "B": "False. The last entry of $h$ is `2`, producing `[1, 2, 2]` in the top row instead of `[1, 2, 1]`.",
+    "A": "Correct. Taking the outer product $v h^T$ gives $\\frac{1}{12}$ times the exact $3 \\times 3$ matrix with rows $[1, 2, 1]$, $[2, 4, 2]$, $[1, 2, 1]$.",
+    "B": "False. The last entry of $h$ is `2`, producing $[1, 2, 2]$ in the top row instead of $[1, 2, 1]$.",
     "C": "False. The scalar factor is $\\frac{1}{6}$ and the vector entries produce values like `4` and `12` in the wrong positions.",
     "D": "False. The center column of $v h^T$ would be all zeros because the middle entry of $h$ is `0`."
    }
@@ -6547,7 +6547,7 @@
      "C"
     ]
    },
-   "sol": "**Idea.** In image filtering, a constant (flat) region carries zero frequency (DC). A high-pass edge filter suppresses flat regions, which happens when its kernel weights sum to zero.\n\n**Steps.**\n1. Compute the sum of entries for each `3 x 3` kernel (its DC response):\n   - A (Sobel horizontal): $(-1+0+1)+(-2+0+2)+(-1+0+1) = 0$.\n   - B (Sobel vertical): $(-1-2-1)+(0+0+0)+(1+2+1) = 0$.\n   - C (Laplacian): $(0-1+0)+(-1+4-1)+(0-1+0) = 0$.\n   - D: $(-1+2+1)+(-2+4+1)+(-4+5+1) = 2 + 3 + 2 = 7 \\neq 0$.\n2. A, B, and C output zero on constant patches and respond strongly to intensity changes (edges), so they act as high-pass filters in computer vision.\n3. D leaves a strong DC component ($7$), so it does not cancel flat regions.\n\n**Watch out.** Strictly in signal processing, Sobel kernels (A, B) are band-pass along the derivative axis and low-pass along the orthogonal axis, while only the Laplacian (C) peaks at the highest diagonal frequency $(\\pi, \\pi)$.",
+   "sol": "**Idea.** In image filtering, a constant (flat) region carries zero frequency (DC). A high-pass edge filter suppresses flat regions, which happens when its kernel weights sum to zero.\n\n**Steps.**\n1. Compute the sum of entries for each $3 \\times 3$ kernel (its DC response):\n   - A (Sobel horizontal): $(-1+0+1)+(-2+0+2)+(-1+0+1) = 0$.\n   - B (Sobel vertical): $(-1-2-1)+(0+0+0)+(1+2+1) = 0$.\n   - C (Laplacian): $(0-1+0)+(-1+4-1)+(0-1+0) = 0$.\n   - D: $(-1+2+1)+(-2+4+1)+(-4+5+1) = 2 + 3 + 2 = 7 \\neq 0$.\n2. A, B, and C output zero on constant patches and respond strongly to intensity changes (edges), so they act as high-pass filters in computer vision.\n3. D leaves a strong DC component ($7$), so it does not cancel flat regions.\n\n**Watch out.** Strictly in signal processing, Sobel kernels (A, B) are band-pass along the derivative axis and low-pass along the orthogonal axis, while only the Laplacian (C) peaks at the highest diagonal frequency $(\\pi, \\pi)$.",
    "tags": [
     "image filtering",
     "high-pass filter",
@@ -6873,7 +6873,7 @@
     "lo": 1.0,
     "hi": 1.0
    },
-   "sol": "**Idea.** BLIP (Bootstrapping Language-Image Pre-training) uses a Vision Transformer (ViT) as its image encoder on the left side of the architecture. Each ViT block consists of a standard Self-Attention layer followed by a Feed Forward network.\n\n**Steps.**\n1. Locate the leftmost column receiving the patched image of the girl and kitten.\n2. Follow the arrow into its repeated `Nx` encoder block.\n3. The lower layer directly beneath the `Feed Forward` box is labeled `1`, which is standard bidirectional Self-Attention.\n\n**Watch out.** Do not confuse box `1` (visual self-attention in the ViT encoder) with boxes `5`, `7`, or `3`, which belong to the three text-side branches.",
+   "sol": "**Idea.** BLIP (Bootstrapping Language-Image Pre-training) uses a Vision Transformer (ViT) as its image encoder on the left side of the architecture. Each ViT block consists of a standard Self-Attention layer followed by a Feed Forward network.\n\n**Steps.**\n1. Locate the leftmost column receiving the patched image of the girl and kitten.\n2. Follow the arrow into its repeated $N\\times$ encoder block.\n3. The lower layer directly beneath the `Feed Forward` box is labeled `1`, which is standard bidirectional Self-Attention.\n\n**Watch out.** Do not confuse box `1` (visual self-attention in the ViT encoder) with boxes `5`, `7`, or `3`, which belong to the three text-side branches.",
    "tags": [
     "BLIP",
     "vision-language models",
@@ -7518,7 +7518,7 @@
      "B"
     ]
    },
-   "sol": "**Idea.** A recurrent neural network (RNN) reuses the exact same weights $U$, $W$, and $V$ at every time step. Each hidden state $H_t$ blends the current input $x_t$ and the previous hidden state $H_{t-1}$ inside a sigmoid activation $\\sigma$.\n\n**Steps.**\n1. Write the RNN equations (no bias, linear output layer):\n$$H_t = \\sigma(U x_t + W H_{t-1}), \\qquad O_t = V H_t$$\nwith $U = 3$, $W = 4$, $V = 2$, and $H_0 = 0$.\n2. Step $t = 1$ ($x_1 = 2$):\n$$H_1 = \\sigma(3 \\cdot 2 + 4 \\cdot 0) = \\sigma(6)$$\n3. Step $t = 2$ ($x_2 = 0$):\n$$H_2 = \\sigma(3 \\cdot 0 + 4 \\cdot H_1) = \\sigma(4 * \\sigma(6))$$\n$$O_2 = 2 H_2 = 2 * \\sigma(4 * \\sigma(6))$$\n4. Step $t = 3$ ($x_3 = -3$):\n$$H_3 = \\sigma(3 \\cdot (-3) + 4 \\cdot H_2) = \\sigma(4 * \\sigma(4 * \\sigma(6)) - 9)$$\n$$O_3 = 2 H_3 = 2 * \\sigma(4 * \\sigma(4 * \\sigma(6)) - 9)$$\n\n**Watch out.** Do not skip the activation at step 2 just because $x_2 = 0$. Even with zero input, $H_2$ still receives $W H_1 = 4 * \\sigma(6)$ and passes it through $\\sigma$.",
+   "sol": "**Idea.** A recurrent neural network (RNN) reuses the exact same weights $U$, $W$, and $V$ at every time step. Each hidden state $H_t$ blends the current input $x_t$ and the previous hidden state $H_{t-1}$ inside a sigmoid activation $\\sigma$.\n\n**Steps.**\n1. Write the RNN equations (no bias, linear output layer):\n$$H_t = \\sigma(U x_t + W H_{t-1}), \\qquad O_t = V H_t$$\nwith $U = 3$, $W = 4$, $V = 2$, and $H_0 = 0$.\n2. Step $t = 1$ ($x_1 = 2$):\n$$H_1 = \\sigma(3 \\cdot 2 + 4 \\cdot 0) = \\sigma(6)$$\n3. Step $t = 2$ ($x_2 = 0$):\n$$H_2 = \\sigma(3 \\cdot 0 + 4 \\cdot H_1) = \\sigma(4 \\cdot \\sigma(6))$$\n$$O_2 = 2 H_2 = 2 \\cdot \\sigma(4 \\cdot \\sigma(6))$$\n4. Step $t = 3$ ($x_3 = -3$):\n$$H_3 = \\sigma(3 \\cdot (-3) + 4 \\cdot H_2) = \\sigma(4 \\cdot \\sigma(4 \\cdot \\sigma(6)) - 9)$$\n$$O_3 = 2 H_3 = 2 \\cdot \\sigma(4 \\cdot \\sigma(4 \\cdot \\sigma(6)) - 9)$$\n\n**Watch out.** Do not skip the activation at step 2 just because $x_2 = 0$. Even with zero input, $H_2$ still receives $W H_1 = 4 \\cdot \\sigma(6)$ and passes it through $\\sigma$.",
    "tags": [
     "rnn",
     "forward pass",
@@ -7528,25 +7528,25 @@
    "o": [
     [
      "A",
-     "$8 * \\sigma(6),\\; 2 * \\sigma(4 * \\sigma(6) - 9)$"
+     "$8 \\cdot \\sigma(6),\\; 2 \\cdot \\sigma(4 \\cdot \\sigma(6) - 9)$"
     ],
     [
      "B",
-     "$2 * \\sigma(4 * \\sigma(6)),\\; 2 * \\sigma(4 * \\sigma(4 * \\sigma(6)) - 9)$"
+     "$2 \\cdot \\sigma(4 \\cdot \\sigma(6)),\\; 2 \\cdot \\sigma(4 \\cdot \\sigma(4 \\cdot \\sigma(6)) - 9)$"
     ],
     [
      "C",
-     "$2 * \\sigma(6),\\; 2 * \\sigma(4 * \\sigma(6) - 9)$"
+     "$2 \\cdot \\sigma(6),\\; 2 \\cdot \\sigma(4 \\cdot \\sigma(6) - 9)$"
     ],
     [
      "D",
-     "$8 * \\sigma(6),\\; \\sigma(4 * \\sigma(6) - 9)$"
+     "$8 \\cdot \\sigma(6),\\; \\sigma(4 \\cdot \\sigma(6) - 9)$"
     ]
    ],
    "w8": {
     "A": "Wrong because it forgets the sigmoid around $H_2$, treating $H_2$ as $4\\sigma(6)$ instead of $\\sigma(4\\sigma(6))$.",
     "B": "Right because $H_1 = \\sigma(6)$, $H_2 = \\sigma(4\\sigma(6))$, $H_3 = \\sigma(4\\sigma(4\\sigma(6)) - 9)$, and multiplying each by $V = 2$ gives $O_2$ and $O_3$.",
-    "C": "Wrong because $2 * \\sigma(6)$ is $O_1$, not $O_2$, so the expression is shifted by one step.",
+    "C": "Wrong because $2 \\cdot \\sigma(6)$ is $O_1$, not $O_2$, so the expression is shifted by one step.",
     "D": "Wrong because it both omits the sigmoid on $H_2$ and omits multiplying $H_3$ by $V = 2$ for $O_3$."
    }
   },
@@ -7784,7 +7784,7 @@
    "top": "backprop",
    "fam": "activation-values",
    "w": 0.315,
-   "s": "A four-dimensional input vector $x = [1, -2, 3, -4]$ is passed to a hidden layer with a single neuron and an activation function $a(.)$ to obtain $z$. Assume that the corresponding weights (from input to hidden layer) are $[0.5, -0.3, 0.8, 1.2]$ and bias is $-0.2$. If the activation function $a(.)$ is Sigmoid, Linear, Indicator function, Softplus, ReLU and Leaky-ReLU, what are the corresponding values of $z$? (Note that Indicator function returns $1$ for a positive input, and $0$ otherwise. Softplus is defined as: $\\ln(1 + \\exp(z))$).",
+   "s": "A four-dimensional input vector $x = [1, -2, 3, -4]$ is passed to a hidden layer with a single neuron and an activation function $a(\\cdot)$ to obtain $z$. Assume that the corresponding weights (from input to hidden layer) are $[0.5, -0.3, 0.8, 1.2]$ and bias is $-0.2$. If the activation function $a(\\cdot)$ is Sigmoid, Linear, Indicator function, Softplus, ReLU and Leaky-ReLU, what are the corresponding values of $z$? (Note that Indicator function returns $1$ for a positive input, and $0$ otherwise. Softplus is defined as: $\\ln(1 + \\exp(z))$).",
    "a": {
     "L": [
      "C"
@@ -8075,7 +8075,7 @@
    "top": "backprop",
    "fam": "chain-rule-and-graphs",
    "w": 0.315,
-   "s": "The value for $\\frac{\\partial e}{\\partial a} = \\underline{\\hspace{2cm}}$",
+   "s": "The value for $\\frac{\\partial e}{\\partial a} =$ ____",
    "a": {
     "lo": 21.0,
     "hi": 21.0
@@ -8098,7 +8098,7 @@
    "top": "backprop",
    "fam": "chain-rule-and-graphs",
    "w": 0.315,
-   "s": "The value for $\\frac{\\partial e}{\\partial b} = \\underline{\\hspace{2cm}}$",
+   "s": "The value for $\\frac{\\partial e}{\\partial b} =$ ____",
    "a": {
     "lo": 56.0,
     "hi": 56.0
@@ -8120,7 +8120,7 @@
    "top": "filtering",
    "fam": "integral-image",
    "w": 0.315,
-   "s": "For a $3$-bit grayscale image, the integral image is given as follows:\n\n$$\\begin{bmatrix}5 & 6 & 8 \\\\ 6 & 9 & 13 \\\\ 7 & 12 & 18\\end{bmatrix}$$\n\nThe pixel intensity that occurs the most for the given grayscale image is $\\underline{\\hspace{2cm}}$ (enter an integer value)",
+   "s": "For a $3$-bit grayscale image, the integral image is given as follows:\n\n$$\\begin{bmatrix}5 & 6 & 8 \\\\ 6 & 9 & 13 \\\\ 7 & 12 & 18\\end{bmatrix}$$\n\nThe pixel intensity that occurs the most for the given grayscale image is ____ (enter an integer value)",
    "a": {
     "lo": 2.0,
     "hi": 2.0
@@ -8164,7 +8164,7 @@
    "top": "filtering",
    "fam": "contrast-and-histogram",
    "w": 0.315,
-   "s": "Given is a $3 \\times 3$ $8$-bit grayscale image:\n\n$$\\begin{bmatrix}50 & 70 & 120 \\\\ 90 & 30 & 80 \\\\ 40 & 60 & 110\\end{bmatrix}$$\n\n$\\underline{\\hspace{2cm}}$ is the central element after applying linear contrast stretching?",
+   "s": "Given is a $3 \\times 3$ $8$-bit grayscale image:\n\n$$\\begin{bmatrix}50 & 70 & 120 \\\\ 90 & 30 & 80 \\\\ 40 & 60 & 110\\end{bmatrix}$$\n\n____ is the central element after applying linear contrast stretching?",
    "a": {
     "lo": 0.0,
     "hi": 0.0
@@ -8187,7 +8187,7 @@
    "top": "ganvae",
    "fam": "vae-reparameterisation",
    "w": 0.315,
-   "s": "$z_1 = \\underline{\\hspace{2cm}}$",
+   "s": "$z_1 =$ ____",
    "a": {
     "lo": 0.345,
     "hi": 0.355,
@@ -8211,7 +8211,7 @@
    "top": "ganvae",
    "fam": "vae-reparameterisation",
    "w": 0.315,
-   "s": "$z_2 = \\underline{\\hspace{2cm}}$",
+   "s": "$z_2 =$ ____",
    "a": {
     "lo": 0.235,
     "hi": 0.245,
@@ -8235,7 +8235,7 @@
    "top": "ganvae",
    "fam": "vae-reparameterisation",
    "w": 0.315,
-   "s": "$z_3 = \\underline{\\hspace{2cm}}$",
+   "s": "$z_3 =$ ____",
    "a": {
     "lo": 0.175,
     "hi": 0.185,
@@ -8823,7 +8823,7 @@
    "top": "cnnsize",
    "fam": "conv-output-shape",
    "w": 0.25,
-   "s": "What is the size of the feature map after applying two successive convolution operations with given parameters? Image size = $64 \\times 64$, Kernel size = $6 \\times 6$, Padding = $1$ and Stride = $2$. (In calculation, take $\\text{floor}(x)$ whenever $x$ is non-integer. If the answer is $F \\times F$, write $F$ in the blank).",
+   "s": "What is the size of the feature map after applying two successive convolution operations with given parameters? Image size $= 64 \\times 64$, Kernel size $= 6 \\times 6$, Padding $= 1$ and Stride $= 2$. (In calculation, take $\\text{floor}(x)$ whenever $x$ is non-integer. If the answer is $F \\times F$, write $F$ in the blank).",
    "a": {
     "lo": 14.0,
     "hi": 14.0
@@ -8928,7 +8928,7 @@
      "Output Embedding"
     ]
    },
-   "sol": "**Idea.**\nComponent 3 is the pink block at the very bottom of the right-hand stack (the decoder). An embedding layer turns discrete token IDs (like words) into continuous dense vectors that neural layers can process.\n\n**Steps.**\n1. Confirm the right stack is the decoder because it contains three sublayers inside `Nx` and ends in the top prediction head (5 and 4).\n2. The decoder takes previously generated target tokens (shifted right by one step) at the bottom arrow.\n3. Before positional encoding is added via the $\\oplus$ node, those discrete target tokens are mapped to dense vectors by component 3.\n4. Its exact label in the Vaswani et al. diagram is `Output Embedding`.\n\n**Watch out.**\nDo not write `Input Embedding` here; the left stack (encoder, component 6) holds `Input Embedding`, while the right stack (decoder, component 3) holds `Output Embedding`.",
+   "sol": "**Idea.**\nComponent 3 is the pink block at the very bottom of the right-hand stack (the decoder). An embedding layer turns discrete token IDs (like words) into continuous dense vectors that neural layers can process.\n\n**Steps.**\n1. Confirm the right stack is the decoder because it contains three sublayers inside $N\\times$ and ends in the top prediction head (5 and 4).\n2. The decoder takes previously generated target tokens (shifted right by one step) at the bottom arrow.\n3. Before positional encoding is added via the $\\oplus$ node, those discrete target tokens are mapped to dense vectors by component 3.\n4. Its exact label in the Vaswani et al. diagram is `Output Embedding`.\n\n**Watch out.**\nDo not write `Input Embedding` here; the left stack (encoder, component 6) holds `Input Embedding`, while the right stack (decoder, component 3) holds `Output Embedding`.",
    "tags": [
     "transformer",
     "architecture",
@@ -8952,7 +8952,7 @@
      "Softmax"
     ]
    },
-   "sol": "**Idea.**\nComponent 4 is the final green block at the very top of the vanilla Transformer decoder. Softmax converts raw real-valued scores (logits) into probabilities that are all positive and sum to $1$.\n\n**Steps.**\n1. Trace the top of the decoder stack: after the `Nx` decoder blocks finish, component 5 projects each hidden vector to the vocabulary size, producing one score per word.\n2. Component 4 receives those scores and computes $p_i = \\frac{e^{z_i}}{\\sum_j e^{z_j}}$ for every vocabulary token $i$.\n3. The output arrow leaving component 4 represents the next-token probability distribution.\n4. Its exact label in the Vaswani et al. diagram is `Softmax`.\n\n**Watch out.**\nDo not swap `Linear` (5) and `Softmax` (4). The linear projection must happen first to create one logit per vocabulary entry before softmax normalizes them.",
+   "sol": "**Idea.**\nComponent 4 is the final green block at the very top of the vanilla Transformer decoder. Softmax converts raw real-valued scores (logits) into probabilities that are all positive and sum to $1$.\n\n**Steps.**\n1. Trace the top of the decoder stack: after the $N\\times$ decoder blocks finish, component 5 projects each hidden vector to the vocabulary size, producing one score per word.\n2. Component 4 receives those scores and computes $p_i = \\frac{e^{z_i}}{\\sum_j e^{z_j}}$ for every vocabulary token $i$.\n3. The output arrow leaving component 4 represents the next-token probability distribution.\n4. Its exact label in the Vaswani et al. diagram is `Softmax`.\n\n**Watch out.**\nDo not swap `Linear` (5) and `Softmax` (4). The linear projection must happen first to create one logit per vocabulary entry before softmax normalizes them.",
    "tags": [
     "transformer",
     "architecture",
@@ -8982,7 +8982,7 @@
      "Projection"
     ]
    },
-   "sol": "**Idea.**\nComponent 5 is the purple block sitting just above the decoder stack and just below Softmax. A linear layer performs a matrix multiplication plus bias to change vector dimension from the model width $d_{\\text{model}}$ to the vocabulary size $|V|$.\n\n**Steps.**\n1. The final decoder block outputs a vector of length $d_{\\text{model}}$ (e.g., 512) for the current step.\n2. To score every possible output token, component 5 maps that vector into a vector of length $|V|$ (raw logits).\n3. That logit vector then feeds upward into component 4 (`Softmax`) to turn scores into probabilities.\n4. Its exact label in the Vaswani et al. diagram is `Linear`.\n\n**Watch out.**\nDo not confuse this with a `Feed Forward` layer inside the `Nx` block. Component 5 sits outside the repeated stack and has no residual arrow around it.",
+   "sol": "**Idea.**\nComponent 5 is the purple block sitting just above the decoder stack and just below Softmax. A linear layer performs a matrix multiplication plus bias to change vector dimension from the model width $d_{\\text{model}}$ to the vocabulary size $|V|$.\n\n**Steps.**\n1. The final decoder block outputs a vector of length $d_{\\text{model}}$ (e.g., 512) for the current step.\n2. To score every possible output token, component 5 maps that vector into a vector of length $|V|$ (raw logits).\n3. That logit vector then feeds upward into component 4 (`Softmax`) to turn scores into probabilities.\n4. Its exact label in the Vaswani et al. diagram is `Linear`.\n\n**Watch out.**\nDo not confuse this with a `Feed Forward` layer inside the $N\\times$ block. Component 5 sits outside the repeated stack and has no residual arrow around it.",
    "tags": [
     "transformer",
     "architecture",
@@ -9045,7 +9045,7 @@
      "Decoder FFN"
     ]
    },
-   "sol": "**Idea.**\nComponent 7 is the blue sublayer at the top of the right-hand decoder block. Just like component 2 in the encoder, it is a position-wise two-layer fully connected network applied identically to each token representation.\n\n**Steps.**\n1. Trace upward inside the decoder `Nx` box: masked self-attention (1) feeds cross-attention (9), which feeds component 7.\n2. Notice component 7 takes a single input arrow (not three Q, K, V arrows), sits inside a residual Add & Norm wrapper, and shares the same blue color as component 2.\n3. It mixes features along the embedding dimension independently at each position before passing results to the next decoder block or the output head.\n4. Its exact label in the Vaswani et al. diagram is `Feed Forward`.\n\n**Watch out.**\nBoth encoder (2) and decoder (7) have identical `Feed Forward` sublayers, so repeating the label across both components is expected.",
+   "sol": "**Idea.**\nComponent 7 is the blue sublayer at the top of the right-hand decoder block. Just like component 2 in the encoder, it is a position-wise two-layer fully connected network applied identically to each token representation.\n\n**Steps.**\n1. Trace upward inside the decoder $N\\times$ box: masked self-attention (1) feeds cross-attention (9), which feeds component 7.\n2. Notice component 7 takes a single input arrow (not three Q, K, V arrows), sits inside a residual Add & Norm wrapper, and shares the same blue color as component 2.\n3. It mixes features along the embedding dimension independently at each position before passing results to the next decoder block or the output head.\n4. Its exact label in the Vaswani et al. diagram is `Feed Forward`.\n\n**Watch out.**\nBoth encoder (2) and decoder (7) have identical `Feed Forward` sublayers, so repeating the label across both components is expected.",
    "tags": [
     "transformer",
     "architecture",
@@ -9138,7 +9138,7 @@
    "top": "ganvae",
    "fam": "vae-reparameterisation",
    "w": 0.25,
-   "s": "$z_1 = \\text{\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_}$",
+   "s": "$z_1 =$ ____",
    "a": {
     "lo": 0.296,
     "hi": 0.306,
@@ -9162,7 +9162,7 @@
    "top": "ganvae",
    "fam": "vae-reparameterisation",
    "w": 0.25,
-   "s": "$z_2 = \\text{\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_}$",
+   "s": "$z_2 =$ ____",
    "a": {
     "lo": 0.295,
     "hi": 0.305,
@@ -9186,7 +9186,7 @@
    "top": "ganvae",
    "fam": "vae-reparameterisation",
    "w": 0.25,
-   "s": "$z_3 = \\text{\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_}$",
+   "s": "$z_3 =$ ____",
    "a": {
     "lo": 0.245,
     "hi": 0.255,
@@ -10648,19 +10648,19 @@
    "o": [
     [
      "A",
-     "[1.1, 2.06, 1.08]"
+     "$[1.1, 2.06, 1.08]$"
     ],
     [
      "B",
-     "[0.25, 0.34, 0.18]"
+     "$[0.25, 0.34, 0.18]$"
     ],
     [
      "C",
-     "[0.2, 0.3, 0.1]"
+     "$[0.2, 0.3, 0.1]$"
     ],
     [
      "D",
-     "[1.2, 2.3, 1.1]"
+     "$[1.2, 2.3, 1.1]$"
     ]
    ],
    "w8": {
@@ -10839,7 +10839,7 @@
     "numerical"
    ],
    "pg": 18,
-   "flag": "The official answer key gives 6.56, and the question omits the derivative operator, window size/weighting, and Harris constant k. Using central differences $[-1, 0, 1]$ (identical to Prewitt $3 \\times 3$ here), a uniform $3 \\times 3$ window centered at the middle pixel, and $k = 0.04$ gives $M = \\begin{bmatrix}2 & 0 \\\\ 0 & 2\\end{bmatrix}$ and $R = 4 - 0.04 \\times 16 = 3.36$; no symmetric centered window on this matrix yields 6.56 (which requires $8 - 0.04 \\times 6^2$). Both answers are accepted here. It appears only in its original paper, not in mocks or drills.",
+   "flag": "The official answer key gives 6.56, and the question omits the derivative operator, window size/weighting, and Harris constant $k$. Using central differences $[-1, 0, 1]$ (identical to Prewitt $3 \\times 3$ here), a uniform $3 \\times 3$ window centered at the middle pixel, and $k = 0.04$ gives $M = \\begin{bmatrix}2 & 0 \\\\ 0 & 2\\end{bmatrix}$ and $R = 4 - 0.04 \\times 16 = 3.36$; no symmetric centered window on this matrix yields 6.56 (which requires $8 - 0.04 \\times 6^2$). Both answers are accepted here. It appears only in its original paper, not in mocks or drills.",
    "alt": {
     "lo": 3.35,
     "hi": 3.37
@@ -11035,7 +11035,7 @@
    "top": "ssl",
    "fam": "adversarial-attacks",
    "w": 0.1984,
-   "s": "$x_1^* = \\underline{\\hspace{2cm}}$\n\n**NOTE:** Enter your answer in two decimal places.",
+   "s": "$x_1^* =$ ____\n\n**NOTE:** Enter your answer in two decimal places.",
    "a": {
     "lo": 3.005,
     "hi": 3.0149999999999997,
@@ -11059,7 +11059,7 @@
    "top": "ssl",
    "fam": "adversarial-attacks",
    "w": 0.1984,
-   "s": "$x_2^* = \\underline{\\hspace{2cm}}$\n\n**NOTE:** Enter your answer in two decimal places.",
+   "s": "$x_2^* =$ ____\n\n**NOTE:** Enter your answer in two decimal places.",
    "a": {
     "lo": 6.985,
     "hi": 6.995,
@@ -11083,7 +11083,7 @@
    "top": "ssl",
    "fam": "adversarial-attacks",
    "w": 0.1984,
-   "s": "$x_3^* = \\underline{\\hspace{2cm}}$\n\n**NOTE:** Enter your answer in two decimal places.",
+   "s": "$x_3^* =$ ____\n\n**NOTE:** Enter your answer in two decimal places.",
    "a": {
     "lo": 5.005,
     "hi": 5.015,
@@ -11107,7 +11107,7 @@
    "top": "backprop",
    "fam": "chain-rule-and-graphs",
    "w": 0.1984,
-   "s": "$\\frac{\\partial f}{\\partial x} = \\underline{\\hspace{2cm}}$",
+   "s": "$\\frac{\\partial f}{\\partial x} =$ ____",
    "a": {
     "lo": -4.0,
     "hi": -4.0
@@ -11131,7 +11131,7 @@
    "top": "backprop",
    "fam": "chain-rule-and-graphs",
    "w": 0.1984,
-   "s": "$\\frac{\\partial f}{\\partial y} = \\underline{\\hspace{2cm}}$",
+   "s": "$\\frac{\\partial f}{\\partial y} =$ ____",
    "a": {
     "lo": -4.0,
     "hi": -4.0
@@ -11155,7 +11155,7 @@
    "top": "backprop",
    "fam": "chain-rule-and-graphs",
    "w": 0.1984,
-   "s": "$\\frac{\\partial f}{\\partial q} = \\underline{\\hspace{2cm}}$",
+   "s": "$\\frac{\\partial f}{\\partial q} =$ ____",
    "a": {
     "lo": -4.0,
     "hi": -4.0
@@ -11255,7 +11255,7 @@
      "feature dimension"
     ]
    },
-   "sol": "**Idea.** Unlike classic CNNs (such as ResNet or VGG) that shrink spatial height and width while increasing channel count from stage to stage, a standard Vision Transformer (ViT) is isotropic: every stacked encoder block keeps the exact same resolution and architecture from start to finish.\n\n**Steps.**\n1. A standard ViT splits the input image into non-overlapping patches and projects them into a sequence of $N$ vectors of fixed dimension $d$, giving tensor shape `[N, d]`.\n2. Inside each encoder block, LayerNorm, Multi-Head Self-Attention (MSA), residual addition, LayerNorm, and a two-layer MLP run without any pooling or strided downsampling.\n3. Because no layer changes the number of tokens $N$ or embedding width $d$, the output resolution matches the input resolution in every block.\n4. Therefore, all blocks share the same resolution (and equivalently the same architecture, width, or token dimension).\n\n**Watch out.** Hierarchical vision transformers such as Swin Transformer merge patches between stages and change resolution, so this constant-resolution property describes vanilla ViT.",
+   "sol": "**Idea.** Unlike classic CNNs (such as ResNet or VGG) that shrink spatial height and width while increasing channel count from stage to stage, a standard Vision Transformer (ViT) is isotropic: every stacked encoder block keeps the exact same resolution and architecture from start to finish.\n\n**Steps.**\n1. A standard ViT splits the input image into non-overlapping patches and projects them into a sequence of $N$ vectors of fixed dimension $d$, giving tensor shape $[N, d]$.\n2. Inside each encoder block, LayerNorm, Multi-Head Self-Attention (MSA), residual addition, LayerNorm, and a two-layer MLP run without any pooling or strided downsampling.\n3. Because no layer changes the number of tokens $N$ or embedding width $d$, the output resolution matches the input resolution in every block.\n4. Therefore, all blocks share the same resolution (and equivalently the same architecture, width, or token dimension).\n\n**Watch out.** Hierarchical vision transformers such as Swin Transformer merge patches between stages and change resolution, so this constant-resolution property describes vanilla ViT.",
    "tags": [
     "vit",
     "transformers",
@@ -12693,7 +12693,7 @@
     ]
    ],
    "w8": {
-    "A": "Right. It computes cumulative sums both across rows and down columns, with bottom-right entry 1+2+3+4+5+6+7+8+9 = 45.",
+    "A": "Right. It computes cumulative sums both across rows and down columns, with bottom-right entry $1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = 45$.",
     "B": "Wrong. It only computes cumulative sums down columns and forgets to sum across rows.",
     "C": "Wrong. It only computes cumulative sums across rows and forgets to sum down columns.",
     "D": "Wrong. It reverses the entries of the original matrix instead of accumulating sums."
@@ -12859,7 +12859,7 @@
      "A"
     ]
    },
-   "sol": "**Idea.** Each landmark CNN architecture is famous for one core structural or training idea that solved a bottleneck in earlier networks.\n\n**Steps.**\n1. **AlexNet (2012)** popularized ReLU activations, Dropout regularization, and Local Response Normalization (LRN) $\\implies$ `1 → iv`.\n2. **MobileNet (2017)** replaced heavy standard convolutions with lightweight depthwise separable convolutions to cut parameters and compute $\\implies$ `2 → ii`.\n3. **DenseNet (2017)** concatenated every layer's feature maps to all later layers in a dense block (dense connections) $\\implies$ `3 → i`.\n4. **ResNet (2015)** added additive identity skip connections $F(x) + x$ so very deep networks train without degradation $\\implies$ `4 → iii`.\n5. Combine the four pairs: `1→iv, 2→ii, 3→i, 4→iii`, which is option A.\n\n**Watch out.** Do not mix up ResNet's additive skip connections ($x + F(x)$) with DenseNet's concatenated dense connections ($[x_0, x_1, \\dots]$).",
+   "sol": "**Idea.** Each landmark CNN architecture is famous for one core structural or training idea that solved a bottleneck in earlier networks.\n\n**Steps.**\n1. **AlexNet (2012)** popularized ReLU activations, Dropout regularization, and Local Response Normalization (LRN) $\\implies$ $1 \\to \\text{iv}$.\n2. **MobileNet (2017)** replaced heavy standard convolutions with lightweight depthwise separable convolutions to cut parameters and compute $\\implies$ $2 \\to \\text{ii}$.\n3. **DenseNet (2017)** concatenated every layer's feature maps to all later layers in a dense block (dense connections) $\\implies$ $3 \\to \\text{i}$.\n4. **ResNet (2015)** added additive identity skip connections $F(x) + x$ so very deep networks train without degradation $\\implies$ $4 \\to \\text{iii}$.\n5. Combine the four pairs: $1 \\to \\text{iv},\\; 2 \\to \\text{ii},\\; 3 \\to \\text{i},\\; 4 \\to \\text{iii}$, which is option A.\n\n**Watch out.** Do not mix up ResNet's additive skip connections ($x + F(x)$) with DenseNet's concatenated dense connections ($[x_0, x_1, \\dots]$).",
    "tags": [
     "CNN architectures",
     "AlexNet",
@@ -12871,26 +12871,26 @@
    "o": [
     [
      "A",
-     "1→iv, 2→ii, 3→i, 4→iii"
+     "$1 \\to \\text{iv},\\; 2 \\to \\text{ii},\\; 3 \\to \\text{i},\\; 4 \\to \\text{iii}$"
     ],
     [
      "B",
-     "1→ii, 2→iv, 3→i, 4→iii"
+     "$1 \\to \\text{ii},\\; 2 \\to \\text{iv},\\; 3 \\to \\text{i},\\; 4 \\to \\text{iii}$"
     ],
     [
      "C",
-     "1→iv, 2→i, 3→ii, 4→iii"
+     "$1 \\to \\text{iv},\\; 2 \\to \\text{i},\\; 3 \\to \\text{ii},\\; 4 \\to \\text{iii}$"
     ],
     [
      "D",
-     "1→iii, 2→ii, 3→iv, 4→i"
+     "$1 \\to \\text{iii},\\; 2 \\to \\text{ii},\\; 3 \\to \\text{iv},\\; 4 \\to \\text{i}$"
     ]
    ],
    "w8": {
     "A": "Right. AlexNet uses ReLU+Dropout+LRN, MobileNet uses depthwise separable convolutions, DenseNet uses dense connections, and ResNet uses skip connections.",
     "B": "Wrong. It swaps AlexNet and MobileNet; AlexNet did not use depthwise separable convolutions.",
     "C": "Wrong. It swaps MobileNet and DenseNet; depthwise separable conv belongs to MobileNet, not DenseNet.",
-    "D": "Wrong. Only MobileNet (2→ii) is matched correctly; AlexNet, DenseNet, and ResNet are all scrambled."
+    "D": "Wrong. Only MobileNet ($2 \\to \\text{ii}$) is matched correctly; AlexNet, DenseNet, and ResNet are all scrambled."
    },
    "x": 1
   },
@@ -12983,10 +12983,10 @@
     ]
    ],
    "w8": {
-    "A": "Wrong. 21% is close to the mistake of dividing 64 by 144+144 = 288 (22.2%) without subtracting the overlap from the union.",
-    "B": "Right. Using exclusive coordinates, IoU = 64 / 224 = 2/7 ≈ 28.57%, matching 28% as the closest option (truncated to integer percent).",
+    "A": "Wrong. 21% is close to the mistake of dividing 64 by $144 + 144 = 288$ (22.2%) without subtracting the overlap from the union.",
+    "B": "Right. Using exclusive coordinates, $\\text{IoU} = 64 / 224 = 2/7 \\approx 28.57\\%$, matching 28% as the closest option (truncated to integer percent).",
     "C": "Wrong. 36% overestimates the overlap; it is far above 28.57% (and above the inclusive-pixel value of 31.52%).",
-    "D": "Wrong. 44% equals 64 / 144, which divides intersection by a single box's area instead of the union."
+    "D": "Wrong. 44% equals $64 / 144$, which divides intersection by a single box's area instead of the union."
    },
    "x": 1
   },
@@ -13059,7 +13059,7 @@
      "C"
     ]
    },
-   "sol": "**Idea.** The four core vision recognition tasks differ in how much spatial and instance detail they output: image label only, boxes with counts, pixel class labels, or pixel masks per individual object.\n\n**Steps.**\n1. **Instance Segmentation** identifies each individual object separately *and* outputs its pixel mask (4 separate cars with exact pixel shapes) $\\implies$ `1 → iv`.\n2. **Classification** assigns a single label for the whole image without location or count (\"There is car in the image\") $\\implies$ `2 → iii`.\n3. **Semantic Segmentation** labels every pixel with its class, merging all cars into one 'car' category without counting individuals $\\implies$ `3 → i`.\n4. **Object Detection** locates and counts each object with bounding boxes, without pixel-exact shapes (\"There are 4 cars in the image\") $\\implies$ `4 → ii`.\n5. Combine the pairs: `1 → iv, 2 → iii, 3 → i, 4 → ii`, matching option C.\n\n**Watch out.** Semantic segmentation merges all cars together into one pixel class, whereas instance segmentation separates car 1, car 2, car 3, and car 4 into distinct pixel masks.",
+   "sol": "**Idea.** The four core vision recognition tasks differ in how much spatial and instance detail they output: image label only, boxes with counts, pixel class labels, or pixel masks per individual object.\n\n**Steps.**\n1. **Instance Segmentation** identifies each individual object separately *and* outputs its pixel mask (4 separate cars with exact pixel shapes) $\\implies$ $1 \\to \\text{iv}$.\n2. **Classification** assigns a single label for the whole image without location or count (\"There is car in the image\") $\\implies$ $2 \\to \\text{iii}$.\n3. **Semantic Segmentation** labels every pixel with its class, merging all cars into one 'car' category without counting individuals $\\implies$ $3 \\to \\text{i}$.\n4. **Object Detection** locates and counts each object with bounding boxes, without pixel-exact shapes (\"There are 4 cars in the image\") $\\implies$ $4 \\to \\text{ii}$.\n5. Combine the pairs: $1 \\to \\text{iv},\\; 2 \\to \\text{iii},\\; 3 \\to \\text{i},\\; 4 \\to \\text{ii}$, matching option C.\n\n**Watch out.** Semantic segmentation merges all cars together into one pixel class, whereas instance segmentation separates car 1, car 2, car 3, and car 4 into distinct pixel masks.",
    "tags": [
     "computer vision tasks",
     "segmentation",
@@ -13070,25 +13070,25 @@
    "o": [
     [
      "A",
-     "1 → iv, 2 → iii, 3 → ii, 4 → i"
+     "$1 \\to \\text{iv},\\; 2 \\to \\text{iii},\\; 3 \\to \\text{ii},\\; 4 \\to \\text{i}$"
     ],
     [
      "B",
-     "1 → ii, 2 → iii, 3 → i, 4 →iv"
+     "$1 \\to \\text{ii},\\; 2 \\to \\text{iii},\\; 3 \\to \\text{i},\\; 4 \\to \\text{iv}$"
     ],
     [
      "C",
-     "1 → iv, 2→ iii, 3 → i, 4 → ii"
+     "$1 \\to \\text{iv},\\; 2 \\to \\text{iii},\\; 3 \\to \\text{i},\\; 4 \\to \\text{ii}$"
     ],
     [
      "D",
-     "1 → ii, 2 → iv, 3 → iii, 4 → i"
+     "$1 \\to \\text{ii},\\; 2 \\to \\text{iv},\\; 3 \\to \\text{iii},\\; 4 \\to \\text{i}$"
     ]
    ],
    "w8": {
     "A": "Wrong. It swaps semantic segmentation (3) and object detection (4); counting 4 cars is detection, not semantic segmentation.",
     "B": "Wrong. It swaps instance segmentation (1) and object detection (4); pixel shapes per object define instance segmentation.",
-    "C": "Right. Instance segmentation→iv, classification→iii, semantic segmentation→i, and object detection→ii.",
+    "C": "Right. Instance segmentation $\\to$ iv, classification $\\to$ iii, semantic segmentation $\\to$ i, and object detection $\\to$ ii.",
     "D": "Wrong. Every single task is mismatched to the wrong output granularity."
    },
    "x": 1
@@ -13108,7 +13108,7 @@
      "B"
     ]
    },
-   "sol": "**Idea.** Recurrent Neural Networks (RNNs) can map sequences of different input and output lengths depending on how inputs are fed and outputs are read.\n\n**Steps.**\n1. **One-to-many:** Takes a single seed/input and generates a sequence (like music generation or image captioning) $\\implies$ `1 → iv`.\n2. **Many-to-one:** Reads an entire sequence (a review) and outputs one label (sentiment) $\\implies$ `2 → i`.\n3. **Many-to-many (equal lengths):** Emits one tag for every input token, such as Named Entity Recognition (NER) $\\implies$ `3 → iii`.\n4. **Many-to-many (unequal lengths, Encoder-Decoder):** Translating English to Hindi produces a sentence whose length need not match the input length $\\implies$ `4 → ii`.\n5. Combine: `1 → iv, 2 → i, 3 → iii, 4 → ii`, matching option B.\n\n**Watch out.** Machine translation requires an encoder-decoder because word counts differ across languages, unlike NER which tags each input token one-to-one.",
+   "sol": "**Idea.** Recurrent Neural Networks (RNNs) can map sequences of different input and output lengths depending on how inputs are fed and outputs are read.\n\n**Steps.**\n1. **One-to-many:** Takes a single seed/input and generates a sequence (like music generation or image captioning) $\\implies$ $1 \\to \\text{iv}$.\n2. **Many-to-one:** Reads an entire sequence (a review) and outputs one label (sentiment) $\\implies$ $2 \\to \\text{i}$.\n3. **Many-to-many (equal lengths):** Emits one tag for every input token, such as Named Entity Recognition (NER) $\\implies$ $3 \\to \\text{iii}$.\n4. **Many-to-many (unequal lengths, Encoder-Decoder):** Translating English to Hindi produces a sentence whose length need not match the input length $\\implies$ $4 \\to \\text{ii}$.\n5. Combine: $1 \\to \\text{iv},\\; 2 \\to \\text{i},\\; 3 \\to \\text{iii},\\; 4 \\to \\text{ii}$, matching option B.\n\n**Watch out.** Machine translation requires an encoder-decoder because word counts differ across languages, unlike NER which tags each input token one-to-one.",
    "tags": [
     "RNN",
     "sequence modeling",
@@ -13118,25 +13118,25 @@
    "o": [
     [
      "A",
-     "1 → iii, 2 → iv, 3 → ii, 4 → i"
+     "$1 \\to \\text{iii},\\; 2 \\to \\text{iv},\\; 3 \\to \\text{ii},\\; 4 \\to \\text{i}$"
     ],
     [
      "B",
-     "1 → iv, 2→ i, 3 → iii, 4 →ii"
+     "$1 \\to \\text{iv},\\; 2 \\to \\text{i},\\; 3 \\to \\text{iii},\\; 4 \\to \\text{ii}$"
     ],
     [
      "C",
-     "1 → i, 2 → ii, 3 → iii, 4 → iv"
+     "$1 \\to \\text{i},\\; 2 \\to \\text{ii},\\; 3 \\to \\text{iii},\\; 4 \\to \\text{iv}$"
     ],
     [
      "D",
-     "1 → i, 2 → iii, 3→ ii, 4 → iv"
+     "$1 \\to \\text{i},\\; 2 \\to \\text{iii},\\; 3 \\to \\text{ii},\\; 4 \\to \\text{iv}$"
     ]
    ],
    "w8": {
     "A": "Wrong. It mismatches all four tasks (for example, assigning NER to one-to-many and sentiment analysis to encoder-decoder).",
     "B": "Right. Music generation is one-to-many, sentiment analysis is many-to-one, NER is equal-length many-to-many, and translation is encoder-decoder.",
-    "C": "Wrong. Only NER (3→iii) is correct; sentiment analysis, translation, and music generation are mismatched.",
+    "C": "Wrong. Only NER ($3 \\to \\text{iii}$) is correct; sentiment analysis, translation, and music generation are mismatched.",
     "D": "Wrong. Every task is paired with the wrong input/output cardinality."
    },
    "x": 1
@@ -13156,7 +13156,7 @@
      "D"
     ]
    },
-   "sol": "**Idea.** Attention alignment scores measure how well a decoder state $s_t$ matches each encoder state $h_i$ (or directly predict weights from $s_t$ alone in location-based attention).\n\n**Steps.**\n1. **General Attention (Luong):** Adds a learnable bilinear matrix $W_a$ between $s_t$ and $h_i$: $s_t^\\top W_a h_i$ $\\implies$ `1 → v`.\n2. **Content-Based Attention (Graves):** Compares vectors using cosine similarity: $\\cos(s_t, h_i)$ $\\implies$ `2 → iv`.\n3. **Dot-Product Attention (Luong):** Direct inner product with no weights: $s_t^\\top h_i$ $\\implies$ `3 → iii`.\n4. **Additive Attention (Bahdanau):** Concatenates $[s_t; h_i]$, applies a linear layer with $\\tanh$, then dots with $v_a$: $v_a^\\top \\tanh(W_a [s_t; h_i])$ $\\implies$ `4 → i`.\n5. **Location-Based Attention (Luong):** Computes weights solely from decoder state $s_t$: $\\alpha_{t,j} = \\text{softmax}(W_a s_t)$ $\\implies$ `5 → ii`.\n6. Combine: `1 → v, 2 → iv, 3 → iii, 4 → i, 5 → ii`, matching option D.\n\n**Watch out.** Do not confuse Dot-Product ($s_t^\\top h_i$, no learned matrix) with General Attention ($s_t^\\top W_a h_i$, which adds a learned matrix $W_a$).",
+   "sol": "**Idea.** Attention alignment scores measure how well a decoder state $s_t$ matches each encoder state $h_i$ (or directly predict weights from $s_t$ alone in location-based attention).\n\n**Steps.**\n1. **General Attention (Luong):** Adds a learnable bilinear matrix $W_a$ between $s_t$ and $h_i$: $s_t^\\top W_a h_i$ $\\implies$ $1 \\to \\text{v}$.\n2. **Content-Based Attention (Graves):** Compares vectors using cosine similarity: $\\cos(s_t, h_i)$ $\\implies$ $2 \\to \\text{iv}$.\n3. **Dot-Product Attention (Luong):** Direct inner product with no weights: $s_t^\\top h_i$ $\\implies$ $3 \\to \\text{iii}$.\n4. **Additive Attention (Bahdanau):** Concatenates $[s_t; h_i]$, applies a linear layer with $\\tanh$, then dots with $v_a$: $v_a^\\top \\tanh(W_a [s_t; h_i])$ $\\implies$ $4 \\to \\text{i}$.\n5. **Location-Based Attention (Luong):** Computes weights solely from decoder state $s_t$: $\\alpha_{t,j} = \\text{softmax}(W_a s_t)$ $\\implies$ $5 \\to \\text{ii}$.\n6. Combine: $1 \\to \\text{v},\\; 2 \\to \\text{iv},\\; 3 \\to \\text{iii},\\; 4 \\to \\text{i},\\; 5 \\to \\text{ii}$, matching option D.\n\n**Watch out.** Do not confuse Dot-Product ($s_t^\\top h_i$, no learned matrix) with General Attention ($s_t^\\top W_a h_i$, which adds a learned matrix $W_a$).",
    "tags": [
     "attention",
     "alignment score",
@@ -13167,26 +13167,26 @@
    "o": [
     [
      "A",
-     "1 → iii, 2 → ii, 3 → v, 4 → iv,5 → i"
+     "$1 \\to \\text{iii},\\; 2 \\to \\text{ii},\\; 3 \\to \\text{v},\\; 4 \\to \\text{iv},\\; 5 \\to \\text{i}$"
     ],
     [
      "B",
-     "1 → iii, 2 → iv, 3 → i, 4 → ii,5 → v"
+     "$1 \\to \\text{iii},\\; 2 \\to \\text{iv},\\; 3 \\to \\text{i},\\; 4 \\to \\text{ii},\\; 5 \\to \\text{v}$"
     ],
     [
      "C",
-     "1 → i, 2 → iii, 3 → iv, 4 → ii,5 → v"
+     "$1 \\to \\text{i},\\; 2 \\to \\text{iii},\\; 3 \\to \\text{iv},\\; 4 \\to \\text{ii},\\; 5 \\to \\text{v}$"
     ],
     [
      "D",
-     "1 → v, 2 → iv, 3 → iii, 4 → i,5 → ii"
+     "$1 \\to \\text{v},\\; 2 \\to \\text{iv},\\; 3 \\to \\text{iii},\\; 4 \\to \\text{i},\\; 5 \\to \\text{ii}$"
     ]
    ],
    "w8": {
     "A": "Wrong. Every single attention mechanism is mapped to the wrong formula (for example, dot-product is mapped to general attention).",
-    "B": "Wrong. Only content-based attention (2→iv) matches; the other four pairs are scrambled.",
+    "B": "Wrong. Only content-based attention ($2 \\to \\text{iv}$) matches; the other four pairs are scrambled.",
     "C": "Wrong. Every single pair is mismatched (additive is mapped to location-based, general to additive, etc.).",
-    "D": "Right. General→v, Content-Based→iv, Dot-Product→iii, Additive→i, and Location-Based→ii match standard Luong/Bahdanau/Graves definitions."
+    "D": "Right. General $\\to$ v, Content-Based $\\to$ iv, Dot-Product $\\to$ iii, Additive $\\to$ i, and Location-Based $\\to$ ii match standard Luong/Bahdanau/Graves definitions."
    },
    "x": 1
   },
@@ -13425,7 +13425,7 @@
      "C"
     ]
    },
-   "sol": "**Idea.** This question asks you to spot the **false** statements about CNN visualization methods (class maximization, saliency maps, Global Average Pooling, and CAM).\n\n**Steps.**\n1. **Check A:** *Deep Inside Convolutional Networks* (Simonyan et al., 2013) synthesizes a class image by **maximizing** the regularized class score using gradient **ascent**: $\\arg\\max_I (S_c(I) - \\lambda \\|I\\|_2^2)$, *not* $\\arg\\min_I (S_c(I) - \\lambda \\|I\\|_2)$. Minimizing that expression drives the class score down. So A is **false**.\n2. **Check B:** Saliency maps take the maximum gradient magnitude across the RGB channels at each pixel to highlight which pixels most affect the class score. In standard course wording, B is **true**.\n3. **Check C:** Global Average Pooling (GAP) averages all spatial pixels **within each channel** (mapping `[C, H, W]` to `[C, 1, 1]`), *not* across channels at one spatial location (which would yield `[1, H, W]`). So C is **false**.\n4. **Check D:** Classic CAM (Zhou et al., 2016) takes a forward weighted sum of the last conv feature maps using the final FC weights after GAP, so it needs no backward pass. So D is **true**.\n\n**Watch out.** Re-read the question polarity: it asks for the **False** statements (A and C), not the true ones.",
+   "sol": "**Idea.** This question asks you to spot the **false** statements about CNN visualization methods (class maximization, saliency maps, Global Average Pooling, and CAM).\n\n**Steps.**\n1. **Check A:** *Deep Inside Convolutional Networks* (Simonyan et al., 2013) synthesizes a class image by **maximizing** the regularized class score using gradient **ascent**: $\\arg\\max_I (S_c(I) - \\lambda \\|I\\|_2^2)$, *not* $\\arg\\min_I (S_c(I) - \\lambda \\|I\\|_2)$. Minimizing that expression drives the class score down. So A is **false**.\n2. **Check B:** Saliency maps take the maximum gradient magnitude across the RGB channels at each pixel to highlight which pixels most affect the class score. In standard course wording, B is **true**.\n3. **Check C:** Global Average Pooling (GAP) averages all spatial pixels **within each channel** (mapping $[C, H, W]$ to $[C, 1, 1]$), *not* across channels at one spatial location (which would yield $[1, H, W]$). So C is **false**.\n4. **Check D:** Classic CAM (Zhou et al., 2016) takes a forward weighted sum of the last conv feature maps using the final FC weights after GAP, so it needs no backward pass. So D is **true**.\n\n**Watch out.** Re-read the question polarity: it asks for the **False** statements (A and C), not the true ones.",
    "tags": [
     "visualization",
     "saliency map",
@@ -13452,7 +13452,7 @@
     ]
    ],
    "w8": {
-    "A": "Right (this statement is False). Class visualization uses gradient ascent argmax_I(S_c(I) - λ||I||_2^2), not gradient descent argmin with an unsquared norm.",
+    "A": "Right (this statement is False). Class visualization uses gradient ascent $\\arg\\max_I(S_c(I) - \\lambda \\|I\\|_2^2)$, not gradient descent $\\arg\\min$ with an unsquared norm.",
     "B": "Wrong (this statement is True). Taking the maximum of the input gradient across color channels is the standard saliency-map visualization of influential pixels.",
     "C": "Right (this statement is False). Global Average Pooling averages over spatial height and width inside each channel separately, not across channels at a single pixel location.",
     "D": "Wrong (this statement is True). Original CAM only multiplies the last conv feature maps by the GAP-to-class FC weights in a forward pass, requiring no backpropagation."
@@ -14055,7 +14055,7 @@
     "lo": 0.66,
     "hi": 0.68
    },
-   "sol": "**Idea.** Because $h_3$ has the highest alignment score ($e_{23} = 2$), softmax assigns it the largest share of the attention weights.\n\n**Steps.**\n1. State the formula: $\\alpha_{23} = \\frac{\\exp(e_{23})}{\\exp(e_{21}) + \\exp(e_{22}) + \\exp(e_{23})}$.\n2. Substitute $\\exp(1) \\approx 2.72$, $\\exp(0) = 1$, and $\\exp(2) \\approx 7.39$.\n3. Denominator: $2.72 + 1 + 7.39 = 11.11$.\n4. Divide: $\\alpha_{23} = \\frac{7.39}{11.11} \\approx 0.66517 \\approx 0.6652$.\n5. Sanity check the sum: $0.2448 + 0.0900 + 0.6652 = 1.0000$.\n\n**Watch out.** Always check that $\\alpha_{21} + \\alpha_{22} + \\alpha_{23} = 1$. Both the given approximations and exact `math.exp` agree to 4 decimal places (`0.6652`).",
+   "sol": "**Idea.** Because $h_3$ has the highest alignment score ($e_{23} = 2$), softmax assigns it the largest share of the attention weights.\n\n**Steps.**\n1. State the formula: $\\alpha_{23} = \\frac{\\exp(e_{23})}{\\exp(e_{21}) + \\exp(e_{22}) + \\exp(e_{23})}$.\n2. Substitute $\\exp(1) \\approx 2.72$, $\\exp(0) = 1$, and $\\exp(2) \\approx 7.39$.\n3. Denominator: $2.72 + 1 + 7.39 = 11.11$.\n4. Divide: $\\alpha_{23} = \\frac{7.39}{11.11} \\approx 0.66517 \\approx 0.6652$.\n5. Sanity check the sum: $0.2448 + 0.0900 + 0.6652 = 1.0000$.\n\n**Watch out.** Always check that $\\alpha_{21} + \\alpha_{22} + \\alpha_{23} = 1$. Both the given approximations and exact `math.exp` agree to 4 decimal places ($0.6652$).",
    "tags": [
     "attention",
     "dot-product attention",
@@ -14079,7 +14079,7 @@
     "lo": 1.5,
     "hi": 1.6
    },
-   "sol": "**Idea.** The context vector $c_2 = [c_{21}, c_{22}]^\\top$ is the attention-weighted average of the encoder hidden states $h_1, h_2, h_3$. Its first component $c_{21}$ averages their first coordinates.\n\n**Steps.**\n1. State the component formula: $c_{21} = \\alpha_{21} h_{1,1} + \\alpha_{22} h_{2,1} + \\alpha_{23} h_{3,1}$.\n2. Read the first entries of $h_1 = [1,2]^\\top$, $h_2 = [0,1]^\\top$, $h_3 = [2,3]^\\top$: $1, 0, 2$.\n3. Substitute $\\alpha_{21} = 2.72/11.11$, $\\alpha_{22} = 1/11.11$, $\\alpha_{23} = 7.39/11.11$:\n   $c_{21} = \\frac{2.72(1) + 1(0) + 7.39(2)}{11.11} = \\frac{2.72 + 14.78}{11.11} = \\frac{17.50}{11.11}$.\n4. Evaluate: $17.50 / 11.11 \\approx 1.57516 \\approx 1.5752$.\n\n**Watch out.** Keep unrounded weights during intermediate steps to avoid rounding drift. Both exact `math.exp` and the given approximations give `1.5752`.",
+   "sol": "**Idea.** The context vector $c_2 = [c_{21}, c_{22}]^\\top$ is the attention-weighted average of the encoder hidden states $h_1, h_2, h_3$. Its first component $c_{21}$ averages their first coordinates.\n\n**Steps.**\n1. State the component formula: $c_{21} = \\alpha_{21} h_{1,1} + \\alpha_{22} h_{2,1} + \\alpha_{23} h_{3,1}$.\n2. Read the first entries of $h_1 = [1,2]^\\top$, $h_2 = [0,1]^\\top$, $h_3 = [2,3]^\\top$: $1, 0, 2$.\n3. Substitute $\\alpha_{21} = 2.72/11.11$, $\\alpha_{22} = 1/11.11$, $\\alpha_{23} = 7.39/11.11$:\n   $c_{21} = \\frac{2.72(1) + 1(0) + 7.39(2)}{11.11} = \\frac{2.72 + 14.78}{11.11} = \\frac{17.50}{11.11}$.\n4. Evaluate: $17.50 / 11.11 \\approx 1.57516 \\approx 1.5752$.\n\n**Watch out.** Keep unrounded weights during intermediate steps to avoid rounding drift. Both exact `math.exp` and the given approximations give $1.5752$.",
    "tags": [
     "attention",
     "dot-product attention",
@@ -14653,7 +14653,7 @@
     "notation"
    ],
    "pg": 8,
-   "flag": "The official answer key gives `-1`, treating the blank as completing `at time t` in the main sentence into `t-1` (the Bahdanau attention decoder offset). The subquestion prompt itself says `Decoder state at time t :` and asks for variables, so `s_t` (or `s_{t-1}`) is the natural answer. Both answers are accepted here. It appears only in its original paper, not in mocks or drills.",
+   "flag": "The official answer key gives `-1`, treating the blank as completing `at time t` in the main sentence into $t-1$ (the Bahdanau attention decoder offset). The subquestion prompt itself says `Decoder state at time t :` and asks for variables, so $s_t$ (or $s_{t-1}$) is the natural answer. Both answers are accepted here. It appears only in its original paper, not in mocks or drills.",
    "alt": {
     "T": [
      "s_t",
@@ -14761,7 +14761,7 @@
     "hi": 0.467,
     "v": 0.462
    },
-   "sol": "**Idea.** For large inputs, $\\tanh(x)$ approaches $1$ asymptotically, so the difference $\\tanh(6) - \\tanh(5)$ shrinks close to zero. Additive attention thus suppresses $h_3$ compared to dot-product attention.\n\n**Steps.**\n1. Reuse $W_1 s_2 = [1, 0]^\\top$.\n2. Compute $W_2 h_3 = \\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix} \\begin{bmatrix} 2 \\\\ 3 \\end{bmatrix} = \\begin{bmatrix} 5 \\\\ 5 \\end{bmatrix}$.\n3. Add: $W_1 s_2 + W_2 h_3 = \\begin{bmatrix} 6 \\\\ 5 \\end{bmatrix}$.\n4. Apply the hint's $\\tanh$ table: $\\tanh([6, 5]^\\top) \\approx [0.99999,\\; 0.9999]^\\top$.\n5. Dot with $v_a = [1, -1]^\\top$: $e_{23} = 0.99999 - 0.9999 = 0.00009$.\n\n**Watch out.** Count the nines carefully after the decimal point: `0.99999` has five nines, `0.9999` has four nines, so their difference is `0.00009` ($9 \\times 10^{-5}$), not `0.0009`.",
+   "sol": "**Idea.** For large inputs, $\\tanh(x)$ approaches $1$ asymptotically, so the difference $\\tanh(6) - \\tanh(5)$ shrinks close to zero. Additive attention thus suppresses $h_3$ compared to dot-product attention.\n\n**Steps.**\n1. Reuse $W_1 s_2 = [1, 0]^\\top$.\n2. Compute $W_2 h_3 = \\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix} \\begin{bmatrix} 2 \\\\ 3 \\end{bmatrix} = \\begin{bmatrix} 5 \\\\ 5 \\end{bmatrix}$.\n3. Add: $W_1 s_2 + W_2 h_3 = \\begin{bmatrix} 6 \\\\ 5 \\end{bmatrix}$.\n4. Apply the hint's $\\tanh$ table: $\\tanh([6, 5]^\\top) \\approx [0.99999,\\; 0.9999]^\\top$.\n5. Dot with $v_a = [1, -1]^\\top$: $e_{23} = 0.99999 - 0.9999 = 0.00009$.\n\n**Watch out.** Count the nines carefully after the decimal point: $0.99999$ has five nines, $0.9999$ has four nines, so their difference is $0.00009$ ($9 \\times 10^{-5}$), not $0.0009$.",
    "tags": [
     "attention",
     "additive attention",
@@ -15028,7 +15028,7 @@
     "lo": -0.26,
     "hi": -0.21
    },
-   "sol": "**Idea.** Momentum-based gradient descent keeps a running velocity vector $V_t$ that blends a fraction $\\gamma$ of the previous step with the current scaled gradient step, smoothing zigzag updates and speeding up convergence.\n\n**Steps.**\n1. State the standard momentum update equations (Polyak/Ruder form):\n   $$V_t = \\gamma V_{t-1} + \\alpha \\nabla_{\\theta_t} L(\\theta_t)$$\n   $$\\theta_{t+1} = \\theta_t - V_t$$\n2. Compute the new velocity $V_t$:\n   $$V_t = (0.8)(0.7) + (0.75)(0.2) = 0.56 + 0.15 = 0.71$$\n3. Subtract $V_t$ from $\\theta_t$:\n   $$\\theta_{t+1} = 0.5 - 0.71 = -0.21$$\n\n**Watch out.** Different textbooks write momentum slightly differently. Here we use $V_t = \\gamma V_{t-1} + \\alpha g_t,\\ \\theta_{t+1} = \\theta_t - V_t$. An exponential moving average form $V_t = \\gamma V_{t-1} + (1 - \\gamma) g_t,\\ \\theta_{t+1} = \\theta_t - \\alpha V_t$ gives a different number (`0.05`).",
+   "sol": "**Idea.** Momentum-based gradient descent keeps a running velocity vector $V_t$ that blends a fraction $\\gamma$ of the previous step with the current scaled gradient step, smoothing zigzag updates and speeding up convergence.\n\n**Steps.**\n1. State the standard momentum update equations (Polyak/Ruder form):\n   $$V_t = \\gamma V_{t-1} + \\alpha \\nabla_{\\theta_t} L(\\theta_t)$$\n   $$\\theta_{t+1} = \\theta_t - V_t$$\n2. Compute the new velocity $V_t$:\n   $$V_t = (0.8)(0.7) + (0.75)(0.2) = 0.56 + 0.15 = 0.71$$\n3. Subtract $V_t$ from $\\theta_t$:\n   $$\\theta_{t+1} = 0.5 - 0.71 = -0.21$$\n\n**Watch out.** Different textbooks write momentum slightly differently. Here we use $V_t = \\gamma V_{t-1} + \\alpha g_t,\\ \\theta_{t+1} = \\theta_t - V_t$. An exponential moving average form $V_t = \\gamma V_{t-1} + (1 - \\gamma) g_t,\\ \\theta_{t+1} = \\theta_t - \\alpha V_t$ gives a different number ($0.05$).",
    "tags": [
     "optimization",
     "momentum",
@@ -15052,7 +15052,7 @@
      "A"
     ]
    },
-   "sol": "**Idea.** Linear contrast stretching rescales pixel intensities linearly so the minimum pixel maps to $0$ and the maximum pixel maps to $255$, spreading values across the full 8-bit dynamic range.\n\n**Steps.**\n1. Find the minimum and maximum intensities in the $3 \\times 3$ image:\n   $$I_{\\min} = 30, \\qquad I_{\\max} = 120, \\qquad I_{\\max} - I_{\\min} = 90$$\n2. Apply the linear stretching formula to each pixel:\n   $$I' = \\frac{I - I_{\\min}}{I_{\\max} - I_{\\min}} \\times 255 = \\frac{I - 30}{90} \\times 255$$\n3. Compute the exact transformed values (and floor to 8-bit integers):\n   - $50 \\to 56.67$ ($56$), $70 \\to 113.33$ ($113$), $120 \\to 255$ ($255$)\n   - $90 \\to 170$ ($170$), $30 \\to 0$ ($0$), $80 \\to 141.67$ ($141$)\n   - $40 \\to 28.33$ ($28$), $60 \\to 85$ ($85$), $110 \\to 226.67$ ($226$)\n4. Sum and divide by $9$:\n   - Exact mean: $\\frac{1076.67}{9} = 119.63$\n   - Floored integer mean: $\\frac{1074}{9} = 119.33$\n5. Both match option A (`119.33`).\n\n**Watch out.** Do not forget to subtract $I_{\\min} = 30$ before dividing by the span $I_{\\max} - I_{\\min} = 90$. Multiplying by $255 / 120$ gives the wrong mean and does not map the darkest pixel to $0$.",
+   "sol": "**Idea.** Linear contrast stretching rescales pixel intensities linearly so the minimum pixel maps to $0$ and the maximum pixel maps to $255$, spreading values across the full 8-bit dynamic range.\n\n**Steps.**\n1. Find the minimum and maximum intensities in the $3 \\times 3$ image:\n   $$I_{\\min} = 30, \\qquad I_{\\max} = 120, \\qquad I_{\\max} - I_{\\min} = 90$$\n2. Apply the linear stretching formula to each pixel:\n   $$I' = \\frac{I - I_{\\min}}{I_{\\max} - I_{\\min}} \\times 255 = \\frac{I - 30}{90} \\times 255$$\n3. Compute the exact transformed values (and floor to 8-bit integers):\n   - $50 \\to 56.67$ ($56$), $70 \\to 113.33$ ($113$), $120 \\to 255$ ($255$)\n   - $90 \\to 170$ ($170$), $30 \\to 0$ ($0$), $80 \\to 141.67$ ($141$)\n   - $40 \\to 28.33$ ($28$), $60 \\to 85$ ($85$), $110 \\to 226.67$ ($226$)\n4. Sum and divide by $9$:\n   - Exact mean: $\\frac{1076.67}{9} = 119.63$\n   - Floored integer mean: $\\frac{1074}{9} = 119.33$\n5. Both match option A ($119.33$).\n\n**Watch out.** Do not forget to subtract $I_{\\min} = 30$ before dividing by the span $I_{\\max} - I_{\\min} = 90$. Multiplying by $255 / 120$ gives the wrong mean and does not map the darkest pixel to $0$.",
    "tags": [
     "contrast stretching",
     "image enhancement",
@@ -15536,7 +15536,7 @@
      "A"
     ]
    },
-   "sol": "**Idea.** To produce one output pixel during a single-channel convolution, a $3 \\times 3$ kernel performs $9$ element-wise multiplications (and accumulates their sum).\n\n**Steps.**\n1. Count the number of output pixels:\n   $$N_{\\text{out}} = 20 \\times 20 = 400$$\n2. Count the multiplications (MACs) per output pixel for a $3 \\times 3$ kernel:\n   $$k^2 = 3 \\times 3 = 9$$\n3. Multiply to get the approximate total computations:\n   $$400 \\times 9 = 3600$$\n4. Select option A (`3600`).\n\n**Watch out.** Counting multiplications and additions separately gives $400 \\times (9 + 8) = 6800$ FLOPs, which is not among the choices; the exam follows the standard MAC count $H_{\\text{out}} \\times W_{\\text{out}} \\times k^2 = 3600$.",
+   "sol": "**Idea.** To produce one output pixel during a single-channel convolution, a $3 \\times 3$ kernel performs $9$ element-wise multiplications (and accumulates their sum).\n\n**Steps.**\n1. Count the number of output pixels:\n   $$N_{\\text{out}} = 20 \\times 20 = 400$$\n2. Count the multiplications (MACs) per output pixel for a $3 \\times 3$ kernel:\n   $$k^2 = 3 \\times 3 = 9$$\n3. Multiply to get the approximate total computations:\n   $$400 \\times 9 = 3600$$\n4. Select option A ($3600$).\n\n**Watch out.** Counting multiplications and additions separately gives $400 \\times (9 + 8) = 6800$ FLOPs, which is not among the choices; the exam follows the standard MAC count $H_{\\text{out}} \\times W_{\\text{out}} \\times k^2 = 3600$.",
    "tags": [
     "convolution",
     "computational cost",
@@ -15880,7 +15880,7 @@
      "D"
     ]
    },
-   "sol": "**Idea.** Both sigmoid $\\sigma(x) = \\frac{1}{1 + e^{-x}}$ and $\\tanh(x) = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$ are S-shaped saturating activations linked by a simple linear shift and scaling.\n\n**Steps.**\n1. Verify A algebraically:\n   $$2\\sigma(2x) - 1 = \\frac{2}{1 + e^{-2x}} - 1 = \\frac{1 - e^{-2x}}{1 + e^{-2x}} = \\frac{e^x - e^{-x}}{e^x + e^{-x}} = \\tanh(x)$$\n   So A is true.\n2. Verify B: The derivative $\\sigma'(x) = \\sigma(x)(1 - \\sigma(x))$ is always strictly positive and satisfies $\\sigma'(-x) = \\sigma'(x)$. It is an **even** function symmetric about the **y-axis** ($x = 0$), not point-symmetric (odd) around the origin $(0, 0)$ (which requires $f(-x) = -f(x)$). Strictly, B is false.\n3. Verify C: At saturation ($|x| \\to \\infty$), $\\sigma(x)$ approaches $0$ or $1$, so $\\sigma'(x) = \\sigma(x)(1 - \\sigma(x)) \\to 0$ (vanishes, not explodes). C is false.\n4. Verify D: $\\sigma(x) \\in (0, 1)$ with $\\sigma(0) = 0.5$, while $\\tanh(x) \\in (-1, 1)$ with $\\tanh(0) = 0$. D is true.\n5. Select A and D.\n\n**Watch out.** Watch the exact geometric phrase \"symmetric around the origin\" in B: an even positive bell curve like $\\sigma'(x)$ is symmetric across the y-axis ($x = 0$), not point-symmetric about $(0, 0)$.",
+   "sol": "**Idea.** Both sigmoid $\\sigma(x) = \\frac{1}{1 + e^{-x}}$ and $\\tanh(x) = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$ are S-shaped saturating activations linked by a simple linear shift and scaling.\n\n**Steps.**\n1. Verify A algebraically:\n   $$2\\sigma(2x) - 1 = \\frac{2}{1 + e^{-2x}} - 1 = \\frac{1 - e^{-2x}}{1 + e^{-2x}} = \\frac{e^x - e^{-x}}{e^x + e^{-x}} = \\tanh(x)$$\n   So A is true.\n2. Verify B: The derivative $\\sigma'(x) = \\sigma(x)(1 - \\sigma(x))$ is always strictly positive and satisfies $\\sigma'(-x) = \\sigma'(x)$. It is an **even** function symmetric about the **$y$-axis** ($x = 0$), not point-symmetric (odd) around the origin $(0, 0)$ (which requires $f(-x) = -f(x)$). Strictly, B is false.\n3. Verify C: At saturation ($|x| \\to \\infty$), $\\sigma(x)$ approaches $0$ or $1$, so $\\sigma'(x) = \\sigma(x)(1 - \\sigma(x)) \\to 0$ (vanishes, not explodes). C is false.\n4. Verify D: $\\sigma(x) \\in (0, 1)$ with $\\sigma(0) = 0.5$, while $\\tanh(x) \\in (-1, 1)$ with $\\tanh(0) = 0$. D is true.\n5. Select A and D.\n\n**Watch out.** Watch the exact geometric phrase \"symmetric around the origin\" in B: an even positive bell curve like $\\sigma'(x)$ is symmetric across the $y$-axis ($x = 0$), not point-symmetric about $(0, 0)$.",
    "tags": [
     "sigmoid",
     "tanh",
@@ -15908,7 +15908,7 @@
    ],
    "w8": {
     "A": "True. Expanding $2\\sigma(2x) - 1$ yields $(1 - e^{-2x})/(1 + e^{-2x}) = \\tanh(x)$ exactly.",
-    "B": "False (strictly). $\\sigma'(x)$ is an even positive function symmetric about the y-axis ($x = 0$), not point-symmetric about the origin ($f(-x) = -f(x)$).",
+    "B": "False (strictly). $\\sigma'(x)$ is an even positive function symmetric about the $y$-axis ($x = 0$), not point-symmetric about the origin ($f(-x) = -f(x)$).",
     "C": "False. At saturation, $\\sigma'(x) \\to 0$ (vanishing gradient), never exploding.",
     "D": "True. $\\sigma(0) = 0.5$ over $(0, 1)$, whereas $\\tanh(0) = 0$ over $(-1, 1)$."
    },
@@ -16799,10 +16799,10 @@
     ]
    ],
    "w8": {
-    "A": "Correct because (10 + 20 + 10 + 10) / 5 = 50 / 5 = 10, leaving the central value unchanged under both correlation and convolution.",
-    "B": "Wrong because the 3x3 mean yields 130 / 9 = 14.44, which is larger than the original center value 10.",
-    "C": "Correct because it averages the center and four corner entries (all equal to 10): 50 / 5 = 10.",
-    "D": "Wrong because the weights sum to 3/2 rather than 1, giving (10 + 10 + 10) / 2 = 15 instead of 10."
+    "A": "Correct because $(10 + 20 + 10 + 10) / 5 = 50 / 5 = 10$, leaving the central value unchanged under both correlation and convolution.",
+    "B": "Wrong because the $3 \\times 3$ mean yields $130 / 9 = 14.44$, which is larger than the original center value 10.",
+    "C": "Correct because it averages the center and four corner entries (all equal to 10): $50 / 5 = 10$.",
+    "D": "Wrong because the weights sum to $3/2$ rather than 1, giving $(10 + 10 + 10) / 2 = 15$ instead of 10."
    },
    "x": 1
   },
@@ -16849,10 +16849,10 @@
     ]
    ],
    "w8": {
-    "A": "Correct because it factors directly into column [2, 3, 1]^T times row [1, 2, 3], giving rank 1.",
-    "B": "Wrong because the third row [2, 3, 4] is not a scalar multiple of [1, 2, 3], so the matrix has rank 2.",
-    "C": "Wrong because the bottom row [-5, 0, 5] reverses the relative sign between columns 1 and 3 compared with [5, 0, 5], giving rank 2.",
-    "D": "Correct because it factors into column [5, 10, -5]^T times row [1, 0, 1], giving rank 1."
+    "A": "Correct because it factors directly into column $[2, 3, 1]^T$ times row $[1, 2, 3]$, giving rank 1.",
+    "B": "Wrong because the third row $[2, 3, 4]$ is not a scalar multiple of $[1, 2, 3]$, so the matrix has rank 2.",
+    "C": "Wrong because the bottom row $[-5, 0, 5]$ reverses the relative sign between columns 1 and 3 compared with $[5, 0, 5]$, giving rank 2.",
+    "D": "Correct because it factors into column $[5, 10, -5]^T$ times row $[1, 0, 1]$, giving rank 1."
    },
    "x": 1
   },
@@ -16986,8 +16986,8 @@
    ],
    "w8": {
     "A": "Wrong; 0.2 is close to the inlier fraction (0.25), not the multi-trial failure probability.",
-    "B": "Wrong; 0.93 is close to the failure probability of a single trial (0.9375), forgetting to square for k = 2 steps.",
-    "C": "Correct closest option: with replacement gives (1 - 0.25^2)^2 = 0.8789 (and without replacement gives 0.8975, still closer to 0.87 than to 0.93).",
+    "B": "Wrong; 0.93 is close to the failure probability of a single trial (0.9375), forgetting to square for $k = 2$ steps.",
+    "C": "Correct closest option: with replacement gives $(1 - 0.25^2)^2 = 0.8789$ (and without replacement gives 0.8975, still closer to 0.87 than to 0.93).",
     "D": "Wrong because with only 2 trials and 25% inliers, failing both times is very likely, not impossible."
    },
    "x": 1
@@ -17050,7 +17050,7 @@
    "top": "cnnsize",
    "fam": "conv-output-shape",
    "w": 0.25,
-   "s": "What is the size of the feature map after applying two successive convolution operations with given parameters? Image size = 64 x 64, Kernel size = 6 x 6, Padding = 1 and Stride = 2. (In calculation, take floor(x) whenever x is non-integer. If the answer is FxF, write F in the blank).",
+   "s": "What is the size of the feature map after applying two successive convolution operations with given parameters? Image size $= 64 \\times 64$, Kernel size $= 6 \\times 6$, Padding $= 1$ and Stride $= 2$. (In calculation, take $\\text{floor}(x)$ whenever $x$ is non-integer. If the answer is $F \\times F$, write $F$ in the blank).",
    "a": {
     "lo": 14.0,
     "hi": 14.0
@@ -17360,9 +17360,9 @@
     ]
    ],
    "w8": {
-    "A": "Correct because computing the marginal likelihood p(x) requires an intractable integral over z, which variational inference bypasses via the ELBO.",
+    "A": "Correct because computing the marginal likelihood $p(x)$ requires an intractable integral over $z$, which variational inference bypasses via the ELBO.",
     "B": "Wrong because backpropagation through the random sampling step in the bottleneck is solved by the reparameterization trick, not variational inference.",
-    "C": "Wrong because the latent prior p(z) is explicitly chosen to be a simple tractable distribution such as a standard Gaussian.",
+    "C": "Wrong because the latent prior $p(z)$ is explicitly chosen to be a simple tractable distribution such as a standard Gaussian.",
     "D": "Wrong because the output layer computes a standard differentiable loss and has no backpropagation infeasibility."
    },
    "x": 1
@@ -17409,9 +17409,9 @@
    ],
    "w8": {
     "A": "Correct motivation because naive sampling-based gradient estimates of the expected reconstruction term suffer from high variance.",
-    "B": "Accepted as correct here because location-scale distributions let you write z = mu + sigma * eps, though strictly scale corresponds to standard deviation rather than variance.",
+    "B": "Accepted as correct here because location-scale distributions let you write $z = \\mu + \\sigma \\cdot \\epsilon$, though strictly scale corresponds to standard deviation rather than variance.",
     "C": "Incorrect and thus the right choice: the standard reparameterization trick requires continuous differentiable transformations and does not directly handle discrete distributions.",
-    "D": "Correct in describing that z is rewritten using auxiliary noise so low-variance gradients can be estimated even with one sample (reading 'different' as the deterministic transform g(eps, phi))."
+    "D": "Correct in describing that z is rewritten using auxiliary noise so low-variance gradients can be estimated even with one sample (reading 'different' as the deterministic transform $g(\\epsilon, \\phi)$)."
    },
    "x": 1
   },
@@ -17456,10 +17456,10 @@
     ]
    ],
    "w8": {
-    "A": "Correct because by Bayes' rule this equals P(Label | Image), computed from the generative likelihood P(Image | Label) and prior P(Label).",
-    "B": "Wrong because this rearranges Bayes' rule to equal P(Image | Label) and assumes the discriminative posterior P(Label | Image) in the numerator.",
-    "C": "Wrong because multiplying the joint probability by P(Label) does not produce a posterior or valid generative classification quantity.",
-    "D": "Wrong because multiplying the joint probability by P(Image) does not correspond to Bayes' theorem or classification inference."
+    "A": "Correct because by Bayes' rule this equals $P(\\text{Label} \\mid \\text{Image})$, computed from the generative likelihood $P(\\text{Image} \\mid \\text{Label})$ and prior $P(\\text{Label})$.",
+    "B": "Wrong because this rearranges Bayes' rule to equal $P(\\text{Image} \\mid \\text{Label})$ and assumes the discriminative posterior $P(\\text{Label} \\mid \\text{Image})$ in the numerator.",
+    "C": "Wrong because multiplying the joint probability by $P(\\text{Label})$ does not produce a posterior or valid generative classification quantity.",
+    "D": "Wrong because multiplying the joint probability by $P(\\text{Image})$ does not correspond to Bayes' theorem or classification inference."
    },
    "x": 1
   },
@@ -17506,7 +17506,7 @@
    ],
    "w8": {
     "A": "Wrong because it says 'less than': triplet loss actually wants the anchor-negative distance to be at least margin greater than the anchor-positive distance.",
-    "B": "Correct because face identification assigns one of K known identities (multi-class), while face verification decides same versus different person (binary).",
+    "B": "Correct because face identification assigns one of $K$ known identities (multi-class), while face verification decides same versus different person (binary).",
     "C": "Wrong because it combines the false statement in A with the true statement in B.",
     "D": "Wrong because statement B is true."
    },
@@ -17553,10 +17553,10 @@
     ]
    ],
    "w8": {
-    "A": "Correct closest option because 36 / (100 + 100 - 36) = 36 / 164 = 21.95%, which is 0.95 percentage points from 21%.",
+    "A": "Correct closest option because $36 / (100 + 100 - 36) = 36 / 164 = 21.95\\%$, which is 0.95 percentage points from 21%.",
     "B": "Wrong because 25% is 3.05 percentage points away from the true value of 21.95%.",
-    "C": "Wrong because 33% overestimates the IoU (close to 36/100, which forgets the second box's non-overlapping area).",
-    "D": "Wrong because 37% is close to 36/100 = 36%, which uses a single box area instead of the union."
+    "C": "Wrong because 33% overestimates the IoU (close to $36/100$, which forgets the second box's non-overlapping area).",
+    "D": "Wrong because 37% is close to $36/100 = 36\\%$, which uses a single box area instead of the union."
    },
    "x": 1
   },
@@ -17575,7 +17575,7 @@
      "D"
     ]
    },
-   "sol": "**Idea.** A single neuron first computes a weighted sum of inputs plus a bias (called the pre-activation $h$), and then passes $h$ through an activation function $a(h)$.\n\n**Steps.**\n1. Compute the pre-activation $h = w^\\top x + b$:\n$$h = (5)(0.4) + (3)(0.6) + (-1)(0.8) + (2)(-0.2) + 0.4$$\n$$h = 2.0 + 1.8 - 0.8 - 0.4 + 0.4 = 3.0$$\n2. Sigmoid: $\\sigma(3) = \\frac{1}{1 + e^{-3}} \\approx \\frac{1}{1 + 0.0498} \\approx 0.9526 \\approx 0.95$.\n3. Linear: $a(3) = 3$.\n4. Indicator: since $3 > 0$, output is $1$.\n5. Softplus: $\\ln(1 + e^{3}) \\approx \\ln(1 + 20.0855) = \\ln(21.0855) \\approx 3.0486 \\approx 3.05$.\n6. ReLU: $\\max(0, 3) = 3$.\n7. Leaky-ReLU: for any positive input, Leaky-ReLU returns the input itself, so $3$.\n8. Reading them in order gives `0.95, 3, 1, 3.05, 3, 3`, which is option D.\n\n**Watch out.** Softplus is a smooth upper approximation to ReLU, so for positive inputs it must always be slightly larger than $h$ (here $3.05 > 3$), never smaller like $0.35$.",
+   "sol": "**Idea.** A single neuron first computes a weighted sum of inputs plus a bias (called the pre-activation $h$), and then passes $h$ through an activation function $a(h)$.\n\n**Steps.**\n1. Compute the pre-activation $h = w^\\top x + b$:\n$$h = (5)(0.4) + (3)(0.6) + (-1)(0.8) + (2)(-0.2) + 0.4$$\n$$h = 2.0 + 1.8 - 0.8 - 0.4 + 0.4 = 3.0$$\n2. Sigmoid: $\\sigma(3) = \\frac{1}{1 + e^{-3}} \\approx \\frac{1}{1 + 0.0498} \\approx 0.9526 \\approx 0.95$.\n3. Linear: $a(3) = 3$.\n4. Indicator: since $3 > 0$, output is $1$.\n5. Softplus: $\\ln(1 + e^{3}) \\approx \\ln(1 + 20.0855) = \\ln(21.0855) \\approx 3.0486 \\approx 3.05$.\n6. ReLU: $\\max(0, 3) = 3$.\n7. Leaky-ReLU: for any positive input, Leaky-ReLU returns the input itself, so $3$.\n8. Reading them in order gives $0.95, 3, 1, 3.05, 3, 3$, which is option D.\n\n**Watch out.** Softplus is a smooth upper approximation to ReLU, so for positive inputs it must always be slightly larger than $h$ (here $3.05 > 3$), never smaller like $0.35$.",
    "tags": [
     "neural networks",
     "activation functions",
@@ -17603,10 +17603,10 @@
     ]
    ],
    "w8": {
-    "A": "Wrong because Softplus(3) = ln(1 + e^3) = 3.05, not 0.35 (Softplus is always slightly above ReLU).",
-    "B": "Wrong because the indicator function returns 1 for positive input h = 3, not 0.",
-    "C": "Wrong because sigmoid(3) is 0.95 (not 0.92) and Softplus(3) is 3.05 (not 3.5).",
-    "D": "Correct because h = 3 gives Sigmoid 0.95, Linear 3, Indicator 1, Softplus 3.05, ReLU 3, and Leaky-ReLU 3."
+    "A": "Wrong because $\\text{Softplus}(3) = \\ln(1 + e^3) = 3.05$, not 0.35 (Softplus is always slightly above ReLU).",
+    "B": "Wrong because the indicator function returns 1 for positive input $h = 3$, not 0.",
+    "C": "Wrong because $\\text{sigmoid}(3)$ is 0.95 (not 0.92) and $\\text{Softplus}(3)$ is 3.05 (not 3.5).",
+    "D": "Correct because $h = 3$ gives Sigmoid 0.95, Linear 3, Indicator 1, Softplus 3.05, ReLU 3, and Leaky-ReLU 3."
    },
    "x": 1
   },
@@ -17652,10 +17652,10 @@
     ]
    ],
    "w8": {
-    "A": "Wrong because it swaps the weights of v_1 (0.75) and v_4 (0.25) and selects the lower-probability vector v_4 for hard attention.",
+    "A": "Wrong because it swaps the weights of $v_1$ (0.75) and $v_4$ (0.25) and selects the lower-probability vector $v_4$ for hard attention.",
     "B": "Wrong because hard attention selects a single vector rather than a weighted sum, and the coefficients do not match the given weight matrix.",
     "C": "Wrong because the weights are not uniform (0.25 each), and hard attention cannot return a fractional combination.",
-    "D": "Correct because soft attention yields 0.75 v_1 + 0.25 v_4 = (3v_1 + v_4)/4 and hard attention chooses the highest-weight location v_1."
+    "D": "Correct because soft attention yields $0.75 v_1 + 0.25 v_4 = (3v_1 + v_4)/4$ and hard attention chooses the highest-weight location $v_1$."
    },
    "x": 1
   },
@@ -18009,11 +18009,11 @@
     ]
    ],
    "w8": {
-    "A": "Wrong because a standard CNN classifier directly learns the mapping from input image to class posterior P(y | x), making it discriminative.",
-    "B": "Correct because Naive-Bayes explicitly models class-conditional feature likelihoods P(x | y) and class priors P(y).",
-    "C": "Wrong because logistic regression directly models the posterior P(y | x) without modeling the input distribution P(x | y).",
+    "A": "Wrong because a standard CNN classifier directly learns the mapping from input image to class posterior $P(y \\mid x)$, making it discriminative.",
+    "B": "Correct because Naive-Bayes explicitly models class-conditional feature likelihoods $P(x \\mid y)$ and class priors $P(y)$.",
+    "C": "Wrong because logistic regression directly models the posterior $P(y \\mid x)$ without modeling the input distribution $P(x \\mid y)$.",
     "D": "Wrong because an SVM directly learns a maximum-margin decision boundary without modeling class-conditional data distributions.",
-    "E": "Correct because QDA models each class as a multivariate Gaussian P(x | y) alongside priors P(y) and applies Bayes' rule."
+    "E": "Correct because QDA models each class as a multivariate Gaussian $P(x \\mid y)$ alongside priors $P(y)$ and applies Bayes' rule."
    },
    "x": 1
   },
@@ -18064,7 +18064,7 @@
     "C": "Wrong. It maps both items 1 and 2 to Fourier transform (ii) and assigns contrast stretching (iv) to separable 2D kernel.",
     "D": "Correct. Fourier transform is global (ii), histogram equalization stretches contrast (iv), a Gaussian kernel is a separable 2D kernel (v), and kernel size scales with noise spread $\\sigma$ (iii)."
    },
-   "flag": "The official key chooses D (3 -> v, Gaussian kernel) rather than B (3 -> i). Strictly, a separable 2D kernel is the outer product of two 1D kernels, whereas an inner (dot) product returns a scalar, so item (i) is mathematically wrong as printed and Gaussian kernel (v) is the valid match. If item (i) was meant as a typo for outer product, B would be the definitional match.",
+   "flag": "The official key chooses D ($3 \\to \\text{v}$, Gaussian kernel) rather than B ($3 \\to \\text{i}$). Strictly, a separable 2D kernel is the outer product of two 1D kernels, whereas an inner (dot) product returns a scalar, so item (i) is mathematically wrong as printed and Gaussian kernel (v) is the valid match. If item (i) was meant as a typo for outer product, B would be the definitional match.",
    "x": 1
   },
   {
@@ -18167,7 +18167,7 @@
     "C": "Incorrect. It maps corner (4) to $\\lambda_2 \\gg \\lambda_1$ (ii), which describes a single-direction edge rather than a corner.",
     "D": "Incorrect. It maps horizontal edge (3) to both eigenvalues large (iii) and corner (4) to $\\lambda_2 \\gg \\lambda_1$ (ii)."
    },
-   "flag": "The official answer key says D (1 -> iv, 2 -> i, 3 -> iii, 4 -> ii), which wrongly assigns a horizontal edge to both eigenvalues large and a corner to a single large eigenvalue. None of the four options gives the exact mapping (1 -> iv, 2 -> i, 3 -> ii, 4 -> iii), and B at least matches flat (i) and corner (iii) properly while swapping vertical and horizontal edges. Both answers are accepted here. It appears only in its original paper, not in mocks or drills.",
+   "flag": "The official answer key says D ($1 \\to \\text{iv},\\; 2 \\to \\text{i},\\; 3 \\to \\text{iii},\\; 4 \\to \\text{ii}$), which wrongly assigns a horizontal edge to both eigenvalues large and a corner to a single large eigenvalue. None of the four options gives the exact mapping ($1 \\to \\text{iv},\\; 2 \\to \\text{i},\\; 3 \\to \\text{ii},\\; 4 \\to \\text{iii}$), and B at least matches flat (i) and corner (iii) properly while swapping vertical and horizontal edges. Both answers are accepted here. It appears only in its original paper, not in mocks or drills.",
    "alt": {
     "L": [
      "B"

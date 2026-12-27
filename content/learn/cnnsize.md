@@ -248,7 +248,7 @@ A standard convolution filters space ($k \times k$) and mixes channels ($M \to N
 <text x="616" y="280" text-anchor="middle" fill="#b4c0cd" font-family="system-ui,sans-serif" font-size="15">N = 40</text>
 <text x="195" y="330" text-anchor="middle" fill="#b4c0cd" font-family="system-ui,sans-serif" font-size="15">spatial only, no mix</text>
 <text x="472" y="330" text-anchor="middle" fill="#b4c0cd" font-family="system-ui,sans-serif" font-size="15">channel mix only</text>
-</svg><figcaption>Standard convolution applies 40 full 3×3×20 filters at once. Depthwise-separable convolution splits that into 20 single-channel 3×3 filters followed by 40 pointwise 1×1×20 filters, cutting weights from 7,200 to 980 (and MACs by 7.35×, from 5,644,800 to 768,320, ignoring bias).</figcaption></figure>
+</svg><figcaption>Standard convolution applies 40 full $3 \times 3 \times 20$ filters at once. Depthwise-separable convolution splits that into 20 single-channel $3 \times 3$ filters followed by 40 pointwise $1 \times 1 \times 20$ filters, cutting weights from $7{,}200$ to $980$ (and MACs by $7.35\times$, from $5{,}644{,}800$ to $768{,}320$, ignoring bias).</figcaption></figure>
 
 ### Formulas and saving ratio (no bias)
 

@@ -15,7 +15,7 @@ Counts cover the 5 end-term papers from May 2025 to May 2026.
 | :--- | :---: | :---: | :---: | :--- |
 | Regularisation and norm | 5 of 5 | 14 | 1 to 3 | Judge statements on L1, L2, dropout, early stopping, Mixup, BatchNorm |
 | Momentum and Adam | 4 of 5 | 8 | 2 | Compute a momentum update or judge optimiser claims |
-| Overfitting and tuning | 4 of 5 | 7 | 1 to 2 | Read loss curves, pick k-fold CV, spot test-set leakage |
+| Overfitting and tuning | 4 of 5 | 7 | 1 to 2 | Read loss curves, pick $k$-fold CV, spot test-set leakage |
 | Training iterations | 1 of 5 | 1 | 1 | Count updates per epoch from dataset and batch size |
 
 ## Gradient descent, batches, epochs and iterations
@@ -138,7 +138,7 @@ Regularisation changes the learned weights even when the network architecture st
 <circle cx="549" cy="110" r="6" fill="#5cd6b8" stroke="#1e2732" stroke-width="1.5"/>
 <text x="584" y="136" fill="#5cd6b8" font-size="15" font-weight="600" text-anchor="start" font-family="system-ui, sans-serif">both small</text>
 <text x="525" y="276" fill="#b4c0cd" font-size="15" text-anchor="middle" font-family="system-ui, sans-serif">Smooth curve: shrinks all</text>
-</svg><figcaption>Figure 1. Dashed loss contours hit the L1 diamond at a sharp corner on the axis (w1 = 0, sparse), and touch the L2 circle off-axis where both weights stay small.</figcaption></figure>
+</svg><figcaption>Figure 1. Dashed loss contours hit the L1 diamond at a sharp corner on the axis ($w_1 = 0$, sparse), and touch the L2 circle off-axis where both weights stay small.</figcaption></figure>
 
 ## Dropout and data augmentation
 
@@ -247,7 +247,7 @@ Using the test set to pick hyperparameters or choose between models leaks test i
 - Dropout zeroes hidden units in training; classic test scales by $1 - p$, inverted scales active training units by $1/(1-p)$.
 - Mixup blends image pairs and labels into soft fractional targets.
 - BatchNorm averages `(N, H, W)` with running stats at eval; LayerNorm averages `(C, H, W)` identically in both modes.
-- Falling train loss plus rising val loss means overfitting; fix with early stopping, L2, dropout or augmentation, and tune via validation or k-fold CV.
+- Falling train loss plus rising val loss means overfitting; fix with early stopping, L2, dropout or augmentation, and tune via validation or $k$-fold CV.
 
 ## Key terms
 
@@ -267,5 +267,5 @@ Using the test set to pick hyperparameters or choose between models leaks test i
 - **Layer normalisation**: Per-example normalisation over feature axes, identical in training and inference.
 - **Early stopping**: Halting training when validation loss stops improving.
 - **Weight-change criterion**: Stopping when the weight update norm falls below a threshold.
-- **k-fold cross-validation**: Rotating validation over k training splits for reliable tuning on small datasets.
+- **$k$-fold cross-validation**: Rotating validation over $k$ training splits for reliable tuning on small datasets.
 - **Test-set leakage**: Using test scores to pick hyperparameters or models, biasing final accuracy upward.
